@@ -70,7 +70,12 @@
   .hero h1 .amp{font-family:var(--font-body);font-weight:400;font-size:.82em}
   .hero .sub{margin-top:clamp(14px,2vw,22px);color:rgba(255,255,255,.92);font-weight:400;font-size:clamp(15px,1.7vw,19px);
     letter-spacing:.02em;max-width:34ch;text-shadow:0 1px 10px rgba(0,0,0,.7)}
-  .chev{margin-top:clamp(22px,3.4vw,42px);color:var(--white);filter:drop-shadow(0 2px 12px rgba(0,0,0,.7));animation:bob 2.4s ease-in-out infinite}
+  .herocta{display:inline-block;margin-top:clamp(24px,3.4vw,36px);font-family:var(--font-body);font-weight:700;
+    letter-spacing:.06em;font-size:clamp(15px,1.5vw,17px);color:var(--ink);background:var(--gold);border-radius:10px;
+    padding:16px 42px;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.38);transition:background .2s,transform .12s}
+  .herocta:hover{background:var(--gold-deep)}
+  .herocta:active{transform:translateY(1px)}
+  .chev{margin-top:clamp(18px,2.6vw,30px);color:var(--white);filter:drop-shadow(0 2px 12px rgba(0,0,0,.7));animation:bob 2.4s ease-in-out infinite}
   .chev svg{width:clamp(32px,4vw,46px);height:auto;display:block}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 
@@ -272,6 +277,7 @@
   <div class="center">
     <h1>Commercial Real Estate Debt <span class="amp">&amp;</span> Equity Financing</h1>
     <p class="sub">Commercial real estate loans and equity capital for developers, investors, and business owners — $10M to $400M+, across all 50 states and the Caribbean.</p>
+    <a class="herocta" href="#contact">Discuss Your Project</a>
     <a class="chev" href="#about" aria-label="Scroll to About">
       <svg viewBox="0 0 48 28"><path d="M4 5 L24 23 L44 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
