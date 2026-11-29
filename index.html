@@ -235,8 +235,11 @@
 .callbtn:hover{color:#fff}
 .nav .callbtn{margin-left:clamp(14px,2.4vw,34px)}
 @media (max-width:620px){.hd{height:auto;min-height:64px;padding-block:8px}.hd .brand{align-self:stretch}.callbtn{font-size:13px;gap:5px}.callbtn svg{width:14px;height:14px}}
-  .mstep .mbar{height:5px;background:#e6ddca;border-radius:999px;overflow:hidden;margin:4px 0 22px}
-  .mstep .mbar span{display:block;height:100%;width:33.33%;background:var(--gold-deep);transition:width .3s}
+  .mstep .mtop{margin-bottom:7px}
+  .mstep .mstepnum{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep)}
+  .mstep .mbar{height:5px;background:#e6ddca;border-radius:999px;overflow:hidden;margin:0 0 22px}
+  .mstep .mbar span{display:block;height:100%;width:25%;background:var(--gold-deep);transition:width .3s}
+  .mpriv{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:14px}
   .mstep .mq{font-weight:600;font-size:16px;color:var(--ink);margin-bottom:16px}
   .opts{display:flex;flex-direction:column;gap:10px}
   .opt{text-align:left;font-family:var(--font-body);font-weight:600;font-size:15px;color:var(--ink);background:#f4f1ea;border:1.5px solid #e0d8c6;border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
@@ -514,6 +517,7 @@
     <div class="grid">
       <form class="cform mstep" id="contactForm" action="https://formsubmit.co/fred@themedleygroup.net" method="POST">
         <h3>Request a Consultation</h3>
+        <div class="mtop"><span class="mstepnum" id="mStepNum">Step 1 of 4</span></div>
         <div class="mbar"><span></span></div>
         <div class="mstepwrap">
           <div class="step" data-step="0">
@@ -551,9 +555,10 @@
           </div>
           <div class="step" data-step="3" hidden>
             <p class="mq">Where can we reach you?</p>
-            <div class="field"><label>Name <span class="req">*</span></label><input type="text" name="Name" required></div>
-            <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="Email" required></div>
-            <div class="field"><label>Phone</label><input type="tel" name="Phone"></div>
+            <div class="field"><label>Name <span class="req">*</span></label><input type="text" name="Name" autocomplete="name" required></div>
+            <div class="field"><label>Company <span style="color:var(--muted);font-weight:500">(optional)</span></label><input type="text" name="Company" autocomplete="organization"></div>
+            <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="Email" autocomplete="email" required></div>
+            <div class="field"><label>Phone</label><input type="tel" name="Phone" autocomplete="tel"></div>
             <div class="field"><label>Project location <span style="color:var(--muted);font-weight:500">(city &amp; state)</span></label><input type="text" name="Project Location" placeholder="e.g., Las Vegas, NV"></div>
             <div class="field"><label>Property type <span style="color:var(--muted);font-weight:500">(optional)</span></label><select name="Property Type"><option value="">Select…</option><option>Hotel / hospitality</option><option>Casino / gaming</option><option>Multifamily / apartments</option><option>Construction / development</option><option>Retail / mixed-use</option><option>Healthcare / medical</option><option>Office</option><option>Industrial</option><option>Stadium / sports venue</option><option>Other</option></select></div>
             <div class="field"><label>Anything else? <span style="color:var(--muted);font-weight:500">(optional)</span></label><textarea name="Message"></textarea></div>
@@ -583,6 +588,7 @@ Founder, The Medley Group">
         <input type="hidden" name="_captcha" value="false">
         <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="formnote" id="formNote" role="status" aria-live="polite"></div>
+        <p class="mpriv">We respect your privacy. The information you share is used only to respond to your inquiry — never sold.</p>
       </form>
 
       <div class="cinfo">
@@ -630,7 +636,9 @@ Founder, The Medley Group">
     var bar=f.querySelector('.mbar span');
     var note=document.getElementById('formNote');
     var cur=0;
-    function show(i){cur=i;steps.forEach(function(s,idx){s.hidden=idx!==i;});bar.style.width=((i+1)/steps.length*100)+'%';}
+    var snum=document.getElementById('mStepNum');
+    function show(i){cur=i;steps.forEach(function(s,idx){s.hidden=idx!==i;});bar.style.width=((i+1)/steps.length*100)+'%';if(snum)snum.textContent='Step '+(i+1)+' of '+steps.length;}
+    show(0);
     f.querySelectorAll('.opts').forEach(function(g){
       var t=g.getAttribute('data-target');
       g.querySelectorAll('.opt').forEach(function(btn){
