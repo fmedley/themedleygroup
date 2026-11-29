@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://www.themedleygroup.net/">
 <meta property="og:site_name" content="The Medley Group">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FinancialService","@id":"https://www.themedleygroup.net/#organization","name":"The Medley Group","description":"Relationship-driven commercial loan brokerage firm arranging $10M–$400M+ in debt and equity financing for large-scale commercial real estate.","url":"https://www.themedleygroup.net/","logo":"https://www.themedleygroup.net/apple-touch-icon-180.png","image":"https://www.themedleygroup.net/og-image.jpg","email":"info@themedleygroup.net","telephone":"+1-702-530-8847","foundingDate":"2022","address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","addressCountry":"US"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Place","name":"Caribbean"}],"sameAs":["https://www.linkedin.com/company/the-medley-group/","https://www.crunchbase.com/organization/the-medley-group"],"slogan":"Your Trusted Commercial Loan Brokerage Firm","knowsAbout":["Commercial real estate financing","Construction loans","Bridge loans","Mezzanine financing","Private debt","Equity placement","Acquisition and refinance"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Commercial Loan Consultation"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Loan Structuring and Packaging"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Financial Analysis and Strategy"}}]}
+{"@context":"https://schema.org","@type":"FinancialService","@id":"https://www.themedleygroup.net/#organization","name":"The Medley Group","description":"Relationship-driven commercial loan brokerage firm arranging $10M–$400M+ in debt and equity financing for large-scale commercial real estate.","url":"https://www.themedleygroup.net/","logo":"https://www.themedleygroup.net/apple-touch-icon-180.png","image":"https://www.themedleygroup.net/og-image.jpg","email":"info@themedleygroup.net","telephone":"+1-702-530-8847","foundingDate":"2022","address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","addressCountry":"US"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Place","name":"Caribbean"}],"sameAs":["https://www.linkedin.com/company/the-medley-group/","https://www.crunchbase.com/organization/the-medley-group"],"slogan":"Your Trusted Commercial Loan Brokerage Firm","knowsAbout":["Commercial real estate financing","Construction loans","Bridge loans","Mezzanine financing","Private debt","Equity placement","Acquisition and refinance"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Commercial Debt Financing","url":"https://www.themedleygroup.net/construction-loans.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Equity Financing and Capital Placement","url":"https://www.themedleygroup.net/equity-placement.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Capital Structuring and Advisory","url":"https://www.themedleygroup.net/capital-stack-explained.html"}}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,14 +117,19 @@
   .services h2{color:var(--white);margin:16px 0 14px}
   .services .intro{color:rgba(255,255,255,.78);font-size:clamp(15.5px,1.25vw,17.5px);max-width:60ch}
   .scards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(18px,2vw,26px);margin-top:clamp(36px,5vw,56px)}
-  .scard{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:clamp(24px,2.4vw,34px);transition:transform .25s,border-color .25s,background .25s}
+  .scard{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:clamp(24px,2.4vw,34px);transition:transform .25s,border-color .25s,background .25s;text-decoration:none;color:inherit;display:block}
   .scard:hover{transform:translateY(-6px);border-color:rgba(242,196,49,.55);background:rgba(255,255,255,.07)}
   .scard .n{font-family:var(--font-head);font-weight:600;font-size:15px;color:var(--gold);letter-spacing:.1em}
   .scard h3{font-family:var(--font-head);font-weight:600;font-size:clamp(20px,1.7vw,24px);color:var(--white);margin:14px 0 12px;line-height:1.22}
   .scard p{color:rgba(255,255,255,.76);font-size:14.5px;line-height:1.62}
-  .srange{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:clamp(34px,4vw,48px);padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
+  .scard-more{display:inline-block;margin-top:16px;color:var(--gold);font-weight:600;font-size:13.5px;letter-spacing:.04em}
+  .scard:hover .scard-more{text-decoration:underline}
+  .srange{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin-top:clamp(34px,4vw,48px);
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:clamp(22px,2.6vw,30px) clamp(16px,2vw,26px)}
+  .srange .col{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
   .srange .big{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,2.4vw,30px);color:var(--gold);line-height:1}
-  .srange .lbl{color:rgba(255,255,255,.8);font-size:14px;margin-right:6px}
+  .srange .lbl{color:rgba(255,255,255,.8);font-size:14px;line-height:1.35;margin:0}
+  @media(max-width:560px){.srange{grid-template-columns:1fr;gap:18px}}
 
   /* ============ PROJECTS ============ */
   .projects{background:var(--paper);padding-block:clamp(64px,9vw,120px)}
@@ -324,26 +329,29 @@
       <p class="intro">From the first conversation to a funded loan, we guide clients through commercial real estate financing from $10M to $400M+ — with the structure, strategy, and lender relationships to get it done.</p>
     </div>
     <div class="scards">
-      <article class="scard">
+      <a class="scard" href="construction-loans.html">
         <div class="n">01</div>
-        <h3>Commercial Loan Consultation</h3>
-        <p>Clarity, speed, and strategic direction at the earliest stage of financing. We evaluate project fundamentals, capital structure, and execution timelines to identify the most efficient funding path — candid guidance informed by decades of real-world lending experience, delivered as a clear, actionable roadmap.</p>
-      </article>
-      <article class="scard">
+        <h3>Commercial Debt Financing</h3>
+        <p>Customized commercial lending solutions — including construction, acquisition, bridge, refinancing and mezzanine financing — aligned with your project's objectives and financial requirements.</p>
+        <span class="scard-more">Explore debt financing →</span>
+      </a>
+      <a class="scard" href="equity-placement.html">
         <div class="n">02</div>
-        <h3>Loan Structuring &amp; Packaging</h3>
-        <p>We structure and package loan applications to present them in the best possible light to lenders. Our comprehensive approach helps your application stand out from the competition and measurably improves its chances of approval.</p>
-      </article>
-      <article class="scard">
+        <h3>Equity Financing &amp; Capital Placement</h3>
+        <p>Strategic access to equity capital through institutional investors, private capital partners, joint ventures and preferred equity structures.</p>
+        <span class="scard-more">Explore equity financing →</span>
+      </a>
+      <a class="scard" href="capital-stack-explained.html">
         <div class="n">03</div>
-        <h3>Financial Analysis &amp; Strategy</h3>
-        <p>In-depth financial analysis and strategic guidance that help you make well-informed decisions about your loan requirements — so every financing choice is grounded in the numbers and aligned with your long-term objectives.</p>
-      </article>
+        <h3>Capital Structuring &amp; Advisory</h3>
+        <p>Comprehensive financial analysis and customized capital strategies designed to align debt, equity, risk and long-term project objectives.</p>
+        <span class="scard-more">Explore capital advisory →</span>
+      </a>
     </div>
     <div class="srange">
-      <span class="big">$10M – $400M+</span><span class="lbl">Loan size</span>
-      <span class="big">50+</span><span class="lbl">Lending partners</span>
-      <span class="big">95%</span><span class="lbl">Client success rate</span>
+      <div class="col"><span class="big">$10M – $400M+</span><span class="lbl">Financing range</span></div>
+      <div class="col"><span class="big">50+</span><span class="lbl">Capital provider relationships</span></div>
+      <div class="col"><span class="big">50</span><span class="lbl">States we lend in, plus the Caribbean</span></div>
     </div>
     <a class="more" href="services.html">Explore all services →</a>
   </div>
