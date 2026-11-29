@@ -172,6 +172,21 @@
   @media (prefers-reduced-motion:reduce){.chev{animation:none}html{scroll-behavior:auto}}
 
   /* ============ CONTACT ============ */
+  .insights{background:var(--navy);color:var(--white);padding-block:clamp(60px,8vw,110px)}
+  .insights .head{max-width:640px}
+  .insights .eyebrow{color:var(--gold)}
+  .insights h2{color:var(--white);margin:16px 0 14px}
+  .insights .intro{color:rgba(255,255,255,.78);font-size:clamp(15.5px,1.25vw,17.5px);max-width:60ch}
+  .insights .more{color:var(--gold)}
+  .icards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px);margin-top:clamp(30px,4vw,46px)}
+  .icard{display:flex;flex-direction:column;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:clamp(22px,2.2vw,30px);text-decoration:none;color:inherit;transition:transform .25s,border-color .25s,background .25s}
+  .icard:hover{transform:translateY(-6px);border-color:rgba(242,196,49,.55);background:rgba(255,255,255,.07)}
+  .icard .ic-cat{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .icard h3{font-family:var(--font-head);font-weight:600;font-size:clamp(18px,1.5vw,22px);color:var(--white);margin:12px 0 10px;line-height:1.26}
+  .icard p{color:rgba(255,255,255,.76);font-size:14.5px;line-height:1.6;flex:1 0 auto;margin:0}
+  .icard .ic-more{color:var(--gold);font-weight:600;font-size:13.5px;letter-spacing:.04em;margin-top:18px}
+  .icard:hover .ic-more{text-decoration:underline}
+  @media(max-width:820px){.icards{grid-template-columns:1fr}}
   .contact{background:var(--navy-deep);color:var(--white);padding-block:clamp(64px,9vw,120px)}
   .contact .eyebrow{color:var(--gold)}
   .contact h2{color:var(--white);margin:16px 0 14px}
@@ -455,6 +470,38 @@
         <blockquote>Our $84 million hotel and casino project required a complex financing strategy, and The Medley Group brought a level of insight that made a real difference. They helped us connect the dots, identified gaps in our financing package that needed attention, and worked with us to develop a clearer path forward. What stood out was their ability to look beyond the numbers and understand the bigger picture of what we were trying to accomplish. Their attention to detail, communication, and commitment to our project made this an unbelievable experience. I would highly recommend The Medley Group to any business navigating a complex financing transaction.</blockquote>
         <figcaption>K. Kimbrough — CEO, Best Building Solutions<span class="deal">$84M Hotel &amp; Casino</span></figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CAPITAL INSIGHTS ======================= -->
+<section class="insights" id="insights">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Capital Insights</span>
+      <h2>Perspectives on structuring capital.</h2>
+      <p class="intro">Practical analysis on debt, equity, and the capital stack — written for the developers and investors navigating complex commercial financing.</p>
+      <a class="more" href="insights.html">View all insights →</a>
+    </div>
+    <div class="icards">
+      <a class="icard" href="construction-loan-interest-reserve.html">
+        <span class="ic-cat">White Paper</span>
+        <h3>When the Interest Reserve Runs Out</h3>
+        <p>How an underfunded interest reserve and an over-leveraged exit can stall an otherwise sound construction deal — and how to restructure the capital stack around it.</p>
+        <span class="ic-more">Read the analysis →</span>
+      </a>
+      <a class="icard" href="debt-vs-equity-financing.html">
+        <span class="ic-cat">Capital Strategy</span>
+        <h3>Debt vs. Equity Financing</h3>
+        <p>When to raise debt, when to bring in equity, and how the two work together in a capital structure built to perform through the full life of a project.</p>
+        <span class="ic-more">Read the analysis →</span>
+      </a>
+      <a class="icard" href="capital-stack-explained.html">
+        <span class="ic-cat">Fundamentals</span>
+        <h3>The Capital Stack Explained</h3>
+        <p>Senior debt, mezzanine, preferred and common equity — how each layer is priced, prioritized, and repaid, and why the order matters to your return.</p>
+        <span class="ic-more">Read the analysis →</span>
+      </a>
     </div>
   </div>
 </section>
