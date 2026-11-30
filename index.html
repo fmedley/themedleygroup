@@ -666,6 +666,7 @@ Founder, The Medley Group">
       try{
         var r=await fetch('https://formsubmit.co/ajax/fred@themedleygroup.net',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
         if(!r.ok)throw new Error('bad');
+        if(typeof window.gtag==='function'){try{window.gtag('event','generate_lead',{event_category:'contact_form',event_label:'consultation_request'});}catch(e){}}
         f.reset(); show(0);
         note.className='formnote ok';note.textContent='Thank you — your request has been sent. We will be in touch shortly.';
       }catch(err){
