@@ -218,8 +218,8 @@
     <div class="ctrl">
       <label style="margin-bottom:0">Enter each layer as</label>
       <div class="modetog" style="margin-top:10px" role="group" aria-label="Input mode">
-        <button type="button" id="modePct" class="on">Percent</button>
-        <button type="button" id="modeUsd">Dollars</button>
+        <button type="button" id="modeUsd" class="on">Dollars</button>
+        <button type="button" id="modePct">Percent</button>
       </div>
     </div>
     <div class="divid"></div>
@@ -308,7 +308,7 @@
 </div></footer>
 <script>
 (function(){
-  var costM=50, seniorPct=60, mezzPct=0, prefPct=0, sponsorPct=20, mode='pct', engaged=false;
+  var costM=50, seniorPct=60, mezzPct=0, prefPct=0, sponsorPct=20, mode='usd', engaged=false;
   function $(id){return document.getElementById(id);}
   function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
   function money(v){var r;if(v>=100){r=Math.round(v).toLocaleString('en-US');}else{var x=Math.round(v*10)/10;r=(x%1===0)?x.toFixed(0):x.toFixed(1);}return '$'+r+'M';}
@@ -374,7 +374,7 @@
   $('modeUsd').addEventListener('click',function(){setMode('usd');});
   $('ctaBtn').addEventListener('click',function(){ga('calculator_cta_click',{event_category:'calculator',event_label:'discuss_capital_stack'});});
   $('printBtn').addEventListener('click',function(){ga('calculator_pdf_download',{event_category:'calculator'});window.print();});
-  render();
+  setMode('usd');
 })();
 </script>
 </body>
