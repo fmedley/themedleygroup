@@ -53,6 +53,13 @@
   .lead{font-size:clamp(16px,1.3vw,18px);color:#3f4d5a;margin-bottom:34px;line-height:1.6}
   .pgroup-label{font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 16px;display:flex;align-items:center;gap:10px}
   .pgroup-label::after{content:"";flex:1;height:1px;background:#e0d6c0}
+  .ptext{color:#44525f;font-size:clamp(15px,1.2vw,16.5px);line-height:1.65;margin-bottom:16px;max-width:72ch}
+  .ptext a{color:var(--gold-deep);font-weight:500;text-decoration:underline;text-underline-offset:2px}
+  .ptext a:hover{color:var(--navy)}
+  .exlist{list-style:none;margin:6px 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;max-width:720px}
+  .exlist li{position:relative;padding-left:22px;color:#44525f;font-size:15px;line-height:1.4}
+  .exlist li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:2px;background:var(--gold)}
+  @media(max-width:600px){.exlist{grid-template-columns:1fr}}
   .pm-card{display:block;background:#fff;border:1px solid #e4dbc6;border-radius:14px;padding:clamp(20px,3vw,28px);text-decoration:none;box-shadow:0 1px 3px rgba(20,30,40,.05);transition:transform .2s,border-color .2s;margin-bottom:14px}
   .pm-card:hover{transform:translateY(-3px);border-color:var(--gold-deep)}
   .pm-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);background:#f6eccb;border-radius:999px;padding:3px 10px;margin-bottom:12px}
@@ -117,9 +124,27 @@
     <span class="pm-go">Read the article &rarr;</span>
   </a>
 
+  <p class="pgroup-label" style="margin-top:44px">Industry Expertise <span class="amp">&amp;</span> Thought Leadership</p>
+  <p class="ptext">The Medley Group provides industry perspectives on commercial real estate financing, capital markets, debt and equity structures, and the financial challenges facing developers, investors, and business owners.</p>
+  <p class="ptext">Our commentary focuses on practical financing considerations, including <a href="capital-structuring-advisory.html">capital stack optimization</a>, <a href="mezzanine-financing.html">mezzanine financing</a>, <a href="construction-loan-interest-reserve.html">construction loan interest reserves</a>, refinancing risk, sponsor equity preservation, and <a href="equity-placement.html">institutional capital placement</a>.</p>
+  <p class="ptext">Drawing on our team's professional experience across commercial banking, real estate development, regulatory oversight, and institutional relationships, our objective is to provide informed, practical perspectives on complex commercial financing transactions. <a href="about.html">Learn more about our leadership and experience.</a></p>
+
+  <p class="pgroup-label" style="margin-top:40px">Media Inquiries <span class="amp">&amp;</span> Industry Commentary</p>
+  <p class="ptext">The Medley Group welcomes opportunities to contribute industry commentary, educational articles, interviews, and expert perspectives to commercial real estate publications, financial news organizations, and industry associations.</p>
+  <p class="ptext" style="margin-bottom:10px">Areas of expertise include:</p>
+  <ul class="exlist">
+    <li>Commercial real estate debt and equity financing</li>
+    <li>Capital structuring and mezzanine financing</li>
+    <li>Construction financing and refinancing risk</li>
+    <li>Hospitality, casino, and gaming financing</li>
+    <li>Institutional capital placement</li>
+    <li>Commercial real estate capital markets</li>
+  </ul>
+  <p class="ptext">For more on our capabilities and perspectives, explore our <a href="insights.html">Capital Insights</a> articles, our <a href="commercial-debt-financing.html">commercial debt financing</a> and <a href="equity-placement.html">equity placement</a> services, or model a transaction with our <a href="capital-stack-calculator.html">Capital Stack Calculator</a>.</p>
+
   <div class="media-contact">
-    <h3>Media &amp; speaking inquiries</h3>
-    <p>For interviews, contributed commentary, or speaking requests, contact Fred Medley at <a href="mailto:fred@themedleygroup.net">fred@themedleygroup.net</a> or (702) 530-8847.</p>
+    <h3>Media inquiries &amp; industry commentary</h3>
+    <p>For media inquiries, editorial contributions, or interview opportunities, contact Fred Medley at <a href="mailto:fred@themedleygroup.net">fred@themedleygroup.net</a> or (702) 530-8847.</p>
   </div>
 
   <div class="artcta">
