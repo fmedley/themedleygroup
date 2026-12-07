@@ -309,18 +309,19 @@
 </div></footer>
 <script>
 (function(){
-  var costM=50, seniorPct=60, mezzPct=0, prefPct=0, sponsorPct=20, mode='usd', engaged=false;
+  var costM=50, seniorPct=60, mezzPct=0, prefPct=0, sponsorPct=20, mode='usd', engaged=false, lastGapStatus='gap_exists';
   function $(id){return document.getElementById(id);}
   function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
   function money(v){var r;if(v>=100){r=Math.round(v).toLocaleString('en-US');}else{var x=Math.round(v*10)/10;r=(x%1===0)?x.toFixed(0):x.toFixed(1);}return '$'+r+'M';}
   function ga(name,params){if(typeof window.gtag==='function'){try{window.gtag('event',name,params||{});}catch(e){}}}
   function engage(){if(!engaged){engaged=true;ga('calculator_start',{event_category:'calculator',event_label:'capital_stack'});}}
-  var calcTimer;function calcEvent(){clearTimeout(calcTimer);calcTimer=setTimeout(function(){ga('capital_stack_calculated',{event_category:'calculator'});},1200);}
+  var calcTimer;function calcEvent(){clearTimeout(calcTimer);calcTimer=setTimeout(function(){ga('calculator_used',{calculator_name:'capital_stack',financing_gap_status:lastGapStatus});},1200);}
   function render(){
     costM=clamp(costM,1,2000);
     seniorPct=clamp(seniorPct,0,100);mezzPct=clamp(mezzPct,0,100);prefPct=clamp(prefPct,0,100);sponsorPct=clamp(sponsorPct,0,100);
     var sum=seniorPct+mezzPct+prefPct+sponsorPct;
     var gapPct=100-sum, over=gapPct<-0.01;
+    lastGapStatus=over?'overfunded':(gapPct<=0.5?'fully_funded':'gap_exists');
     var sN=costM*seniorPct/100, mN=costM*mezzPct/100, pN=costM*prefPct/100, spN=costM*sponsorPct/100, gN=over?0:costM*gapPct/100;
     var hN,hM,hP,hSp,hG;
     if(over){var sc=100/sum;hN=seniorPct*sc;hM=mezzPct*sc;hP=prefPct*sc;hSp=sponsorPct*sc;hG=0;}
@@ -373,10 +374,11 @@
     document.querySelectorAll('[data-ctl=usd]').forEach(function(el){el.hidden=(m!=='usd');});render();}
   $('modePct').addEventListener('click',function(){setMode('pct');});
   $('modeUsd').addEventListener('click',function(){setMode('usd');});
-  $('ctaBtn').addEventListener('click',function(){ga('calculator_cta_click',{event_category:'calculator',event_label:'discuss_capital_stack'});});
+  /* The "Discuss your capital stack" CTA is tracked site-wide as consultation_cta_click (analytics.js). */
   $('printBtn').addEventListener('click',function(){ga('calculator_pdf_download',{event_category:'calculator'});window.print();});
   setMode('usd');
 })();
 </script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>

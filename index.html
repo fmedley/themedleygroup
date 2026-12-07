@@ -680,6 +680,13 @@ Founder, The Medley Group">
     var note=document.getElementById('formNote');
     var cur=0;
     var snum=document.getElementById('mStepNum');
+    /* --- GA4 funnel tracking (non-identifying categories only) --- */
+    var STEP_NAMES=['financing_type','financing_amount','project_stage','contact_details'];
+    var started=false, doneSteps={}, submitting=false;
+    function track(n,p){try{if(typeof window.tmgTrack==='function'){window.tmgTrack(n,p||{});}else if(typeof window.gtag==='function'){window.gtag('event',n,p||{});}}catch(e){}}
+    function val(id){var el=document.getElementById(id);return (el&&el.value)?el.value:'';}
+    function startOnce(){if(started)return;started=true;var ft=val('f_type');track('consultation_start',ft?{form_name:'project_consultation',financing_type:ft}:{form_name:'project_consultation'});}
+    function stepDone(i){if(doneSteps[i])return;doneSteps[i]=true;var p={form_name:'project_consultation',step_number:i+1,step_name:STEP_NAMES[i]||('step_'+(i+1))};var ft=val('f_type');if(ft)p.financing_type=ft;track('consultation_step',p);}
     function show(i){cur=i;steps.forEach(function(s,idx){s.hidden=idx!==i;});bar.style.width=((i+1)/steps.length*100)+'%';if(snum)snum.textContent='Step '+(i+1)+' of '+steps.length;}
     show(0);
     f.querySelectorAll('.opts').forEach(function(g){
@@ -689,27 +696,37 @@ Founder, The Medley Group">
           g.querySelectorAll('.opt').forEach(function(b){b.classList.remove('sel');});
           btn.classList.add('sel');
           var h=document.getElementById(t); if(h) h.value=btn.textContent;
+          startOnce();
+          stepDone(cur);
           setTimeout(function(){ if(cur<steps.length-1) show(cur+1); },200);
         });
       });
     });
+    /* A first focus on the contact fields also counts as meaningful interaction. */
+    f.querySelectorAll('input,select,textarea').forEach(function(el){el.addEventListener('focus',startOnce,{once:true});});
     f.querySelectorAll('.back').forEach(function(b){b.addEventListener('click',function(){ if(cur>0) show(cur-1);});});
     f.addEventListener('submit',async function(e){
       e.preventDefault();
+      if(submitting)return; submitting=true;
       note.className='formnote';note.textContent='Sending…';
       var data=Object.fromEntries(new FormData(f).entries());
       try{
         var r=await fetch('https://formsubmit.co/ajax/fred@themedleygroup.net',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-        if(!r.ok)throw new Error('bad');
-        if(typeof window.gtag==='function'){try{window.gtag('event','generate_lead',{event_category:'contact_form',event_label:'consultation_request'});}catch(e){}}
+        var j=null; try{ j=await r.json(); }catch(_){}
+        var ok=r.ok && !(j && (j.success===false || j.success==='false'));
+        if(!ok)throw new Error('bad');
+        stepDone(steps.length-1);
+        track('generate_lead',{lead_source:'consultation_form',form_name:'project_consultation',financing_type:val('f_type'),financing_amount_range:val('f_amount')});
+        started=false; doneSteps={};
         f.reset(); show(0);
         note.className='formnote ok';note.textContent='Thank you — your request has been sent. We will be in touch shortly.';
       }catch(err){
         note.className='formnote ok';
         note.innerHTML='Thanks! If you don\'t hear back soon, email us directly at <a href="mailto:info@themedleygroup.net" style="color:#f2c431">info@TheMedleyGroup.net</a>.';
-      }
+      }finally{ submitting=false; }
     });
   })();
 </script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>
