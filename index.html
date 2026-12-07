@@ -224,6 +224,7 @@
   .btn:active{transform:translateY(1px)}
   .formnote{font-size:13.5px;color:var(--muted);margin-top:12px;min-height:18px}
   .formnote.ok{color:#7bc49a}
+  .formnote.err{color:#c0492b;font-weight:600}
   .cinfo .block{padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
   .cinfo .block:first-child{border-top:0;padding-top:0}
   .cinfo h4{font-family:var(--font-head);font-weight:600;color:var(--white);font-size:clamp(18px,1.7vw,22px);margin-bottom:8px}
@@ -713,16 +714,21 @@ Founder, The Medley Group">
       try{
         var r=await fetch('https://formsubmit.co/ajax/fred@themedleygroup.net',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
         var j=null; try{ j=await r.json(); }catch(_){}
-        var ok=r.ok && !(j && (j.success===false || j.success==='false'));
-        if(!ok)throw new Error('bad');
+        /* Only treat as delivered when FormSubmit explicitly confirms success
+           per its documented AJAX response: {"success":"true"}. */
+        var accepted = r.ok && j && (j.success===true || j.success==='true');
+        if(!accepted) throw new Error('not_accepted');
         stepDone(steps.length-1);
         track('generate_lead',{lead_source:'consultation_form',form_name:'project_consultation',financing_type:val('f_type'),financing_amount_range:val('f_amount')});
         started=false; doneSteps={};
         f.reset(); show(0);
-        note.className='formnote ok';note.textContent='Thank you — your request has been sent. We will be in touch shortly.';
-      }catch(err){
         note.className='formnote ok';
-        note.innerHTML='Thanks! If you don\'t hear back soon, email us directly at <a href="mailto:info@themedleygroup.net" style="color:#f2c431">info@TheMedleyGroup.net</a>.';
+        note.textContent='Thank you — your request has been sent. We will be in touch shortly.';
+      }catch(err){
+        /* Delivery NOT confirmed: show a real error, keep the prospect's input,
+           offer retry + direct contact. No success message and no generate_lead. */
+        note.className='formnote err';
+        note.innerHTML='We couldn’t send your request just now. Please press “Send Request” to try again, or contact us directly at <a href="mailto:info@themedleygroup.net" style="color:var(--gold-deep);font-weight:700">info@TheMedleyGroup.net</a> or <a href="tel:+17025308847" style="color:var(--gold-deep);font-weight:700">(702)&nbsp;530-8847</a>. Your details below have been saved.';
       }finally{ submitting=false; }
     });
   })();
