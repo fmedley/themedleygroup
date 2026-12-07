@@ -1,0 +1,168 @@
+name: IndexNow Submission
+
+# Notifies IndexNow (Bing, Yandex, Seznam, Naver, Yep, …) whenever public
+# pages change. It runs AFTER GitHub Pages finishes publishing a deploy, so
+# the URLs are already live when they are submitted. A manual trigger is also
+# provided for the initial submission and for ad-hoc re-submits.
+
+on:
+  # Fires after the GitHub Pages "deploy from branch" build completes.
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  # Manual run. Leave "urls" empty to submit every canonical URL in sitemap.xml;
+  # or pass a space/comma/newline-separated list of full https URLs.
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Full https URLs to submit (space/comma/newline separated). Empty = submit all sitemap.xml URLs."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+env:
+  HOST: www.themedleygroup.net
+  BASE: https://www.themedleygroup.net
+  KEY: a30105363418cbac8d44485d4bbe7e98
+  KEY_LOCATION: https://www.themedleygroup.net/a30105363418cbac8d44485d4bbe7e98.txt
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    # On the workflow_run trigger, only proceed when the Pages deploy succeeded.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Checkout (full history for diffing)
+        uses: actions/checkout@v4
+        with:
+          # For a post-deploy run, check out the exact commit that was deployed.
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.ref }}
+          fetch-depth: 0
+
+      - name: Build the list of URLs to submit
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="${BASE%/}"
+
+          # Map a repo path to its canonical public URL (index.html -> site root).
+          to_url() {
+            local f="$1"
+            if [ "$f" = "index.html" ]; then
+              printf '%s/\n' "$BASE"
+            else
+              printf '%s/%s\n' "$BASE" "$f"
+            fi
+          }
+
+          # A repo path is a public page iff it is a top-level *.html file that
+          # is not an internal/dev page. Everything else (CSS, images, video,
+          # robots.txt, llms.txt, the key file, .github/**, scripts, the dev
+          # calculator) is excluded.
+          is_public_page() {
+            local f="$1"
+            case "$f" in
+              */*) return 1 ;;                            # no sub-directory files
+              capital-stack-calculator-v2.html) return 1 ;;  # dev/non-public
+              *.html) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+
+          urls=""
+          add() { urls+="$1"$'\n'; }
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.urls }}" ]; then
+            echo "Mode: manual list"
+            while IFS= read -r u; do
+              [ -n "$u" ] && add "$u"
+            done < <(printf '%s' "${{ github.event.inputs.urls }}" | tr ', ' '\n\n')
+
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Mode: full sitemap"
+            # Extract every <loc> from the sitemap (already canonical https URLs).
+            grep -oE '<loc>[^<]+</loc>' sitemap.xml | sed -E 's#</?loc>##g' | while read -r u; do echo "$u"; done > /tmp/sm.txt
+            while IFS= read -r u; do [ -n "$u" ] && add "$u"; done < /tmp/sm.txt
+
+          else
+            echo "Mode: post-deploy diff of ${{ github.event.workflow_run.head_sha }}"
+            # Changed public pages in the deployed commit (added/modified/renamed/deleted).
+            if git rev-parse --verify -q "HEAD~1" >/dev/null; then
+              RANGE="HEAD~1 HEAD"
+            else
+              RANGE="$(git hash-object -t tree /dev/null) HEAD"  # first commit edge case
+            fi
+            while IFS= read -r f; do
+              [ -z "$f" ] && continue
+              if is_public_page "$f"; then add "$(to_url "$f")"; fi
+            done < <(git diff --name-only --diff-filter=ACMRD $RANGE -- '*.html')
+          fi
+
+          # De-duplicate, drop blanks.
+          urls="$(printf '%s' "$urls" | awk 'NF' | sort -u)"
+          count="$(printf '%s\n' "$urls" | awk 'NF' | wc -l | tr -d ' ')"
+
+          echo "Resolved $count URL(s):"
+          printf '%s\n' "$urls"
+
+          # Expose for the next step.
+          {
+            echo "count=$count"
+            echo "urls<<URLS_EOF"
+            printf '%s\n' "$urls"
+            echo "URLS_EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Submit to IndexNow and verify response
+        if: ${{ steps.build.outputs.count != '0' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Build the JSON payload with jq (urlList capped at 10,000 per spec).
+          mapfile -t URLS < <(printf '%s\n' "${{ steps.build.outputs.urls }}" | awk 'NF')
+          echo "Submitting ${#URLS[@]} URL(s) to IndexNow..."
+          printf '  %s\n' "${URLS[@]}"
+
+          payload="$(jq -n \
+            --arg host "$HOST" \
+            --arg key "$KEY" \
+            --arg keyLocation "$KEY_LOCATION" \
+            --argjson urlList "$(printf '%s\n' "${URLS[@]}" | jq -R . | jq -s .)" \
+            '{host:$host, key:$key, keyLocation:$keyLocation, urlList:$urlList}')"
+
+          echo "::group::Request payload"
+          echo "$payload"
+          echo "::endgroup::"
+
+          # POST to the aggregator endpoint, which forwards to all participating engines.
+          http_code="$(curl -sS -w '%{http_code}' -o /tmp/indexnow_body.txt \
+            -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data-binary "$payload")"
+
+          echo "----------------------------------------"
+          echo "IndexNow HTTP response code: $http_code"
+          echo "Response body: $(cat /tmp/indexnow_body.txt)"
+          echo "----------------------------------------"
+
+          case "$http_code" in
+            200) echo "OK — URLs submitted and accepted." ;;
+            202) echo "Accepted — URLs received; key validation pending (normal on first submission)." ;;
+            400) echo "::error::400 Bad Request — invalid format."; exit 1 ;;
+            403) echo "::error::403 Forbidden — key not valid / key file not found or mismatched."; exit 1 ;;
+            422) echo "::error::422 Unprocessable — URL(s) do not belong to host, or key/protocol mismatch."; exit 1 ;;
+            429) echo "::warning::429 Too Many Requests — throttled; will retry on the next change." ;;
+            *)   echo "::warning::Unexpected response code $http_code." ;;
+          esac
+
+      - name: Nothing to submit
+        if: ${{ steps.build.outputs.count == '0' }}
+        run: echo "No public page changes detected in this deploy — nothing to submit."
