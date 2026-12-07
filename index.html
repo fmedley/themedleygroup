@@ -699,12 +699,14 @@
          behind it on Forminit's side), so it is safe in page source. */
       var FORMINIT_FORM_ID='ip39lg36ov4';
       var fval=function(n){var el=f.querySelector('[name="'+n+'"]');return (el&&el.value)?el.value.trim():'';};
-      var details=[['Financing type',val('f_type')],['Amount',val('f_amount')],['Project stage',val('f_stage')],['Company',fval('Company')],['Project location',fval('Project Location')],['Property type',fval('Property Type')]].filter(function(x){return x[1];}).map(function(x){return x[0]+': '+x[1];}).join('\n');
+      /* Phone goes in the message body, not Forminit's sender.phone block,
+         which rejects anything but strict E.164 (+1…) and would fail the whole
+         submission for a normally-typed number. */
+      var details=[['Financing type',val('f_type')],['Amount',val('f_amount')],['Project stage',val('f_stage')],['Phone',fval('Phone')],['Company',fval('Company')],['Project location',fval('Project Location')],['Property type',fval('Property Type')]].filter(function(x){return x[1];}).map(function(x){return x[0]+': '+x[1];}).join('\n');
       var msg=fval('Message');
       var fd=new FormData();
       fd.append('fi-sender-fullName', fval('Name'));
       fd.append('fi-sender-email', fval('Email'));
-      if(fval('Phone')) fd.append('fi-sender-phone', fval('Phone'));
       fd.append('fi-text-message', details+(msg?('\n\nMessage:\n'+msg):''));
       try{
         var r=await fetch('https://forminit.com/f/'+FORMINIT_FORM_ID,{method:'POST',headers:{Accept:'application/json'},body:fd});
