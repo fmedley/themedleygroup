@@ -553,7 +553,7 @@
     <span class="eyebrow">Contact Us</span>
     <h2>Let's discuss your project.</h2>
     <div class="grid">
-      <form class="cform mstep" id="contactForm" action="https://formsubmit.co/fred@themedleygroup.net" method="POST">
+      <form class="cform mstep" id="contactForm" action="https://forminit.com/f/ip39lg36ov4" method="POST">
         <h3>Request a Consultation</h3>
         <div class="mtop"><span class="mstepnum" id="mStepNum">Step 1 of 4</span></div>
         <div class="mbar"><span></span></div>
@@ -606,25 +606,9 @@
         <input type="hidden" name="Financing Type" id="f_type">
         <input type="hidden" name="Loan Amount" id="f_amount">
         <input type="hidden" name="Project Stage" id="f_stage">
-        <input type="hidden" name="_subject" value="New consultation request — The Medley Group">
-        <input type="hidden" name="_autoresponse" value="Thank you for reaching out to The Medley Group.
-
-We've received your request, and it's already in front of our team. Someone will personally follow up with you within one business day — often much sooner — to learn more about your project and discuss how we can help you secure the right capital.
-
-A little about who you're working with: The Medley Group is a family-owned, relationship-driven commercial loan brokerage. We arrange $10M to $400M+ in debt and equity financing for commercial real estate across all 50 states and the Caribbean — backed by 50+ lending partners and more than 100 years of combined experience. Whatever stage your project is in, our job is to bring you financing options that fit, and to make the process straightforward from first call to close.
-
-If your matter is time-sensitive, you're welcome to reach us directly:
-  Email:  info@TheMedleyGroup.net
-  Web:    https://www.themedleygroup.net
-
-We're grateful for the opportunity to earn your business, and we look forward to speaking with you soon.
-
-Warm regards,
-Fred Medley
-Founder, The Medley Group">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <!-- Submission is sent to Forminit via fetch (fi- fields built in JS on submit).
+             Spam protection, allowed-domains, and the email notification to
+             fred@themedleygroup.net are configured in the Forminit dashboard. -->
         <div class="formnote" id="formNote" role="status" aria-live="polite"></div>
         <p class="mcall">Prefer to talk it through? Call <a href="tel:+17025308847">(702)&nbsp;530-8847</a></p>
         <p class="mpriv">We respect your privacy. The information you share is used only to respond to your inquiry — never sold. See our <a href="privacy-policy.html" style="color:var(--gold)">Privacy Policy</a>.</p>
@@ -710,14 +694,24 @@ Founder, The Medley Group">
       e.preventDefault();
       if(submitting)return; submitting=true;
       note.className='formnote';note.textContent='Sending…';
-      var data=Object.fromEntries(new FormData(f).entries());
+      /* Map the visible four-step form to Forminit's fi-{block}-{name} schema.
+         The Form ID is a PUBLIC endpoint identifier (your email stays hidden
+         behind it on Forminit's side), so it is safe in page source. */
+      var FORMINIT_FORM_ID='ip39lg36ov4';
+      var fval=function(n){var el=f.querySelector('[name="'+n+'"]');return (el&&el.value)?el.value.trim():'';};
+      var details=[['Financing type',val('f_type')],['Amount',val('f_amount')],['Project stage',val('f_stage')],['Company',fval('Company')],['Project location',fval('Project Location')],['Property type',fval('Property Type')]].filter(function(x){return x[1];}).map(function(x){return x[0]+': '+x[1];}).join('\n');
+      var msg=fval('Message');
+      var fd=new FormData();
+      fd.append('fi-sender-fullName', fval('Name'));
+      fd.append('fi-sender-email', fval('Email'));
+      if(fval('Phone')) fd.append('fi-sender-phone', fval('Phone'));
+      fd.append('fi-text-message', details+(msg?('\n\nMessage:\n'+msg):''));
       try{
-        var r=await fetch('https://formsubmit.co/ajax/fred@themedleygroup.net',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+        var r=await fetch('https://forminit.com/f/'+FORMINIT_FORM_ID,{method:'POST',headers:{Accept:'application/json'},body:fd});
         var j=null; try{ j=await r.json(); }catch(_){}
-        /* Only treat as delivered when FormSubmit explicitly confirms success
-           per its documented AJAX response: {"success":"true"}. */
-        var accepted = r.ok && j && (j.success===true || j.success==='true');
-        if(!accepted) throw new Error('not_accepted');
+        /* Forminit confirms delivery with HTTP 200 and {"success": true}. */
+        var accepted = r.ok && j && j.success===true;
+        if(!accepted) throw new Error((j&&j.error)||('http_'+r.status));
         stepDone(steps.length-1);
         track('generate_lead',{lead_source:'consultation_form',form_name:'project_consultation',financing_type:val('f_type'),financing_amount_range:val('f_amount')});
         started=false; doneSteps={};
