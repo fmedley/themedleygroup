@@ -553,7 +553,7 @@
     <span class="eyebrow">Contact Us</span>
     <h2>Let's discuss your project.</h2>
     <div class="grid">
-      <form class="cform mstep" id="contactForm" action="https://forminit.com/f/ip39lg36ov4" method="POST">
+      <form class="cform mstep" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
         <h3>Request a Consultation</h3>
         <div class="mtop"><span class="mstepnum" id="mStepNum">Step 1 of 4</span></div>
         <div class="mbar"><span></span></div>
@@ -606,9 +606,10 @@
         <input type="hidden" name="Financing Type" id="f_type">
         <input type="hidden" name="Loan Amount" id="f_amount">
         <input type="hidden" name="Project Stage" id="f_stage">
-        <!-- Submission is sent to Forminit via fetch (fi- fields built in JS on submit).
-             Spam protection, allowed-domains, and the email notification to
-             fred@themedleygroup.net are configured in the Forminit dashboard. -->
+        <!-- Web3Forms public access key (safe in page source by design) — also enables a no-JS fallback POST. -->
+        <input type="hidden" name="access_key" value="bf9705a8-6ddb-490d-ae07-73ec76853f5b">
+        <!-- Honeypot: hidden from people; a bot that ticks it is filtered as spam by Web3Forms. -->
+        <input type="checkbox" name="botcheck" class="hpfield" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
         <div class="formnote" id="formNote" role="status" aria-live="polite"></div>
         <p class="mcall">Prefer to talk it through? Call <a href="tel:+17025308847">(702)&nbsp;530-8847</a></p>
         <p class="mpriv">We respect your privacy. The information you share is used only to respond to your inquiry — never sold. See our <a href="privacy-policy.html" style="color:var(--gold)">Privacy Policy</a>.</p>
@@ -693,31 +694,34 @@
     f.addEventListener('submit',async function(e){
       e.preventDefault();
       if(submitting)return; submitting=true;
+      var sendBtn=f.querySelector('[type="submit"]'); if(sendBtn) sendBtn.disabled=true; /* loading state + dedup */
       note.className='formnote';note.textContent='Sending…';
-      /* Map the visible four-step form to Forminit's fi-{block}-{name} schema.
-         The Form ID is a PUBLIC endpoint identifier (your email stays hidden
-         behind it on Forminit's side), so it is safe in page source. */
-      var FORMINIT_FORM_ID='ip39lg36ov4';
+      /* Submit to Web3Forms. The access key is PUBLIC by design (safe in page
+         source). Every field is sent as its own named key, so the notification
+         email is clean and all data is preserved; Reply-To is set to the
+         applicant's email when well-formed. No PII is sent to analytics. */
       var fval=function(n){var el=f.querySelector('[name="'+n+'"]');return (el&&el.value)?el.value.trim():'';};
-      /* Reliability first. Forminit strictly validates its sender blocks
-         (name: letters/space/-/'/. only; phone: E.164 only), so a normally
-         typed name or phone would be REJECTED (HTTP 400) and the lead lost.
-         We therefore send every field inside the free-text message block,
-         which accepts any characters, and attach the structured sender email
-         only when it is well-formed — so nothing a prospect types can block
-         a submission. */
       var em=fval('Email');
-      var details=[['Name',fval('Name')],['Email',em],['Phone',fval('Phone')],['Financing type',val('f_type')],['Amount',val('f_amount')],['Project stage',val('f_stage')],['Company',fval('Company')],['Project location',fval('Project Location')],['Property type',fval('Property Type')]].filter(function(x){return x[1];}).map(function(x){return x[0]+': '+x[1];}).join('\n');
-      var msg=fval('Message');
-      var fd=new FormData();
-      if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) fd.append('fi-sender-email', em);
-      fd.append('fi-text-message', details+(msg?('\n\nMessage:\n'+msg):''));
+      var payload={access_key:'bf9705a8-6ddb-490d-ae07-73ec76853f5b',subject:'New Financing Inquiry | The Medley Group',from_name:'The Medley Group Website'};
+      var put=function(k,v){ if(v) payload[k]=v; };
+      put('Name',fval('Name'));
+      put('Email',em);
+      put('Phone',fval('Phone'));
+      put('Financing Type',val('f_type'));
+      put('Financing Amount',val('f_amount'));
+      put('Project Stage',val('f_stage'));
+      put('Company',fval('Company'));
+      put('Project Location',fval('Project Location'));
+      put('Property Type',fval('Property Type'));
+      put('Message',fval('Message'));
+      var bot=f.querySelector('[name="botcheck"]'); if(bot&&bot.checked) payload.botcheck=true; /* honeypot: only a bot ticks this */
+      if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) payload.replyto=em; /* Reply-To = applicant */
       try{
-        var r=await fetch('https://forminit.com/f/'+FORMINIT_FORM_ID,{method:'POST',headers:{Accept:'application/json'},body:fd});
+        var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
         var j=null; try{ j=await r.json(); }catch(_){}
-        /* Forminit confirms delivery with HTTP 200 and {"success": true}. */
-        var accepted = r.ok && j && j.success===true;
-        if(!accepted) throw new Error((j&&j.error)||('http_'+r.status));
+        /* Web3Forms confirms delivery with HTTP 200 and {"success": true}. */
+        var accepted = r.status===200 && j && j.success===true;
+        if(!accepted) throw new Error((j&&j.message)||('http_'+r.status));
         stepDone(steps.length-1);
         track('generate_lead',{lead_source:'consultation_form',form_name:'project_consultation',financing_type:val('f_type'),financing_amount_range:val('f_amount')});
         started=false; doneSteps={};
@@ -729,7 +733,7 @@
            offer retry + direct contact. No success message and no generate_lead. */
         note.className='formnote err';
         note.innerHTML='We couldn’t send your request just now. Please press “Send Request” to try again, or contact us directly at <a href="mailto:info@themedleygroup.net" style="color:var(--gold-deep);font-weight:700">info@TheMedleyGroup.net</a> or <a href="tel:+17025308847" style="color:var(--gold-deep);font-weight:700">(702)&nbsp;530-8847</a>. Your details below have been saved.';
-      }finally{ submitting=false; }
+      }finally{ submitting=false; if(sendBtn) sendBtn.disabled=false; }
     });
   })();
 </script>
