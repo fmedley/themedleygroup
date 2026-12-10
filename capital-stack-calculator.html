@@ -315,6 +315,7 @@
   function money(v){var r;if(v>=100){r=Math.round(v).toLocaleString('en-US');}else{var x=Math.round(v*10)/10;r=(x%1===0)?x.toFixed(0):x.toFixed(1);}return '$'+r+'M';}
   function fmt(n){return Math.round(n).toLocaleString('en-US');}
   function parseNum(s){return parseFloat(String(s).replace(/[^0-9.]/g,''));}
+  function liveFmt(el){var sel=(el.selectionStart==null)?el.value.length:el.selectionStart;var before=el.value.slice(0,sel).replace(/\D/g,'').length;var digits=el.value.replace(/\D/g,'');var out=digits?parseInt(digits,10).toLocaleString('en-US'):'';el.value=out;var p=0,c=0;while(p<out.length&&c<before){var cc=out.charCodeAt(p);if(cc>=48&&cc<=57)c++;p++;}try{el.setSelectionRange(p,p);}catch(e){}}
   function ga(name,params){if(typeof window.gtag==='function'){try{window.gtag('event',name,params||{});}catch(e){}}}
   function engage(){if(!engaged){engaged=true;ga('calculator_start',{event_category:'calculator',event_label:'capital_stack'});}}
   var calcTimer;function calcEvent(){clearTimeout(calcTimer);calcTimer=setTimeout(function(){ga('calculator_used',{calculator_name:'capital_stack',financing_gap_status:lastGapStatus});},1200);}
@@ -365,8 +366,8 @@
   bindRange('mezzRange',function(v){mezzPct=v;});
   bindRange('prefRange',function(v){prefPct=v;});
   bindRange('sponsorRange',function(v){sponsorPct=v;});
-  $('costNum').addEventListener('input',function(){var v=parseNum(this.value);if(!isNaN(v)){costM=v/1e6;engage();calcEvent();render();}});
-  function bindNum(id,setter){$(id).addEventListener('input',function(){var v=parseNum(this.value);if(!isNaN(v)&&costM>0){setter((v/1e6)/costM*100);engage();calcEvent();render();}});}
+  $('costNum').addEventListener('input',function(){liveFmt(this);var v=parseNum(this.value);if(!isNaN(v)){costM=v/1e6;engage();calcEvent();render();}});
+  function bindNum(id,setter){$(id).addEventListener('input',function(){liveFmt(this);var v=parseNum(this.value);if(!isNaN(v)&&costM>0){setter((v/1e6)/costM*100);engage();calcEvent();render();}});}
   bindNum('seniorNum',function(p){seniorPct=p;});
   bindNum('mezzNum',function(p){mezzPct=p;});
   bindNum('prefNum',function(p){prefPct=p;});
