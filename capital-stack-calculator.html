@@ -212,9 +212,9 @@
  <div class="calc">
   <div class="panel">
     <div class="ctrl">
-      <label>Total project cost <span class="val" id="costVal">$50M</span></label>
-      <input type="range" id="costRange" min="5" max="500" step="5" value="50" aria-label="Total project cost in millions">
-      <div class="usdwrap" style="margin-top:9px"><input type="text" inputmode="numeric" id="costNum" class="numin" value="50,000,000" aria-label="Total project cost in dollars"><span class="hint">$</span></div>
+      <label>Total project cost <span class="val" id="costVal">$0M</span></label>
+      <input type="range" id="costRange" min="0" max="500" step="5" value="0" aria-label="Total project cost in dollars">
+      <div class="usdwrap" style="margin-top:9px"><input type="text" inputmode="numeric" id="costNum" class="numin" value="0" placeholder="e.g. 50,000,000" aria-label="Total project cost in dollars"><span class="hint">$</span></div>
     </div>
     <div class="ctrl">
       <label style="margin-bottom:0">Enter each layer as</label>
@@ -225,9 +225,9 @@
     </div>
     <div class="divid"></div>
     <div class="ctrl">
-      <label>Senior debt <span class="val" id="seniorVal">60% &middot; $30M</span></label>
-      <input type="range" id="seniorRange" min="0" max="90" step="1" value="60" data-ctl="pct" aria-label="Senior debt percentage">
-      <div class="usdwrap" data-ctl="usd" hidden><input type="text" inputmode="numeric" id="seniorNum" class="numin" value="30,000,000" aria-label="Senior debt in dollars"><span class="hint">$</span></div>
+      <label>Senior debt <span class="val" id="seniorVal">0% &middot; $0M</span></label>
+      <input type="range" id="seniorRange" min="0" max="90" step="1" value="0" data-ctl="pct" aria-label="Senior debt percentage">
+      <div class="usdwrap" data-ctl="usd" hidden><input type="text" inputmode="numeric" id="seniorNum" class="numin" value="0" placeholder="e.g. 30,000,000" aria-label="Senior debt in dollars"><span class="hint">$</span></div>
     </div>
     <div class="ctrl">
       <label>Mezzanine debt <span class="opt">optional</span> <span class="val" id="mezzVal">0% &middot; $0M</span></label>
@@ -240,9 +240,9 @@
       <div class="usdwrap" data-ctl="usd" hidden><input type="text" inputmode="numeric" id="prefNum" class="numin" value="0" aria-label="Preferred equity in dollars"><span class="hint">$</span></div>
     </div>
     <div class="ctrl">
-      <label>Common Equity (Sponsor &amp; Investors) <span class="val" id="sponsorVal">20% &middot; $10M</span></label>
-      <input type="range" id="sponsorRange" min="0" max="100" step="1" value="20" data-ctl="pct" aria-label="Sponsor equity percentage">
-      <div class="usdwrap" data-ctl="usd" hidden><input type="text" inputmode="numeric" id="sponsorNum" class="numin" value="10,000,000" aria-label="Sponsor equity in dollars"><span class="hint">$</span></div>
+      <label>Common Equity (Sponsor &amp; Investors) <span class="val" id="sponsorVal">0% &middot; $0M</span></label>
+      <input type="range" id="sponsorRange" min="0" max="100" step="1" value="0" data-ctl="pct" aria-label="Sponsor equity percentage">
+      <div class="usdwrap" data-ctl="usd" hidden><input type="text" inputmode="numeric" id="sponsorNum" class="numin" value="0" placeholder="e.g. 10,000,000" aria-label="Sponsor equity in dollars"><span class="hint">$</span></div>
     </div>
   </div>
 
@@ -254,23 +254,23 @@
     </div>
     <div class="stackviz">
       <div class="bar" aria-hidden="true">
-        <div class="seg gap" id="segGap" style="height:20%"></div>
-        <div class="seg sponsor" id="segSponsor" style="height:20%"></div>
+        <div class="seg gap" id="segGap" style="height:100%"></div>
+        <div class="seg sponsor" id="segSponsor" style="height:0%"></div>
         <div class="seg pref" id="segPref" style="height:0%"></div>
         <div class="seg mezz" id="segMezz" style="height:0%"></div>
-        <div class="seg senior" id="segSenior" style="height:60%"></div>
+        <div class="seg senior" id="segSenior" style="height:0%"></div>
       </div>
       <div class="legend">
-        <div class="leg gaprow" id="legRowGap"><span class="sw" style="background:var(--gold)"></span><div><div class="nm">Financing gap &mdash; still to raise</div><div class="amt" id="legGap">$10M</div><div class="pc" id="legGapPc">20% of cost</div></div></div>
-        <div class="leg" id="legRowSponsor"><span class="sw" style="background:#93a1ab"></span><div><div class="nm">Common equity (sponsor &amp; investors)</div><div class="amt" id="legSponsor">$10M</div><div class="pc" id="legSponsorPc">20% of cost</div></div></div>
+        <div class="leg gaprow" id="legRowGap"><span class="sw" style="background:var(--gold)"></span><div><div class="nm">Financing gap &mdash; still to raise</div><div class="amt" id="legGap">$0M</div><div class="pc" id="legGapPc">0% of cost</div></div></div>
+        <div class="leg" id="legRowSponsor"><span class="sw" style="background:#93a1ab"></span><div><div class="nm">Common equity (sponsor &amp; investors)</div><div class="amt" id="legSponsor">$0M</div><div class="pc" id="legSponsorPc">0% of cost</div></div></div>
         <div class="leg zero" id="legRowPref"><span class="sw" style="background:#5f7183"></span><div><div class="nm">Preferred equity</div><div class="amt" id="legPref">$0M</div><div class="pc" id="legPrefPc">0% of cost</div></div></div>
         <div class="leg zero" id="legRowMezz"><span class="sw" style="background:#3c5064"></span><div><div class="nm">Mezzanine debt</div><div class="amt" id="legMezz">$0M</div><div class="pc" id="legMezzPc">0% of cost</div></div></div>
-        <div class="leg" id="legRowSenior"><span class="sw" style="background:#223241"></span><div><div class="nm">Senior debt</div><div class="amt" id="legSenior">$30M</div><div class="pc" id="legSeniorPc">60% of cost</div></div></div>
+        <div class="leg" id="legRowSenior"><span class="sw" style="background:#223241"></span><div><div class="nm">Senior debt</div><div class="amt" id="legSenior">$0M</div><div class="pc" id="legSeniorPc">0% of cost</div></div></div>
       </div>
     </div>
     <div class="gapcard" id="gapCard">
       <div class="lab">Additional capital required</div>
-      <div class="big" id="gapBig">$10M</div>
+      <div class="big" id="gapBig">$0M</div>
       <div class="sub">to be sourced as mezzanine, preferred equity, or additional common equity</div>
     </div>
     <div class="overcap" id="overCap" hidden></div>
@@ -309,7 +309,7 @@
 </div></footer>
 <script>
 (function(){
-  var costM=50, seniorPct=60, mezzPct=0, prefPct=0, sponsorPct=20, mode='usd', engaged=false, lastGapStatus='gap_exists';
+  var costM=0, seniorPct=0, mezzPct=0, prefPct=0, sponsorPct=0, mode='usd', engaged=false, lastGapStatus='gap_exists';
   function $(id){return document.getElementById(id);}
   function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
   function money(v){var r;if(v>=100){r=Math.round(v).toLocaleString('en-US');}else{var x=Math.round(v*10)/10;r=(x%1===0)?x.toFixed(0):x.toFixed(1);}return '$'+r+'M';}
@@ -319,7 +319,7 @@
   function engage(){if(!engaged){engaged=true;ga('calculator_start',{event_category:'calculator',event_label:'capital_stack'});}}
   var calcTimer;function calcEvent(){clearTimeout(calcTimer);calcTimer=setTimeout(function(){ga('calculator_used',{calculator_name:'capital_stack',financing_gap_status:lastGapStatus});},1200);}
   function render(){
-    costM=clamp(costM,1,2000);
+    costM=clamp(costM,0,2000);
     seniorPct=clamp(seniorPct,0,100);mezzPct=clamp(mezzPct,0,100);prefPct=clamp(prefPct,0,100);sponsorPct=clamp(sponsorPct,0,100);
     var sum=seniorPct+mezzPct+prefPct+sponsorPct;
     var gapPct=100-sum, over=gapPct<-0.01;
@@ -351,7 +351,7 @@
     if(over){oc.hidden=false;oc.textContent='Your layers add up to '+Math.round(sum)+'% of total cost — more than 100%. There is no financing gap to fill; reduce one or more layers to size the capital you still need to raise.';}
     else{oc.hidden=true;oc.textContent='';}
     // sync inputs
-    $('costRange').value=clamp(costM,5,500);
+    $('costRange').value=clamp(costM,0,500);
     if(document.activeElement!==$('costNum'))$('costNum').value=fmt(costM*1e6);
     $('seniorRange').value=Math.round(seniorPct);$('mezzRange').value=Math.round(mezzPct);$('prefRange').value=Math.round(prefPct);$('sponsorRange').value=Math.round(sponsorPct);
     if(document.activeElement!==$('seniorNum'))$('seniorNum').value=fmt(sN*1e6);
@@ -371,7 +371,7 @@
   bindNum('mezzNum',function(p){mezzPct=p;});
   bindNum('prefNum',function(p){prefPct=p;});
   bindNum('sponsorNum',function(p){sponsorPct=p;});
-  ['costNum','seniorNum','mezzNum','prefNum','sponsorNum'].forEach(function(id){$(id).addEventListener('blur',render);});
+  ['costNum','seniorNum','mezzNum','prefNum','sponsorNum'].forEach(function(id){var el=$(id);el.addEventListener('blur',render);el.addEventListener('focus',function(){this.select();});});
   function setMode(m){mode=m;$('modePct').classList.toggle('on',m==='pct');$('modeUsd').classList.toggle('on',m==='usd');
     document.querySelectorAll('[data-ctl=pct]').forEach(function(el){el.hidden=(m!=='pct');});
     document.querySelectorAll('[data-ctl=usd]').forEach(function(el){el.hidden=(m!=='usd');});render();}
