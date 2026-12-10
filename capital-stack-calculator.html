@@ -214,7 +214,7 @@
     <div class="ctrl">
       <label>Total project cost <span class="val" id="costVal">$50M</span></label>
       <input type="range" id="costRange" min="5" max="500" step="5" value="50" aria-label="Total project cost in millions">
-      <div class="usdwrap" style="margin-top:9px"><input type="number" id="costNum" class="numin" min="1" max="2000" step="1" value="50" aria-label="Total project cost in millions"><span class="hint">$ millions</span></div>
+      <div class="usdwrap" style="margin-top:9px"><input type="text" inputmode="numeric" id="costNum" class="numin" value="50,000,000" aria-label="Total project cost in dollars"><span class="hint">$</span></div>
     </div>
     <div class="ctrl">
       <label style="margin-bottom:0">Enter each layer as</label>
@@ -227,22 +227,22 @@
     <div class="ctrl">
       <label>Senior debt <span class="val" id="seniorVal">60% &middot; $30M</span></label>
       <input type="range" id="seniorRange" min="0" max="90" step="1" value="60" data-ctl="pct" aria-label="Senior debt percentage">
-      <div class="usdwrap" data-ctl="usd" hidden><input type="number" id="seniorNum" class="numin" min="0" step="1" value="30" aria-label="Senior debt in millions"><span class="hint">$ millions</span></div>
+      <div class="usdwrap" data-ctl="usd" hidden><input type="text" inputmode="numeric" id="seniorNum" class="numin" value="30,000,000" aria-label="Senior debt in dollars"><span class="hint">$</span></div>
     </div>
     <div class="ctrl">
       <label>Mezzanine debt <span class="opt">optional</span> <span class="val" id="mezzVal">0% &middot; $0M</span></label>
       <input type="range" id="mezzRange" min="0" max="50" step="1" value="0" data-ctl="pct" aria-label="Mezzanine debt percentage">
-      <div class="usdwrap" data-ctl="usd" hidden><input type="number" id="mezzNum" class="numin" min="0" step="1" value="0" aria-label="Mezzanine debt in millions"><span class="hint">$ millions</span></div>
+      <div class="usdwrap" data-ctl="usd" hidden><input type="text" inputmode="numeric" id="mezzNum" class="numin" value="0" aria-label="Mezzanine debt in dollars"><span class="hint">$</span></div>
     </div>
     <div class="ctrl">
       <label>Preferred equity <span class="opt">optional</span> <span class="val" id="prefVal">0% &middot; $0M</span></label>
       <input type="range" id="prefRange" min="0" max="50" step="1" value="0" data-ctl="pct" aria-label="Preferred equity percentage">
-      <div class="usdwrap" data-ctl="usd" hidden><input type="number" id="prefNum" class="numin" min="0" step="1" value="0" aria-label="Preferred equity in millions"><span class="hint">$ millions</span></div>
+      <div class="usdwrap" data-ctl="usd" hidden><input type="text" inputmode="numeric" id="prefNum" class="numin" value="0" aria-label="Preferred equity in dollars"><span class="hint">$</span></div>
     </div>
     <div class="ctrl">
       <label>Common Equity (Sponsor &amp; Investors) <span class="val" id="sponsorVal">20% &middot; $10M</span></label>
       <input type="range" id="sponsorRange" min="0" max="100" step="1" value="20" data-ctl="pct" aria-label="Sponsor equity percentage">
-      <div class="usdwrap" data-ctl="usd" hidden><input type="number" id="sponsorNum" class="numin" min="0" step="1" value="10" aria-label="Sponsor equity in millions"><span class="hint">$ millions</span></div>
+      <div class="usdwrap" data-ctl="usd" hidden><input type="text" inputmode="numeric" id="sponsorNum" class="numin" value="10,000,000" aria-label="Sponsor equity in dollars"><span class="hint">$</span></div>
     </div>
   </div>
 
@@ -313,6 +313,8 @@
   function $(id){return document.getElementById(id);}
   function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
   function money(v){var r;if(v>=100){r=Math.round(v).toLocaleString('en-US');}else{var x=Math.round(v*10)/10;r=(x%1===0)?x.toFixed(0):x.toFixed(1);}return '$'+r+'M';}
+  function fmt(n){return Math.round(n).toLocaleString('en-US');}
+  function parseNum(s){return parseFloat(String(s).replace(/[^0-9.]/g,''));}
   function ga(name,params){if(typeof window.gtag==='function'){try{window.gtag('event',name,params||{});}catch(e){}}}
   function engage(){if(!engaged){engaged=true;ga('calculator_start',{event_category:'calculator',event_label:'capital_stack'});}}
   var calcTimer;function calcEvent(){clearTimeout(calcTimer);calcTimer=setTimeout(function(){ga('calculator_used',{calculator_name:'capital_stack',financing_gap_status:lastGapStatus});},1200);}
@@ -350,12 +352,12 @@
     else{oc.hidden=true;oc.textContent='';}
     // sync inputs
     $('costRange').value=clamp(costM,5,500);
-    if(document.activeElement!==$('costNum'))$('costNum').value=Math.round(costM);
+    if(document.activeElement!==$('costNum'))$('costNum').value=fmt(costM*1e6);
     $('seniorRange').value=Math.round(seniorPct);$('mezzRange').value=Math.round(mezzPct);$('prefRange').value=Math.round(prefPct);$('sponsorRange').value=Math.round(sponsorPct);
-    if(document.activeElement!==$('seniorNum'))$('seniorNum').value=Math.round(sN);
-    if(document.activeElement!==$('mezzNum'))$('mezzNum').value=Math.round(mN);
-    if(document.activeElement!==$('prefNum'))$('prefNum').value=Math.round(pN);
-    if(document.activeElement!==$('sponsorNum'))$('sponsorNum').value=Math.round(spN);
+    if(document.activeElement!==$('seniorNum'))$('seniorNum').value=fmt(sN*1e6);
+    if(document.activeElement!==$('mezzNum'))$('mezzNum').value=fmt(mN*1e6);
+    if(document.activeElement!==$('prefNum'))$('prefNum').value=fmt(pN*1e6);
+    if(document.activeElement!==$('sponsorNum'))$('sponsorNum').value=fmt(spN*1e6);
   }
   function bindRange(id,setter){$(id).addEventListener('input',function(){setter(+this.value);engage();calcEvent();render();});}
   bindRange('costRange',function(v){costM=v;});
@@ -363,12 +365,13 @@
   bindRange('mezzRange',function(v){mezzPct=v;});
   bindRange('prefRange',function(v){prefPct=v;});
   bindRange('sponsorRange',function(v){sponsorPct=v;});
-  $('costNum').addEventListener('input',function(){var v=parseFloat(this.value);if(!isNaN(v)){costM=v;engage();calcEvent();render();}});
-  function bindNum(id,setter){$(id).addEventListener('input',function(){var v=parseFloat(this.value);if(!isNaN(v)&&costM>0){setter(v/costM*100);engage();calcEvent();render();}});}
+  $('costNum').addEventListener('input',function(){var v=parseNum(this.value);if(!isNaN(v)){costM=v/1e6;engage();calcEvent();render();}});
+  function bindNum(id,setter){$(id).addEventListener('input',function(){var v=parseNum(this.value);if(!isNaN(v)&&costM>0){setter((v/1e6)/costM*100);engage();calcEvent();render();}});}
   bindNum('seniorNum',function(p){seniorPct=p;});
   bindNum('mezzNum',function(p){mezzPct=p;});
   bindNum('prefNum',function(p){prefPct=p;});
   bindNum('sponsorNum',function(p){sponsorPct=p;});
+  ['costNum','seniorNum','mezzNum','prefNum','sponsorNum'].forEach(function(id){$(id).addEventListener('blur',render);});
   function setMode(m){mode=m;$('modePct').classList.toggle('on',m==='pct');$('modeUsd').classList.toggle('on',m==='usd');
     document.querySelectorAll('[data-ctl=pct]').forEach(function(el){el.hidden=(m!=='pct');});
     document.querySelectorAll('[data-ctl=usd]').forEach(function(el){el.hidden=(m!=='usd');});render();}
