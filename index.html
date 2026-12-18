@@ -333,6 +333,8 @@
   </div>
 </header>
 
+<main>
+
 <!-- ======================= ABOUT ======================= -->
 <section class="about" id="about">
   <div class="wrap grid">
@@ -595,13 +597,13 @@
           </div>
           <div class="step" data-step="3" hidden>
             <p class="mq">Where can we reach you?</p>
-            <div class="field"><label>Name <span class="req">*</span></label><input type="text" name="Name" autocomplete="name" required></div>
-            <div class="field"><label>Company <span style="color:var(--muted);font-weight:500">(optional)</span></label><input type="text" name="Company" autocomplete="organization"></div>
-            <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="Email" autocomplete="email" required></div>
-            <div class="field"><label>Phone</label><input type="tel" name="Phone" autocomplete="tel"></div>
-            <div class="field"><label>Project location <span style="color:var(--muted);font-weight:500">(city &amp; state)</span></label><input type="text" name="Project Location" placeholder="e.g., Las Vegas, NV"></div>
-            <div class="field"><label>Property type <span style="color:var(--muted);font-weight:500">(optional)</span></label><select name="Property Type"><option value="">Select…</option><option>Hotel / hospitality</option><option>Casino / gaming</option><option>Multifamily / apartments</option><option>Construction / development</option><option>Retail / mixed-use</option><option>Healthcare / medical</option><option>Office</option><option>Industrial</option><option>Stadium / sports venue</option><option>Other</option></select></div>
-            <div class="field"><label>Anything else? <span style="color:var(--muted);font-weight:500">(optional)</span></label><textarea name="Message"></textarea></div>
+            <div class="field"><label>Name <span class="req">*</span></label><input type="text" name="Name" autocomplete="name" aria-label="Name" required></div>
+            <div class="field"><label>Company <span style="color:var(--muted);font-weight:500">(optional)</span></label><input type="text" name="Company" autocomplete="organization" aria-label="Company"></div>
+            <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="Email" autocomplete="email" aria-label="Email" required></div>
+            <div class="field"><label>Phone</label><input type="tel" name="Phone" autocomplete="tel" aria-label="Phone"></div>
+            <div class="field"><label>Project location <span style="color:var(--muted);font-weight:500">(city &amp; state)</span></label><input type="text" name="Project Location" placeholder="e.g., Las Vegas, NV" aria-label="Project location"></div>
+            <div class="field"><label>Property type <span style="color:var(--muted);font-weight:500">(optional)</span></label><select name="Property Type" aria-label="Property type"><option value="">Select…</option><option>Hotel / hospitality</option><option>Casino / gaming</option><option>Multifamily / apartments</option><option>Construction / development</option><option>Retail / mixed-use</option><option>Healthcare / medical</option><option>Office</option><option>Industrial</option><option>Stadium / sports venue</option><option>Other</option></select></div>
+            <div class="field"><label>Anything else? <span style="color:var(--muted);font-weight:500">(optional)</span></label><textarea name="Message" aria-label="Additional details"></textarea></div>
             <div class="mrow"><button type="button" class="back">← Back</button><button class="btn" type="submit">Send Request</button></div>
           </div>
         </div>
@@ -640,6 +642,8 @@
 </section>
 
 <!-- ======================= FOOTER ======================= -->
+</main>
+
 <footer class="foot">
   <div class="wrap">
     <div class="frow">
