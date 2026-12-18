@@ -28,7 +28,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"FinancialService","@id":"https://www.themedleygroup.net/#org","name":"The Medley Group","url":"https://www.themedleygroup.net/","email":"info@themedleygroup.net","sameAs":["https://www.linkedin.com/company/the-medley-group/","https://www.crunchbase.com/organization/the-medley-group"],"areaServed":"US","founder":{"@id":"https://www.themedleygroup.net/about.html#fred"}},{"@type":"Person","@id":"https://www.themedleygroup.net/about.html#fred","name":"Fred Medley","jobTitle":"Founder & Chief Executive Officer","worksFor":{"@id":"https://www.themedleygroup.net/#org"},"image":"https://www.themedleygroup.net/fred-medley.jpg","description":"Founder and CEO of The Medley Group, arranging commercial real estate financing from $10 million to $400 million and beyond. Background spanning commercial banking, real estate development, financial services, and government leadership, including service as a U.S. Marine Corps Presidential Honor Guard, Director of the Indiana Department of Insurance, and Commissioner on the Indiana Parole Board.","knowsAbout":["Commercial real estate financing","Debt and equity financing","Mezzanine financing","Capital stack structuring","Construction financing","Bridge and acquisition financing"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.themedleygroup.net/"},{"@type":"ListItem","position":2,"name":"About","item":"https://www.themedleygroup.net/about.html"}]}]}
 </script>
 <style>
-  :root{--navy:#223241;--navy-deep:#16222d;--gold:#f2c431;--gold-deep:#d9ad1f;--ink:#1e2b38;--paper:#f7f3ea;--paper-2:#efe8d9;--muted:#5d6b78;--white:#fff;
+  :root{--navy:#223241;--navy-deep:#16222d;--gold:#f2c431;--gold-deep:#d9ad1f;--gold-text:#846310;--ink:#1e2b38;--paper:#f7f3ea;--paper-2:#efe8d9;--muted:#5d6b78;--white:#fff;
     --fh:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,Arial,sans-serif;
     --gut:max(18px,env(safe-area-inset-left,0px));--gutr:max(18px,env(safe-area-inset-right,0px));color-scheme:light}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -55,11 +55,11 @@
   .portrait{width:clamp(180px,24vw,250px);height:clamp(180px,24vw,250px);object-fit:cover;object-position:center top;border-radius:18px;border:3px solid var(--gold);flex:none;box-shadow:0 14px 40px rgba(0,0,0,.3)}
   section{padding-block:clamp(40px,5.5vw,70px)}
   section.alt{background:var(--paper-2)}
-  .eyebrow2{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+  .eyebrow2{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text)}
   h2{font-family:var(--fh);font-weight:600;line-height:1.16;color:var(--ink);font-size:clamp(23px,3vw,34px);margin:10px 0 16px;text-wrap:balance}
   .prose p{color:#44525f;font-size:clamp(15.5px,1.2vw,17px);max-width:70ch;margin-bottom:17px}
   .prose p .hl{color:var(--ink);font-weight:600}
-  .prose a{color:var(--gold-deep);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(217,173,31,.4)}
+  .prose a{color:var(--gold-text);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(217,173,31,.4)}
   .prose a:hover{border-bottom-color:var(--gold-deep)}
   .pull{font-family:var(--fh);font-weight:600;font-size:clamp(19px,2.3vw,26px);color:var(--ink);line-height:1.3;max-width:24ch;margin:4px 0 2px}
   .excols{columns:2;column-gap:40px;max-width:70ch;margin-top:6px}
@@ -68,7 +68,7 @@
   ul.ticks li{position:relative;padding-left:26px;margin-bottom:11px;color:#3c4a57;font-size:16px;font-weight:500;break-inside:avoid}
   ul.ticks li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border-radius:3px;background:var(--gold)}
   ul.ticks li a{color:#3c4a57;text-decoration:none;border-bottom:1px solid rgba(217,173,31,.5)}
-  ul.ticks li a:hover{color:var(--gold-deep)}
+  ul.ticks li a:hover{color:var(--gold-text)}
   .feat{background:linear-gradient(180deg,#1b2a38,var(--navy-deep));color:#fff}
   .feat .eyebrow2{color:var(--gold)}
   .feat h2{color:#fff}
@@ -80,7 +80,7 @@
   .usmcrow figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.4}
   @media(max-width:720px){.usmcrow{grid-template-columns:1fr}.usmc{max-width:420px}}
   .proof{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;margin-top:26px;padding-top:24px;border-top:1px solid #e0d6c0}
-  .proof .big{font-family:var(--fh);font-weight:600;font-size:clamp(21px,2.4vw,28px);color:var(--gold-deep);line-height:1}
+  .proof .big{font-family:var(--fh);font-weight:600;font-size:clamp(21px,2.4vw,28px);color:var(--gold-text);line-height:1}
   .proof .lbl{color:var(--muted);font-size:14px;margin-right:4px}
   .cta{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(28px,4vw,48px);text-align:center}
   .cta .eyebrow2{color:var(--gold)}
@@ -127,6 +127,7 @@
   <a class="callbtn" href="tel:+17025308847" aria-label="Call The Medley Group at (702) 530-8847"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(702) 530-8847</a>
   </nav>
 </header>
+<main>
 <nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a> &nbsp;/&nbsp; About</div></nav>
 
 <section class="band"><div class="wrap">
@@ -210,6 +211,7 @@
   <a class="second" href="tel:+17025308847">or speak directly with our founder — (702) 530-8847</a>
 </div></div></section>
 
+</main>
 <footer class="foot"><div class="wrap">
   <div class="frow">
     <div class="fbrand">THE MEDLEY GROUP</div>

@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
   :root{
-    --gold-deep:#d9ad1f; --gold:#f2c431; --ink:#1e2b38; --muted:#5d6b78;
+    --gold-deep:#d9ad1f;--gold-text:#846310; --gold:#f2c431; --ink:#1e2b38; --muted:#5d6b78;
     --navy-deep:#16222d; --navy:#223241; --paper:#f7f3ea; --white:#fff;
     --fh:'Fraunces',Georgia,serif; --fb:'Inter',system-ui,Arial,sans-serif;
     --gut:max(18px,env(safe-area-inset-left,0px));
@@ -47,7 +47,7 @@
   main{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(44px,8vw,96px) var(--gut)}
   .e404{max-width:660px;text-align:center}
   .mark{width:clamp(52px,9vw,64px);height:auto;margin:0 auto 18px;display:block}
-  .e404 .bignum{font-family:var(--fh);font-weight:700;font-size:clamp(78px,19vw,150px);line-height:.88;color:var(--gold-deep);letter-spacing:-.02em;margin:0}
+  .e404 .bignum{font-family:var(--fh);font-weight:700;font-size:clamp(78px,19vw,150px);line-height:.88;color:var(--gold-text);letter-spacing:-.02em;margin:0}
   .e404 h1{font-family:var(--fh);font-weight:600;color:var(--navy);font-size:clamp(25px,4.6vw,38px);margin:6px 0 14px;text-wrap:balance}
   .e404 p{color:var(--muted);font-size:clamp(15px,2vw,17px);line-height:1.65;max-width:50ch;margin:0 auto 30px}
   .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -60,7 +60,7 @@
   .b-out:hover{background:var(--navy);color:#fff}
   .btns a:hover{transform:translateY(-1px)}
   .callline{margin-top:24px;font-size:14px;color:var(--muted)}
-  .callline a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+  .callline a{color:var(--gold-text);font-weight:700;text-decoration:none}
 
   /* Footer */
   .foot{background:#101a23;color:rgba(255,255,255,.7);padding:clamp(26px,4vw,38px) var(--gut)}

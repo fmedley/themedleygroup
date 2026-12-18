@@ -30,7 +30,7 @@
 ]}
 </script>
 <style>
-  :root{--navy:#223241;--navy-deep:#16222d;--gold:#f2c431;--gold-deep:#d9ad1f;--ink:#1e2b38;--paper:#f7f3ea;--paper-2:#efe8d9;--muted:#5d6b78;--white:#fff;
+  :root{--navy:#223241;--navy-deep:#16222d;--gold:#f2c431;--gold-deep:#d9ad1f;--gold-text:#846310;--ink:#1e2b38;--paper:#f7f3ea;--paper-2:#efe8d9;--muted:#5d6b78;--white:#fff;
     --fh:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,Arial,sans-serif;
     --gut:max(18px,env(safe-area-inset-left,0px));--gutr:max(18px,env(safe-area-inset-right,0px));color-scheme:light}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -59,12 +59,12 @@
   /* sections */
   section{padding-block:clamp(46px,6vw,82px)}
   section.alt{background:var(--paper-2)}
-  .eyebrow2{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+  .eyebrow2{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text)}
   h2{font-family:var(--fh);font-weight:600;line-height:1.14;color:var(--ink);font-size:clamp(25px,3.4vw,38px);margin:12px 0 10px;text-wrap:balance}
   .lead{color:#44525f;font-size:clamp(15.5px,1.2vw,17px);max-width:64ch;margin-bottom:clamp(26px,3vw,40px)}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
   .card{background:#fff;border:1px solid #e7dec9;border-radius:14px;padding:clamp(22px,2.4vw,30px)}
-  .card .n{font-family:var(--fh);font-weight:600;color:var(--gold-deep);font-size:15px;letter-spacing:.08em}
+  .card .n{font-family:var(--fh);font-weight:600;color:var(--gold-text);font-size:15px;letter-spacing:.08em}
   .card h3{font-family:var(--fh);font-weight:600;font-size:clamp(18px,1.7vw,22px);color:var(--ink);margin:12px 0 10px;line-height:1.2}
   .card p{color:#48566a;font-size:14.5px;line-height:1.62}
   .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,22px)}
@@ -74,7 +74,7 @@
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
   .chip{font-size:13px;font-weight:600;color:var(--navy);background:#fff;border:1px solid #e2d8c2;border-radius:999px;padding:8px 15px}
   .proof{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;margin-top:clamp(28px,3vw,42px);padding-top:26px;border-top:1px solid #e0d6c0}
-  .proof .big{font-family:var(--fh);font-weight:600;font-size:clamp(22px,2.6vw,30px);color:var(--gold-deep);line-height:1}
+  .proof .big{font-family:var(--fh);font-weight:600;font-size:clamp(22px,2.6vw,30px);color:var(--gold-text);line-height:1}
   .proof .lbl{color:var(--muted);font-size:14px;margin-right:4px}
   /* cta */
   .cta{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(30px,4vw,50px);text-align:center}
@@ -94,7 +94,7 @@
   @media (max-width:560px){.hd nav a{font-size:11px;letter-spacing:.06em}}
   a.item{text-decoration:none;display:block;transition:border-color .2s,transform .2s}
   a.item:hover{border-color:var(--gold-deep);transform:translateY(-3px)}
-  .item .more-sm{color:var(--gold-deep);font-weight:700;font-size:13px;margin-top:10px;display:inline-block}
+  .item .more-sm{color:var(--gold-text);font-weight:700;font-size:13px;margin-top:10px;display:inline-block}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .callbtn{display:inline-flex;align-items:center;gap:7px;color:var(--gold);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.02em;white-space:nowrap}
 .callbtn svg{width:15px;height:15px;flex:none}
@@ -134,6 +134,7 @@
   <a class="callbtn" href="tel:+17025308847" aria-label="Call The Medley Group at (702) 530-8847"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(702) 530-8847</a>
   </nav>
 </header>
+<main>
 
 <nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a> &nbsp;/&nbsp; Services</div></nav>
 
@@ -141,7 +142,7 @@
   <div class="wrap">
     <span class="eyebrow">What We Do</span>
     <h1>Commercial Loan Brokerage Services</h1>
-    <p>The Medley Group arranges debt and equity financing from $10 million to $400 million and beyond. From the first conversation to a funded loan, we bring the structure, strategy, and lender relationships to get large-scale commercial real estate deals done. We are a <a href="commercial-loan-broker-las-vegas.html">Las Vegas&ndash;based commercial loan broker</a> serving clients across all 50 states.</p>
+    <p>The Medley Group arranges debt and equity financing from $10 million to $400 million and beyond. From the first conversation to a funded loan, we bring the structure, strategy, and lender relationships to get large-scale commercial real estate deals done. We are a <a href="commercial-loan-broker-las-vegas.html">Las Vegas&ndash;based commercial loan broker</a> serving clients across all 50 U.S. states, the Caribbean and Europe.</p>
   </div>
 </section>
 
@@ -207,6 +208,7 @@
   </div>
 </section>
 
+</main>
 <footer class="foot">
   <div class="wrap">
     <div class="frow">

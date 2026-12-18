@@ -14,14 +14,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="canonical" href="https://www.themedleygroup.net/">
 <title>Commercial Real Estate Financing | The Medley Group</title>
-<meta name="description" content="Commercial real estate debt and equity financing from $10M to $400M+. The Medley Group serves developers, investors and business owners nationwide.">
+<meta name="description" content="Commercial real estate debt and equity financing from $10M to $400M+. The Medley Group serves developers, investors and business owners across the U.S., the Caribbean and Europe.">
 <meta property="og:title" content="Commercial Real Estate Debt &amp; Equity Financing | The Medley Group">
 <meta property="og:description" content="Relationship-driven commercial loan brokerage. $10M–$400M+ in debt & equity financing for large-scale commercial real estate.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.themedleygroup.net/">
 <meta property="og:site_name" content="The Medley Group">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FinancialService","@id":"https://www.themedleygroup.net/#organization","name":"The Medley Group","description":"Relationship-driven commercial loan brokerage firm arranging $10M–$400M+ in debt and equity financing for large-scale commercial real estate.","url":"https://www.themedleygroup.net/","logo":"https://www.themedleygroup.net/apple-touch-icon-180.png","image":"https://www.themedleygroup.net/og-image.jpg","email":"info@themedleygroup.net","telephone":"+1-702-530-8847","foundingDate":"2022","address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","addressCountry":"US"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Place","name":"Caribbean"}],"sameAs":["https://www.linkedin.com/company/the-medley-group/","https://www.crunchbase.com/organization/the-medley-group"],"slogan":"Your Trusted Commercial Loan Brokerage Firm","knowsAbout":["Commercial real estate financing","Construction loans","Bridge loans","Mezzanine financing","Private debt","Equity placement","Acquisition and refinance"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Commercial Debt Financing","url":"https://www.themedleygroup.net/construction-loans.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Equity Financing and Capital Placement","url":"https://www.themedleygroup.net/equity-placement.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Capital Structuring and Advisory","url":"https://www.themedleygroup.net/capital-stack-explained.html"}}]}
+{"@context":"https://schema.org","@type":"FinancialService","@id":"https://www.themedleygroup.net/#organization","name":"The Medley Group","description":"Relationship-driven commercial loan brokerage firm arranging $10M–$400M+ in debt and equity financing for large-scale commercial real estate.","url":"https://www.themedleygroup.net/","logo":"https://www.themedleygroup.net/apple-touch-icon-180.png","image":"https://www.themedleygroup.net/og-image.jpg","email":"info@themedleygroup.net","telephone":"+1-702-530-8847","foundingDate":"2022","address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","addressCountry":"US"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Place","name":"Caribbean"},{"@type":"Place","name":"Europe"}],"sameAs":["https://www.linkedin.com/company/the-medley-group/","https://www.crunchbase.com/organization/the-medley-group"],"slogan":"Your Trusted Commercial Loan Brokerage Firm","knowsAbout":["Commercial real estate financing","Construction loans","Bridge loans","Mezzanine financing","Private debt","Equity placement","Acquisition and refinance"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Commercial Debt Financing","url":"https://www.themedleygroup.net/construction-loans.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Equity Financing and Capital Placement","url":"https://www.themedleygroup.net/equity-placement.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Capital Structuring and Advisory","url":"https://www.themedleygroup.net/capital-stack-explained.html"}}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <style>
   :root{
-    --navy:#223241; --navy-deep:#16222d; --gold:#f2c431; --gold-deep:#d9ad1f;
+    --navy:#223241; --navy-deep:#16222d; --gold:#f2c431; --gold-deep:#d9ad1f;--gold-text:#846310;
     --ink:#1e2b38; --paper:#f7f3ea; --paper-2:#efe8d9; --muted:#5d6b78; --white:#ffffff;
     --font-head:'Fraunces',Georgia,'Times New Roman',serif;
     --font-body:'Inter','Segoe UI',system-ui,Arial,sans-serif;
@@ -77,6 +77,12 @@
   .herocta:active{transform:translateY(1px)}
   .chev{margin-top:clamp(18px,2.6vw,30px);color:var(--white);filter:drop-shadow(0 2px 12px rgba(0,0,0,.7));animation:bob 2.4s ease-in-out infinite}
   .chev svg{width:clamp(32px,4vw,46px);height:auto;display:block}
+  .vidtoggle{position:absolute;bottom:clamp(16px,2.4vw,26px);right:clamp(16px,2.4vw,26px);z-index:5;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(22,34,45,.55);border:1px solid rgba(255,255,255,.4);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s,border-color .2s}
+  .vidtoggle:hover{background:rgba(22,34,45,.82);border-color:rgba(255,255,255,.65)}
+  .vidtoggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .vidtoggle .ic-play{display:none}
+  .vidtoggle.paused .ic-pause{display:none}
+  .vidtoggle.paused .ic-play{display:inline}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 
@@ -84,18 +90,18 @@
   section{scroll-margin-top:92px}
   .wrap{max-width:1140px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
   .eyebrow{font-family:var(--font-body);font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--gold-deep);display:inline-flex;align-items:center;gap:10px}
+    color:var(--gold-text);display:inline-flex;align-items:center;gap:10px}
   .eyebrow::before{content:"";width:28px;height:2px;background:var(--gold-deep);display:inline-block}
   .press{background:var(--paper);padding-block:clamp(48px,6vw,80px)}
   .press .wrap{text-align:center}
-  .press .eyebrow{color:var(--gold-deep);display:flex;justify-content:center;margin-bottom:20px}
+  .press .eyebrow{color:var(--gold-text);display:flex;justify-content:center;margin-bottom:20px}
   .press-card{display:inline-flex;flex-direction:column;align-items:center;gap:5px;max-width:680px;padding:clamp(22px,3vw,30px) clamp(26px,4vw,44px);background:#fff;border:1px solid #e4dbc6;border-radius:16px;text-decoration:none;box-shadow:0 1px 3px rgba(20,30,40,.05);transition:transform .2s,border-color .2s}
   .press-card:hover{transform:translateY(-3px);border-color:rgba(242,196,49,.6)}
   .press-outlet{font-family:var(--font-head);font-weight:600;font-size:clamp(20px,2.2vw,26px);color:var(--navy)}
   .press-title{color:var(--muted);font-size:clamp(14.5px,1.4vw,16px);font-style:italic;line-height:1.4}
-  .press-go{color:var(--gold-deep);font-weight:700;font-size:13.5px;letter-spacing:.04em;margin-top:9px}
+  .press-go{color:var(--gold-text);font-weight:700;font-size:13.5px;letter-spacing:.04em;margin-top:9px}
   .press-all{display:inline-block;margin-top:24px;color:var(--navy);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
-  .press-all:hover{color:var(--gold-deep)}
+  .press-all:hover{color:var(--gold-text)}
   h2{font-family:var(--font-head);font-weight:600;line-height:1.12;letter-spacing:.005em;color:var(--ink);
     font-size:clamp(28px,4.4vw,46px);text-wrap:balance}
 
@@ -145,14 +151,14 @@
   /* ============ PROJECTS ============ */
   .projects{background:var(--paper);padding-block:clamp(64px,9vw,120px)}
   .projects .head{max-width:640px;margin-bottom:clamp(38px,5vw,60px)}
-  .projects .eyebrow{color:var(--gold-deep)}
+  .projects .eyebrow{color:var(--gold-text)}
   .projects h2{margin:16px 0 14px}
   .projects .intro{color:#44525f;font-size:clamp(15.5px,1.25vw,17.5px);max-width:60ch}
   .project{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,4vw,62px);align-items:center;padding-block:clamp(34px,5vw,58px);border-top:1px solid #e6ddca}
   .project:first-of-type{border-top:0;padding-top:0}
-  .project .tag{font-family:var(--font-body);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
+  .project .tag{font-family:var(--font-body);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text)}
   .project h3{font-family:var(--font-head);font-weight:600;line-height:1.14;color:var(--ink);font-size:clamp(23px,2.6vw,34px);margin:10px 0 4px}
-  .project .stack{font-family:var(--font-head);font-weight:600;font-size:clamp(15px,1.4vw,18px);color:var(--gold-deep);margin-bottom:16px}
+  .project .stack{font-family:var(--font-head);font-weight:600;font-size:clamp(15px,1.4vw,18px);color:var(--gold-text);margin-bottom:16px}
   .project p{color:#44525f;font-size:clamp(14.5px,1.15vw,16.5px);line-height:1.62;max-width:58ch}
   .gal{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--navy);box-shadow:0 26px 60px -30px rgba(22,34,45,.55)}
   .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:galfade 24s infinite}
@@ -181,7 +187,7 @@
     .links{display:none}.nav{height:76px}.brand{height:92px}.center{padding-top:76px}
   }
   @media (prefers-reduced-motion:reduce){.chev{animation:none}html{scroll-behavior:auto}
-    .hero video.bg{display:none}
+    .hero video.bg{display:none}.vidtoggle{display:none}
     .hero{background:var(--navy-deep) url("mg-hero-4010-poster.jpg") center/cover no-repeat}}
 
   /* ============ CONTACT ============ */
@@ -214,7 +220,7 @@
   .cform h3{font-family:var(--font-head);font-weight:600;color:var(--ink);font-size:clamp(20px,2vw,25px);margin-bottom:18px}
   .field{margin-bottom:15px}
   .field label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.03em;color:var(--ink);margin-bottom:6px}
-  .field label .req{color:var(--gold-deep)}
+  .field label .req{color:var(--gold-text)}
   .field input,.field textarea,.field select{width:100%;font-family:var(--font-body);font-size:15px;color:var(--ink);background:#f4f1ea;
     border:1px solid #e0d8c6;border-radius:9px;padding:11px 13px;transition:border-color .2s,background .2s}
   .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold-deep);background:#fff}
@@ -247,7 +253,7 @@
   @media (max-width:820px){.contact .grid{grid-template-columns:1fr}}
   @media (max-width:560px){.row2{grid-template-columns:1fr}}
 
-  .more{display:inline-flex;align-items:center;gap:7px;margin-top:24px;font-weight:700;font-size:14px;letter-spacing:.03em;color:var(--gold-deep);text-decoration:none;transition:gap .2s}
+  .more{display:inline-flex;align-items:center;gap:7px;margin-top:24px;font-weight:700;font-size:14px;letter-spacing:.03em;color:var(--gold-text);text-decoration:none;transition:gap .2s}
   .more:hover{gap:12px}
   .services .more{color:var(--gold)}
 .callbtn{display:inline-flex;align-items:center;gap:7px;color:var(--gold);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.02em;white-space:nowrap}
@@ -256,12 +262,12 @@
 .nav .callbtn{margin-left:clamp(14px,2.4vw,34px)}
 @media (max-width:620px){.hd{height:auto;min-height:64px;padding-block:8px}.hd .brand{align-self:stretch}.callbtn{font-size:13px;gap:5px}.callbtn svg{width:14px;height:14px}}
   .mstep .mtop{margin-bottom:7px}
-  .mstep .mstepnum{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep)}
+  .mstep .mstepnum{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text)}
   .mstep .mbar{height:5px;background:#e6ddca;border-radius:999px;overflow:hidden;margin:0 0 22px}
   .mstep .mbar span{display:block;height:100%;width:25%;background:var(--gold-deep);transition:width .3s}
   .mpriv{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:14px}
   .mcall{font-size:14.5px;color:var(--muted);margin-top:18px;padding-top:16px;border-top:1px solid rgba(30,43,56,.12)}
-  .mcall a{color:var(--gold-deep);font-weight:700;text-decoration:none;white-space:nowrap}
+  .mcall a{color:var(--gold-text);font-weight:700;text-decoration:none;white-space:nowrap}
   .mcall a:hover{text-decoration:underline}
   .mstep .mq{font-weight:600;font-size:16px;color:var(--ink);margin-bottom:16px}
   .opts{display:flex;flex-direction:column;gap:10px}
@@ -281,7 +287,7 @@
   .tcard blockquote{color:#44525f;font-size:14.5px;line-height:1.66;margin:8px 0 18px;flex:1}
   .tcard figcaption{font-family:var(--font-head);font-weight:600;font-size:14px;color:var(--ink);padding-top:15px;border-top:1px solid #eee4d0}
   @media (max-width:860px){.tgrid{grid-template-columns:1fr}}
-  .tcard .deal{display:block;font-family:var(--font-body);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-deep);margin-top:5px}
+  .tcard .deal{display:block;font-family:var(--font-body);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text);margin-top:5px}
   .amp{font-family:var(--fb,var(--font-body,'Inter','Segoe UI',system-ui,sans-serif));font-weight:400}
 </style>
 <meta property="og:image" content="https://www.themedleygroup.net/og-image.jpg">
@@ -295,8 +301,8 @@
 <body>
 <!-- ======================= HERO ======================= -->
 <header class="hero" id="home">
-  <video class="bg" autoplay muted loop playsinline poster="mg-hero-4010-poster.jpg">
-    <source src="mg-hero-4010.mp4" type="video/mp4">
+  <video class="bg" muted loop playsinline preload="none" poster="mg-hero-4010-poster.jpg">
+    <source data-src="mg-hero-4010.mp4" type="video/mp4">
   </video>
   <div class="scrim"></div>
 
@@ -324,9 +330,13 @@
 
   <div class="center">
     <h1>Commercial Real Estate Debt <span class="amp">&amp;</span> Equity Financing</h1>
-    <p class="sub">Commercial real estate loans and equity capital for developers, investors, and business owners — $10M to $400M+, across all 50 states and the Caribbean.</p>
+    <p class="sub">Commercial real estate loans and equity capital for developers, investors, and business owners — $10M to $400M+, across all 50 U.S. states, the Caribbean and Europe.</p>
     <a class="herocta" href="#contact">Discuss Your Project</a>
-    <a class="chev" href="#about" aria-label="Learn about The Medley Group">
+    <button type="button" class="vidtoggle" aria-label="Pause background video">
+    <svg class="ic-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    <svg class="ic-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+  <a class="chev" href="#about" aria-label="Learn about The Medley Group">
       <svg viewBox="0 0 48 28"><path d="M4 5 L24 23 L44 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="sr-only">Learn about The Medley Group</span>
     </a>
@@ -341,8 +351,8 @@
     <div>
       <span class="eyebrow">About The Medley Group</span>
       <h2>Lending built on relationships, not just numbers.</h2>
-      <p><span class="lead-in">The Medley Group is a relationship-driven commercial loan brokerage firm</span> backed by more than 100 years of combined expertise. We help developers, operators, and business owners secure the financing behind their most ambitious projects — and we treat every client as a partner, not a transaction.</p>
-      <p>Our team specializes in large-scale commercial lending across a wide range of industries, arranging financing for projects nationwide — in all 50 states and the Caribbean. As a <a href="commercial-loan-broker-las-vegas.html" style="color:var(--gold-deep);text-decoration:none;font-weight:600">Las Vegas–based commercial loan broker</a>, we pair deep local market knowledge with national reach. Whatever the scale, complexity, or location, we bring the same disciplined approach, deep lender relationships, and genuine personal attention to every deal we take on.</p>
+      <p><span class="lead-in">The Medley Group is a relationship-driven commercial loan brokerage firm</span> backed by 100+ years of collective industry experience across our team's professional careers. We help developers, operators, and business owners secure the financing behind their most ambitious projects — and we treat every client as a partner, not a transaction.</p>
+      <p>Our team specializes in large-scale commercial lending across a wide range of industries, arranging financing for projects across all 50 U.S. states, the Caribbean and Europe. As a <a href="commercial-loan-broker-las-vegas.html" style="color:var(--gold-text);text-decoration:none;font-weight:600">Las Vegas–based commercial loan broker</a>, we pair deep local market knowledge with national reach. Whatever the scale, complexity, or location, we bring the same disciplined approach, deep lender relationships, and genuine personal attention to every deal we take on.</p>
       <p>As a <span class="lead-in">family-owned firm grounded in Christian, faith-based values</span>, we believe how you do business matters as much as the business you do. Integrity, trust, and real care for the people we serve guide every relationship we build.</p>
       <div class="chips" aria-label="Areas of specialization">
         <span class="chip">Construction</span>
@@ -358,7 +368,7 @@
 
     <aside class="valuecard">
       <div class="vlabel">Why clients choose us</div>
-      <div class="stat"><span class="num">100+</span><span class="lbl"><b>Years of combined expertise</b> across commercial lending</span></div>
+      <div class="stat"><span class="num">100+</span><span class="lbl"><b>Years of collective industry experience</b> across our team's careers</span></div>
       <div class="stat"><span class="num">7</span><span class="lbl"><b>Specialized sectors</b>, from construction to hospitality</span></div>
       <div class="stat"><span class="num">1:1</span><span class="lbl"><b>Personal attention</b> on every financing relationship</span></div>
       <p class="faith">A family-owned firm built on faith, integrity, and the relationships we keep.</p>
@@ -397,7 +407,7 @@
     <div class="srange">
       <div class="col"><span class="big">$10M – $400M+</span><span class="lbl">Financing range</span></div>
       <div class="col"><span class="big">50+</span><span class="lbl">Capital provider relationships</span></div>
-      <div class="col"><span class="big">50</span><span class="lbl">States served, plus the Caribbean</span></div>
+      <div class="col"><span class="big">50</span><span class="lbl">U.S. states, plus the Caribbean &amp; Europe</span></div>
     </div>
     <a class="more" href="services.html">Explore all services →</a>
   </div>
@@ -616,7 +626,7 @@
         <input type="checkbox" name="botcheck" class="hpfield" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
         <div class="formnote" id="formNote" role="status" aria-live="polite"></div>
         <p class="mcall">Prefer to talk it through? Call <a href="tel:+17025308847">(702)&nbsp;530-8847</a></p>
-        <p class="mpriv">We respect your privacy. The information you share is used only to respond to your inquiry — never sold. See our <a href="privacy-policy.html" style="color:var(--gold)">Privacy Policy</a>.</p>
+        <p class="mpriv">We respect your privacy. The information you share is used only to respond to your inquiry — never sold. See our <a href="privacy-policy.html" style="color:var(--gold-text)">Privacy Policy</a>.</p>
       </form>
 
       <div class="cinfo">
@@ -665,6 +675,18 @@
 
 <script>
   (function(){var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();})();
+  (function(){
+    var v=document.querySelector('.hero video.bg');var btn=document.querySelector('.vidtoggle');
+    if(!v||!btn)return;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){return;}
+    var src=v.querySelector('source');
+    if(src&&src.getAttribute('data-src')&&!src.getAttribute('src')){src.setAttribute('src',src.getAttribute('data-src'));v.load();}
+    function sync(){var playing=!v.paused&&!v.ended;btn.classList.toggle('paused',!playing);btn.setAttribute('aria-label',playing?'Pause background video':'Play background video');}
+    btn.addEventListener('click',function(){if(v.paused){var q=v.play();if(q&&q.catch)q.catch(function(){});}else{v.pause();}});
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);
+    var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});sync();
+  })();
   (function(){
     var f=document.getElementById('contactForm');if(!f)return;
     var steps=[].slice.call(f.querySelectorAll('.step'));
@@ -738,7 +760,7 @@
         /* Delivery NOT confirmed: show a real error, keep the prospect's input,
            offer retry + direct contact. No success message and no generate_lead. */
         note.className='formnote err';
-        note.innerHTML='We couldn’t send your request just now. Please press “Send Request” to try again, or contact us directly at <a href="mailto:info@themedleygroup.net" style="color:var(--gold-deep);font-weight:700">info@TheMedleyGroup.net</a> or <a href="tel:+17025308847" style="color:var(--gold-deep);font-weight:700">(702)&nbsp;530-8847</a>. Your details below have been saved.';
+        note.innerHTML='We couldn’t send your request just now. Please press “Send Request” to try again, or contact us directly at <a href="mailto:info@themedleygroup.net" style="color:var(--gold-text);font-weight:700">info@TheMedleyGroup.net</a> or <a href="tel:+17025308847" style="color:var(--gold-text);font-weight:700">(702)&nbsp;530-8847</a>. Your details below have been saved.';
       }finally{ submitting=false; if(sendBtn) sendBtn.disabled=false; }
     });
   })();
