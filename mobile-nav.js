@@ -88,7 +88,8 @@
       btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
       if (o) {
         back.hidden = false;
-        requestAnimationFrame(function () { back.classList.add('is-open'); panel.classList.add('is-open'); });
+        back.classList.add('is-open');
+        panel.classList.add('is-open');
         document.body.classList.add('mnav-lock');
         var first = panel.querySelector('a');
         if (first) first.focus();
