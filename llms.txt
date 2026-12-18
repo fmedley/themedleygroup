@@ -1,53 +1,58 @@
 # The Medley Group
-> Relationship-driven commercial loan brokerage firm arranging $10M–$400M+ in debt and equity financing for large-scale commercial real estate.
+> Relationship-driven commercial loan brokerage arranging $10M–$400M+ in debt and equity financing for large-scale commercial real estate, nationwide and in the Caribbean.
 
 ## About
-The Medley Group is a family-owned, faith-based commercial loan brokerage with 100+ years of combined expertise, 50+ lending partners, and a 95% client success rate. Based in Las Vegas, Nevada, we arrange financing for projects nationwide — in all 50 states and the Caribbean. We serve developers, operators, and business owners across construction, hospitality, hotels, stadiums, healthcare, casinos, multifamily, and large commercial real estate.
+The Medley Group is a family-owned, faith-based commercial loan brokerage with 100+ years of combined expertise, 50+ lending partners, and a 95% client success rate. Based in Las Vegas, Nevada, we arrange financing for projects nationwide — in all 50 states and the Caribbean. We serve developers, operators, and business owners across construction, hospitality, hotels, stadiums, healthcare, casinos, multifamily, and large commercial real estate. As a boutique brokerage we work relationship-first, structuring and placing the debt and equity and advising on the capital stack for each project.
 
 ## Services
-- Commercial Loan Consultation
-- Loan Structuring & Packaging
-- Financial Analysis & Strategy
+- [Services Overview](https://www.themedleygroup.net/services.html): how we consult, structure and package financing, and run financial analysis and strategy for each deal.
+- [Commercial Debt Financing](https://www.themedleygroup.net/commercial-debt-financing.html): senior and non-bank commercial debt for acquisition, construction and refinance.
+- [Capital Structuring & Advisory](https://www.themedleygroup.net/capital-structuring-advisory.html): structuring the full capital stack — senior debt, mezzanine and equity — for large commercial projects.
+
+Core services: commercial loan consultation, loan structuring & packaging, and financial analysis & strategy.
 Financing types: construction, bridge, mezzanine, private/non-bank debt, equity placement, acquisition, refinance, and recapitalization.
 Sectors financed: hotels & hospitality, casino & gaming, multifamily & apartments, healthcare & medical facilities, stadiums & sports/entertainment venues, and large-scale commercial real estate.
 
 ## Financing Pages
-- Construction Loans: https://www.themedleygroup.net/construction-loans.html
-- Bridge Loans: https://www.themedleygroup.net/bridge-loans.html
-- Mezzanine Financing: https://www.themedleygroup.net/mezzanine-financing.html
-- Equity Placement: https://www.themedleygroup.net/equity-placement.html
-- Hotel & Hospitality Financing: https://www.themedleygroup.net/hotel-financing.html
-- Acquisition Financing: https://www.themedleygroup.net/acquisition-financing.html
-- Refinance & Recapitalization: https://www.themedleygroup.net/refinance-recapitalization.html
-- Multifamily & Apartment Financing: https://www.themedleygroup.net/multifamily-financing.html
-- Healthcare & Medical Facility Financing: https://www.themedleygroup.net/healthcare-financing.html
-- Casino & Gaming Financing: https://www.themedleygroup.net/casino-gaming-financing.html
-- Stadium & Sports Venue Financing: https://www.themedleygroup.net/sports-venue-financing.html
+- [Construction Loans](https://www.themedleygroup.net/construction-loans.html): ground-up and value-add commercial construction financing.
+- [Bridge Loans](https://www.themedleygroup.net/bridge-loans.html): short-term bridge financing for acquisition, repositioning and refinance.
+- [Mezzanine Financing](https://www.themedleygroup.net/mezzanine-financing.html): subordinate debt that fills the gap between senior debt and equity.
+- [Equity Placement](https://www.themedleygroup.net/equity-placement.html): sourcing and placing joint-venture and preferred equity for commercial projects.
+- [Hotel & Hospitality Financing](https://www.themedleygroup.net/hotel-financing.html): debt and equity for hotels, resorts and hospitality assets.
+- [Acquisition Financing](https://www.themedleygroup.net/acquisition-financing.html): financing the purchase of income-producing commercial real estate.
+- [Refinance & Recapitalization](https://www.themedleygroup.net/refinance-recapitalization.html): refinancing maturing debt and recapitalizing existing assets.
+- [Multifamily & Apartment Financing](https://www.themedleygroup.net/multifamily-financing.html): financing for apartment and multifamily properties.
+- [Healthcare & Medical Facility Financing](https://www.themedleygroup.net/healthcare-financing.html): financing for medical office, senior living and healthcare facilities.
+- [Casino & Gaming Financing](https://www.themedleygroup.net/casino-gaming-financing.html): debt and equity for casino and gaming properties.
+- [Stadium & Sports Venue Financing](https://www.themedleygroup.net/sports-venue-financing.html): financing for stadiums, arenas and sports and entertainment venues.
+
+## Tools
+- [Capital Stack Calculator](https://www.themedleygroup.net/capital-stack-calculator.html): a free interactive tool that estimates a commercial project's capital stack across senior debt, mezzanine and equity.
 
 ## Capital Insights (commercial finance education)
-- Overview: https://www.themedleygroup.net/insights.html
-- How Commercial Construction Loans Work (draws, interest reserves & timelines): https://www.themedleygroup.net/how-commercial-construction-loans-work.html
-- Loan-to-Cost vs. Loan-to-Value (how lenders size a commercial loan and which test sets your equity): https://www.themedleygroup.net/loan-to-cost-vs-loan-to-value.html
-- How to Structure Mezzanine Financing for Commercial Real Estate Development: https://www.themedleygroup.net/how-to-structure-mezzanine-financing.html
-- The Capital Stack Explained: https://www.themedleygroup.net/capital-stack-explained.html
-- What Is Mezzanine Financing?: https://www.themedleygroup.net/what-is-mezzanine-financing.html
-- How Commercial Loan Brokers Get Paid: https://www.themedleygroup.net/how-commercial-loan-brokers-get-paid.html
-- What Is Equity Financing?: https://www.themedleygroup.net/what-is-equity-financing.html
-- Debt vs. Equity Financing: https://www.themedleygroup.net/debt-vs-equity-financing.html
-- How to Prepare for $5M–$50M in Commercial Financing: https://www.themedleygroup.net/prepare-for-commercial-financing.html
-- When the Interest Reserve Runs Out (construction loan reserves & refinancing risk): https://www.themedleygroup.net/construction-loan-interest-reserve.html
-- Commercial Financing Glossary: https://www.themedleygroup.net/commercial-financing-glossary.html
+- [Insights Overview](https://www.themedleygroup.net/insights.html): educational articles on commercial real estate debt and equity.
+- [How Commercial Construction Loans Work](https://www.themedleygroup.net/how-commercial-construction-loans-work.html): draws, interest reserves and timelines on a construction loan.
+- [Loan-to-Cost vs. Loan-to-Value](https://www.themedleygroup.net/loan-to-cost-vs-loan-to-value.html): how lenders size a commercial loan and which test sets your equity.
+- [How to Structure Mezzanine Financing](https://www.themedleygroup.net/how-to-structure-mezzanine-financing.html): structuring mezzanine debt for commercial real estate development.
+- [The Capital Stack Explained](https://www.themedleygroup.net/capital-stack-explained.html): how senior debt, mezzanine and equity fit together in a deal.
+- [What Is Mezzanine Financing?](https://www.themedleygroup.net/what-is-mezzanine-financing.html): a plain-language explanation of mezzanine debt.
+- [How Commercial Loan Brokers Get Paid](https://www.themedleygroup.net/how-commercial-loan-brokers-get-paid.html): how brokerage fees work on commercial financing.
+- [What Is Equity Financing?](https://www.themedleygroup.net/what-is-equity-financing.html): how equity capital works in a commercial deal.
+- [Debt vs. Equity Financing](https://www.themedleygroup.net/debt-vs-equity-financing.html): the tradeoffs between debt and equity for a project.
+- [How to Prepare for $5M–$50M in Commercial Financing](https://www.themedleygroup.net/prepare-for-commercial-financing.html): what lenders expect before they fund.
+- [When the Interest Reserve Runs Out](https://www.themedleygroup.net/construction-loan-interest-reserve.html): construction loan reserves and refinancing risk.
+- [Commercial Financing Glossary](https://www.themedleygroup.net/commercial-financing-glossary.html): key commercial real estate finance terms defined.
 
 ## Locations
-- Commercial Loan Broker in Las Vegas: https://www.themedleygroup.net/commercial-loan-broker-las-vegas.html
+- [Commercial Loan Broker in Las Vegas](https://www.themedleygroup.net/commercial-loan-broker-las-vegas.html): our Las Vegas, Nevada base and local commercial financing services.
 
 ## Pages
-- Home: https://www.themedleygroup.net/
-- Services: https://www.themedleygroup.net/services.html
-- About: https://www.themedleygroup.net/about.html
-- Projects: https://www.themedleygroup.net/projects.html
-- Insights: https://www.themedleygroup.net/insights.html
-- FAQ: https://www.themedleygroup.net/faq.html
+- [Home](https://www.themedleygroup.net/): overview of The Medley Group and our financing services.
+- [About](https://www.themedleygroup.net/about.html): our story, team and approach.
+- [Projects](https://www.themedleygroup.net/projects.html): representative financed commercial real estate projects.
+- [Press](https://www.themedleygroup.net/press.html): news coverage and published perspectives.
+- [FAQ](https://www.themedleygroup.net/faq.html): common questions about commercial financing and working with a broker.
 
 ## Contact
-Email: info@TheMedleyGroup.net
+- Email: [info@TheMedleyGroup.net](mailto:info@TheMedleyGroup.net)
+- Phone: [(702) 530-8847](tel:+17025308847)
