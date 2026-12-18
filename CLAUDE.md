@@ -1,0 +1,15 @@
+# Repository guidance for AI assistants
+
+This repository is The Medley Group website (themedleygroup.net), a static site served by GitHub Pages.
+
+Before editing any content, read `CONTENT-STANDARDS.md` and follow it. Key permanent rules:
+
+- Experience wording is **"100+ Years of Combined Industry Experience"**. Never use "collective industry experience", "collective experience", "combined expertise", or similar variants. It describes the team's combined experience and must never imply the firm itself is 100+ years old.
+- Never reintroduce the removed **"95% client success rate"** claim or any variant.
+- Use only the four approved credibility statements in `CONTENT-STANDARDS.md`. Add no new performance statistics, guarantees, or numerical claims.
+- Geographic coverage is **"All 50 U.S. States. The Caribbean & Europe."**
+- Preserve answer-first editorial style, canonical URLs, titles, headings, structured data, the Capital Stack Calculator, Web3Forms, and Google Analytics. Keep structured data consistent with visible content.
+
+`CONTENT-STANDARDS.md` and this file are internal guidance. They are not linked from the site and are excluded from the XML sitemap.
+
+This guidance applies only to The Medley Group (themedleygroup.net). Do not modify MedleyInnovation.com or any other site from here.
