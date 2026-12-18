@@ -5,7 +5,7 @@
   'use strict';
 
   var CSS = '' +
-    '.mnav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;padding:10px;margin-left:8px;border-radius:8px;-webkit-tap-highlight-color:transparent}' +
+    '.mnav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;padding:10px;margin-left:10px;border-radius:8px;-webkit-tap-highlight-color:transparent}' +
     '.mnav-toggle:focus-visible{outline:3px solid #f2c431;outline-offset:2px}' +
     '.mnav-bars{display:block;width:24px;height:16px;position:relative;pointer-events:none}' +
     '.mnav-bars span{position:absolute;left:0;width:100%;height:2px;background:currentColor;border-radius:2px;transition:transform .25s ease,opacity .2s ease}' +
@@ -28,9 +28,9 @@
       'html.mnav-ready header.hd nav>a:not(.callbtn){display:none}' +
       'html.mnav-ready .mnav-toggle{display:inline-flex}' +
       'html.mnav-ready .callbtn .callnum{display:none}' +
-      'html.mnav-ready .callbtn{min-width:44px;min-height:44px;justify-content:center;gap:0;padding-left:0;padding-right:0;margin-left:0}' +
+      'html.mnav-ready .callbtn{min-width:44px;min-height:44px;justify-content:center;gap:0;padding-left:0;padding-right:0;margin-left:10px}' +
       'html.mnav-ready .callbtn svg{width:22px;height:22px}' +
-      'html.mnav-ready header.hd nav{flex-wrap:nowrap;align-items:center}' +
+      'html.mnav-ready header.hd nav{flex-wrap:nowrap;gap:0;align-items:center}' +
     '}' +
     '@media (prefers-reduced-motion:reduce){.mnav-panel,.mnav-backdrop,.mnav-bars span{transition:none}}';
 
