@@ -27,6 +27,9 @@
       'html.mnav-ready .nav .links{display:none}' +
       'html.mnav-ready header.hd nav>a:not(.callbtn){display:none}' +
       'html.mnav-ready .mnav-toggle{display:inline-flex}' +
+      'html.mnav-ready .callbtn .callnum{display:none}' +
+      'html.mnav-ready .callbtn{min-width:44px;min-height:44px;justify-content:center;gap:0;padding-left:0;padding-right:0;margin-left:6px}' +
+      'html.mnav-ready .callbtn svg{width:22px;height:22px}' +
     '}' +
     '@media (prefers-reduced-motion:reduce){.mnav-panel,.mnav-backdrop,.mnav-bars span{transition:none}}';
 
