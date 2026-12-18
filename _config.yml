@@ -1,0 +1,11 @@
+# GitHub Pages (Jekyll) configuration for themedleygroup.net.
+# This site deploys from a branch; files without front matter are copied as-is.
+#
+# Exclude internal development and content-standards docs from the PUBLISHED
+# site. They remain in the repository (and readable by Claude and other
+# development tools), but are not copied into the built site, so they are not
+# reachable at a public URL and are not indexable.
+exclude:
+  - CONTENT-STANDARDS.md
+  - CLAUDE.md
+  - README.md
