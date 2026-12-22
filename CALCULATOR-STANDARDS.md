@@ -7,8 +7,8 @@ How The Medley Group's calculators are built, tested and maintained. This file i
 | File | Purpose | Reuse |
 |---|---|---|
 | `calculators/finance-core-1.0.0.js` | Currency list, amount and percentage entry rules, exact arithmetic, currency and percentage formatting | Every calculator. Works in the browser and in Node. |
-| `calculators/finance-ui-1.1.0.js` | Searchable currency selector, amount and percentage fields with safe entry and error messages | Every calculator with a form. |
-| `calculators/capital-stack-2.1.0.js` | Capital stack logic, chart and printed summary | This page only. Use its summary code as the pattern for the next one. |
+| `calculators/finance-ui-1.1.1.js` | Searchable currency selector, amount and percentage fields with safe entry and error messages | Every calculator with a form. |
+| `calculators/capital-stack-2.1.1.js` | Capital stack logic, chart and printed summary | This page only. Use its summary code as the pattern for the next one. |
 | `.psum` and `@media print` styles in `capital-stack-calculator.html` | One-page Letter and A4 summary layout | Copy for the next calculator. Move to a shared file once two pages use it. |
 | `tests/` | Automated tests and the sample PDF generator | Extend for each calculator. |
 
@@ -34,10 +34,11 @@ Every printed summary carries, directly under its title, "Illustrative Financing
 2. **The browser's own print command cannot be blocked,** so the printed page itself must hold back every figure and say why. Keep that state current on every change, not only at print time.
 3. An invalid entry is never dropped by switching between Amount and Percent.
 4. Anything with light text on a dark shape is drawn in SVG, not made with a CSS background, so it survives printing without background graphics and in black and white. Never let color alone carry a meaning.
-5. One page on Letter and A4, including the largest amounts, long names, and browser headers and footers.
+5. Do not rely on focus and blur events for correctness. They do not arrive when the window is not in front. An entry is applied once, when typed, and never again at print time.
+6. One page on Letter and A4, including the largest amounts, long names, and browser headers and footers.
 6. The PDF filename is the page title. Never put a project name in the title or address to change it.
 
-`tests/browser/print-guard.test.js` enforces 1 to 3. `tests/browser/print-scenarios.js` covers 4 and 5 and saves PDFs to look at.
+`tests/browser/print-guard.test.js` enforces 1 to 3 and 5. `tests/browser/print-scenarios.js` covers 4 and 6 and saves PDFs to look at.
 
 ## Fonts and layout shift
 
