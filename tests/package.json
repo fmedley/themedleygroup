@@ -1,0 +1,21 @@
+{
+  "name": "themedleygroup-tests",
+  "private": true,
+  "description": "Automated tests for themedleygroup.net. Not part of the published site.",
+  "scripts": {
+    "test:core": "node core.test.js",
+    "test:calculator": "node browser/calculator.test.js",
+    "test:extras": "node browser/extras.test.js",
+    "test:header": "node browser/header.test.js",
+    "test:firefox": "node browser/engines.test.mjs firefox",
+    "test:webkit": "node browser/engines.test.mjs webkit",
+    "samples": "node browser/sample-pdfs.js",
+    "test": "npm run test:core && npm run test:calculator && npm run test:extras && npm run test:header"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "axe-core": "^4.14.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}

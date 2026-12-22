@@ -1,0 +1,116 @@
+/* The Medley Group — accessible mobile navigation.
+   The menu button and header styles are in each page's HTML (tools/apply-site-nav.py), so the header
+   has its final size before this script runs. This file adds the slide-out panel. No dependencies. */
+(function () {
+  'use strict';
+
+  var CSS = '' +
+    '.mnav-toggle[aria-expanded="true"] .mnav-bars span:nth-child(1){transform:translateY(7px) rotate(45deg)}' +
+    '.mnav-toggle[aria-expanded="true"] .mnav-bars span:nth-child(2){opacity:0}' +
+    '.mnav-toggle[aria-expanded="true"] .mnav-bars span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}' +
+    '.mnav-backdrop{position:fixed;inset:0;background:rgba(10,16,22,.55);z-index:1000;opacity:0;transition:opacity .25s ease}' +
+    '.mnav-backdrop.is-open{opacity:1}.mnav-backdrop[hidden]{display:none}' +
+    '.mnav-panel{position:fixed;top:0;right:0;bottom:0;width:min(84vw,330px);max-width:100vw;background:#16222d;z-index:1001;padding:78px 22px 34px;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:-10px 0 44px rgba(0,0,0,.45);transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility .28s ease}' +
+    /* visible at once when opening: a panel still hidden by the transition cannot take keyboard focus */
+    '.mnav-panel.is-open{transform:translateX(0);visibility:visible;transition:transform .28s ease,visibility 0s}' +
+    '.mnav-close{position:absolute;top:22px;right:14px;width:44px;height:44px;padding:10px;border:0;border-radius:8px;background:transparent;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.mnav-close:focus-visible{outline:3px solid #f2c431;outline-offset:-2px}.mnav-close svg{display:block;width:24px;height:24px}' +
+    '.mnav-list{list-style:none;margin:0;padding:0}' +
+    '.mnav-list a{display:block;color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:14px 10px;border-bottom:1px solid rgba(255,255,255,.09)}' +
+    '.mnav-list a:hover,.mnav-list a.active{color:#f2c431}' +
+    '.mnav-list a:focus-visible{outline:3px solid #f2c431;outline-offset:-2px}' +
+    '.mnav-list a.mnav-call{color:#f2c431;font-weight:700;border-bottom:0;margin-top:16px;letter-spacing:.02em}' +
+    'body.mnav-lock{overflow:hidden}' +
+    '@media (prefers-reduced-motion:reduce){.mnav-panel,.mnav-backdrop{transition:none}}';
+
+  function build() {
+    var nav = document.querySelector('nav[aria-label="Main"]');
+    var btn = nav && nav.querySelector('.mnav-toggle');
+    if (!btn || document.getElementById('mnav-panel')) return;
+    var anchors = Array.prototype.slice.call(nav.querySelectorAll('a'));
+    if (!anchors.length) return;
+
+    var style = document.createElement('style');
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    btn.setAttribute('aria-controls', 'mnav-panel');
+
+    var panel = document.createElement('nav');
+    panel.className = 'mnav-panel';
+    panel.id = 'mnav-panel';
+    panel.setAttribute('aria-label', 'Site menu');
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'mnav-close';
+    x.setAttribute('aria-label', 'Close menu');
+    x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    panel.appendChild(x);
+    var ul = document.createElement('ul');
+    ul.className = 'mnav-list';
+    anchors.forEach(function (a) {
+      var li = document.createElement('li');
+      var na = document.createElement('a');
+      na.setAttribute('href', a.getAttribute('href'));
+      na.textContent = a.textContent.replace(/\s+/g, ' ').trim();
+      if (a.classList.contains('callbtn')) {
+        na.className = 'mnav-call';
+        var al = a.getAttribute('aria-label');
+        if (al) na.setAttribute('aria-label', al);
+      } else if (a.classList.contains('active')) {
+        na.className = 'active';
+        na.setAttribute('aria-current', 'page');
+      }
+      li.appendChild(na);
+      ul.appendChild(li);
+    });
+    panel.appendChild(ul);
+
+    var back = document.createElement('div');
+    back.className = 'mnav-backdrop';
+    back.hidden = true;
+    document.body.appendChild(back);
+    document.body.appendChild(panel);
+
+    var open = false;
+    function setOpen(o) {
+      if (o === open) return;
+      open = o;
+      btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+      if (o) {
+        back.hidden = false;
+        back.classList.add('is-open');
+        panel.classList.add('is-open');
+        document.body.classList.add('mnav-lock');
+        var first = panel.querySelector('a');
+        if (first) first.focus();
+      } else {
+        back.classList.remove('is-open');
+        panel.classList.remove('is-open');
+        document.body.classList.remove('mnav-lock');
+        setTimeout(function () { if (!open) back.hidden = true; }, 300);
+      }
+    }
+
+    btn.addEventListener('click', function () { setOpen(!open); });
+    x.addEventListener('click', function () { setOpen(false); btn.focus(); });
+    back.addEventListener('click', function () { setOpen(false); btn.focus(); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (!open) return;
+      if (e.key === 'Escape') { setOpen(false); btn.focus(); return; }
+      if (e.key === 'Tab') {
+        var links = panel.querySelectorAll('button,a');
+        if (!links.length) return;
+        var first = links[0], last = links[links.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.addEventListener('resize', function () { if (open && !btn.offsetWidth) { setOpen(false); } });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();

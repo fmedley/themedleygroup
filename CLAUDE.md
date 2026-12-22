@@ -10,6 +10,8 @@ Before editing any content, read `CONTENT-STANDARDS.md` and follow it. Key perma
 - Geographic coverage is **"All 50 U.S. States. The Caribbean & Europe."**
 - Preserve answer-first editorial style, canonical URLs, titles, headings, structured data, the Capital Stack Calculator, Web3Forms, and Google Analytics. Keep structured data consistent with visible content.
 
-`CONTENT-STANDARDS.md` and this file are internal guidance. They are not linked from the site and are excluded from the XML sitemap.
+Before changing a calculator, the currency list, or the header and menu, read `CALCULATOR-STANDARDS.md` and run the tests in `tests/`.
+
+`CONTENT-STANDARDS.md`, `CALCULATOR-STANDARDS.md` and this file are internal guidance. They are not linked from the site and are excluded from the XML sitemap.
 
 This guidance applies only to The Medley Group (themedleygroup.net). Do not modify MedleyInnovation.com or any other site from here.

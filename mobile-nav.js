@@ -1,3 +1,4 @@
+/* Superseded by site-nav.js on 2026-12-22. Kept so cached copies of older pages still work; safe to delete after January 2027. */
 /* The Medley Group — accessible mobile navigation.
    Builds a hamburger menu from the existing primary nav. No dependencies.
    Desktop navigation is untouched above 900px. */

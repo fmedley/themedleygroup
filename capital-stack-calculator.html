@@ -146,6 +146,13 @@
   .cc-opt[aria-selected=true] span{font-weight:700}.cc-opt:hover{background:#faf6ec}.cc-opt.act{background:var(--paper-2);box-shadow:inset 3px 0 0 var(--gold-deep)}
   .cc-none{padding:14px 13px;font-size:14px;color:var(--muted)}
   .curhelp{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+  .pctwrap{display:flex;align-items:center;gap:10px}.pctwrap[hidden]{display:none}.pctwrap input[type=range]{flex:1;min-width:0}.numin.pctin{flex:none;width:96px;text-align:right}
+  .pinfo{margin-top:16px;border:1px solid #e4dbc6;border-radius:9px;font-size:14px}
+  .pinfo summary{cursor:pointer;padding:11px 14px;font-weight:600;color:var(--navy);border-radius:9px}.pinfo summary:focus-visible{outline:2px solid var(--gold-deep);outline-offset:1px}
+  .pinfo summary span{color:var(--muted);font-weight:500}
+  .pinfo .pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;padding:4px 14px 0}
+  .pinfo label{display:block;font-weight:600;color:var(--ink);font-size:13px;margin-bottom:5px}.pinfo .numin{width:100%;max-width:none}
+  .pinfo p{font-size:12px;color:var(--muted);padding:9px 14px 12px;line-height:1.5}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .totals{margin:18px 0 0;border-top:1px solid #ece3d0}
   .totals div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 0;border-bottom:1px solid #ece3d0;font-size:13.5px;font-weight:600;color:var(--ink)}
@@ -188,28 +195,47 @@
   .faq-item a{color:var(--gold-text);text-decoration:none;font-weight:600}
   .printbtn{display:block;width:100%;margin-top:14px;background:#fff;color:var(--navy);border:1px solid var(--navy);border-radius:9px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--fb)}
   .printbtn:hover{background:var(--navy);color:#fff}
-  .printonly{display:none}
+  .psum{display:none}
   @media print{
-    .hd,.crumb,.calc-cta,.calc-faq,.foot,.modetog,.printbtn,.hint,.ctrl .opt,.noprint{display:none !important}
-    .ctrl input[type=range],.ctrl .usdwrap{display:none !important}
-    body{background:#fff !important}
-    .arthead{background:#fff !important;color:#000 !important;padding:0 0 6px !important}
-    .arthead .cat{color:#555 !important}.arthead h1{color:#000 !important;font-size:20px !important;margin:4px 0}.arthead .dek{display:none}
-    .calcmain{padding:0 !important}.calc{grid-template-columns:1fr 1fr !important;gap:18px !important}
-    .panel{box-shadow:none !important;border:1px solid #bbb !important;break-inside:avoid;padding:14px !important}
-    .ctrl{margin-bottom:9px}.ctrl label{font-size:12px}.divid{display:none}.mt{background:#f2f2f2 !important}
-    .bar,.seg,.gapcard{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
-    .gapcard{background:var(--navy) !important}.gapcard.isover{background:#7a3f12 !important}
-    .leg .sw{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}.seg{transition:none !important}.bar{min-height:200px;width:54px}
-    .arthead .cat{display:none}.metrics{margin-bottom:10px;gap:6px}.mt{padding:7px 5px}.mt-lab{font-size:9.5px}.mt-val{font-size:15px;margin-top:2px}
-    .legend{gap:6px}.leg>div:last-child,.leg>div{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.leg .nm{flex:0 0 100%;font-size:12px}.leg .amt{font-size:13.5px}.leg .pc{font-size:11px}
-    .ctrl .val{font-size:13.5px}.totals{margin-top:10px}.totals div{padding:5px 0;font-size:12px}.totals dd{font-size:13.5px}
-    .gapcard{margin-top:10px;padding:10px 12px}.gapcard .big{font-size:22px;margin:3px 0}.gapcard .big.long{font-size:17px}.gapcard .sub{font-size:11px}
-    .overcap{margin-top:8px;padding:8px 10px;font-size:11px}.calc-disc{font-size:10.5px;line-height:1.45;margin-top:12px;max-width:none;text-align:left}
-    .printonly{display:block !important}
-    @page{margin:14mm}
+    @page{margin:13mm 14mm}
+    html,body{background:#fff !important;overflow:visible !important}
+    body>*,main>*{display:none !important}
+    body>main{display:block !important}main>.psum{display:block !important}
+    .psum{padding:0 1pt;color:#1e2b38;font-family:var(--fb);font-size:10pt;line-height:1.45;font-variant-numeric:tabular-nums lining-nums}
+    .psum *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .ps-head{display:flex;justify-content:space-between;align-items:center;gap:16pt;border-bottom:2pt solid #f2c431;padding-bottom:9pt}
+    .ps-brand{display:flex;align-items:center;gap:8pt;font-weight:800;font-size:12.5pt;letter-spacing:.03em;white-space:nowrap}
+    .ps-brand svg{width:33pt;height:33pt;flex:none}
+    .ps-contact{text-align:right;font-size:8.5pt;line-height:1.5;color:#3f4d5a}
+    .ps-title{font-family:var(--fh);font-weight:600;font-size:18pt;line-height:1.2;margin:13pt 0 9pt;color:#223241}
+    .ps-info{display:grid;grid-template-columns:auto 1fr;gap:3pt 14pt;font-size:10pt}
+    .ps-info>div{display:contents}.ps-info>div[hidden]{display:none !important}
+    .ps-info dt{color:#52606c}.ps-info dd{font-weight:600;overflow-wrap:anywhere;min-width:0}
+    .ps-key{display:grid;grid-template-columns:repeat(3,1fr);gap:8pt;margin:13pt 0}
+    .ps-key div{border:.75pt solid #cfc4aa;border-radius:5pt;padding:7pt 9pt;break-inside:avoid}
+    .ps-key dt{font-size:8.5pt;color:#52606c;font-weight:600}.ps-key dd{font-family:var(--fh);font-weight:600;font-size:15pt;line-height:1.25;color:#223241;overflow-wrap:anywhere}
+    .ps-body{display:grid;grid-template-columns:82pt minmax(0,1fr);gap:16pt;align-items:start;break-inside:avoid}
+    .ps-body svg.ps-chart{width:82pt;height:auto;display:block;font-family:var(--fb)}
+    .ps-line{font-size:8pt;color:#8a2f0e;line-height:1.3;margin-top:4pt}
+    .psum table{width:100%;border-collapse:collapse;font-size:10pt}
+    .psum th{text-align:left;font-size:8.5pt;font-weight:600;color:#52606c;border-bottom:1pt solid #223241;padding:0 0 4pt;vertical-align:bottom}
+    .psum tbody th{font-size:10pt;font-weight:500;color:#1e2b38;border-bottom:.5pt solid #ddd3bd;padding:5.6pt 8pt 5.6pt 0;vertical-align:baseline}
+    .psum td{text-align:right;border-bottom:.5pt solid #ddd3bd;padding:5.6pt 0 5.6pt 8pt;font-weight:600;white-space:nowrap;vertical-align:baseline}
+    .psum.ps-long td{font-size:8.8pt}.psum.ps-long .ps-result strong{font-size:14pt}
+    .psum th.r{text-align:right}.psum td+td{width:62pt;font-weight:500}
+    .psum .ps-sw{width:8pt;height:8pt;margin-right:6pt;display:inline-block;vertical-align:-.5pt}
+    .psum tr.ps-strong th,.psum tr.ps-strong td{font-weight:700;border-bottom:1pt solid #223241}
+    .psum tr.ps-over th,.psum tr.ps-over td{color:#8a2f0e;font-weight:700}
+    .ps-result{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3pt 14pt;background:#223241;color:#fff;border-radius:6pt;padding:10pt 13pt;margin-top:13pt;break-inside:avoid}
+    .ps-result.ps-isover{background:#7a3f12}
+    .ps-result b{display:block;font-size:9pt;font-weight:700;color:#f2c431}.ps-result span{font-size:9.5pt}
+    .ps-result strong{font-family:var(--fh);font-weight:600;font-size:18pt;line-height:1.2;overflow-wrap:anywhere;margin-left:auto;text-align:right}
+    .ps-note{font-size:8.5pt;color:#3f4d5a;margin-top:8pt}
+    .ps-disc{font-size:8pt;line-height:1.45;color:#3f4d5a;border-top:.75pt solid #cfc4aa;margin-top:11pt;padding-top:7pt;orphans:3;widows:3}
   }
 </style>
+<style id="site-nav-css">.mnav-toggle{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;padding:10px;margin-left:10px;border-radius:8px;-webkit-tap-highlight-color:transparent}.mnav-toggle:focus-visible{outline:3px solid #f2c431;outline-offset:2px}.mnav-bars{display:block;width:24px;height:16px;position:relative;pointer-events:none}.mnav-bars span{position:absolute;left:0;top:0;width:100%;height:2px;background:currentColor;border-radius:2px;transition:transform .25s ease,opacity .2s ease}.mnav-bars span:nth-child(2){top:7px}.mnav-bars span:nth-child(3){top:14px}.hd .brand{flex:none}.hd .brand b{white-space:nowrap}@media (min-width:1240px){.hd nav[aria-label="Main"]{flex-wrap:nowrap}}@media (max-width:1239px){.nav .links,.hd nav[aria-label="Main"]>a:not(.callbtn){display:none}nav[aria-label="Main"] .mnav-toggle{display:inline-flex}.hd nav[aria-label="Main"]{flex-wrap:nowrap;gap:0;align-items:center}nav[aria-label="Main"] a.callbtn{min-height:44px;margin-left:10px}}@media (max-width:900px){nav[aria-label="Main"] a.callbtn .callnum{display:none}nav[aria-label="Main"] a.callbtn{min-width:44px;justify-content:center;gap:0;padding-left:0;padding-right:0}nav[aria-label="Main"] a.callbtn svg{width:22px;height:22px}}@media (max-width:359px){.hd .brand{gap:8px;padding-left:12px;padding-right:12px}.hd .brand svg{width:28px;height:28px}.hd .brand b{font-size:13px}.hd{padding-right:10px}nav[aria-label="Main"] a.callbtn,nav[aria-label="Main"] .mnav-toggle{margin-left:2px}}@media (prefers-reduced-motion:reduce){.mnav-bars span{transition:none}}</style>
+<noscript><style>@media (max-width:1239px){.nav .links{display:flex;flex-wrap:wrap}.hd nav[aria-label="Main"]>a:not(.callbtn){display:inline}.hd nav[aria-label="Main"]{flex-wrap:wrap;gap:12px}nav[aria-label="Main"] .mnav-toggle{display:none}}</style></noscript>
 </head>
 <body>
 <header class="hd">
@@ -223,6 +249,7 @@
     <a href="faq.html">FAQ</a>
     <a href="/#contact">Contact</a>
   <a class="callbtn" href="tel:+17025308847" aria-label="Call The Medley Group at 702-530-8847."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="callnum">(702) 530-8847</span></a>
+  <button type="button" class="mnav-toggle" aria-label="Open menu" aria-expanded="false"><span class="mnav-bars"><span></span><span></span><span></span></span></button>
   </nav>
 </header>
 <main>
@@ -235,10 +262,9 @@
 </div></section>
 
 <section class="calcmain"><div class="wrap">
- <div class="printonly" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #223241;padding-bottom:8px"><strong style="font-family:var(--fh);font-size:18px;color:#223241">The Medley Group</strong><span style="font-size:12px;color:#555">Capital Stack Summary <span id="printDate"></span></span></div><p style="font-size:13px;color:#1e2b38;margin-top:8px"><strong>Project currency: <span id="printCur">USD &ndash; United States Dollar</span></strong><br>All amounts are stated in this currency. No foreign exchange conversion has been performed.</p></div>
  <div class="calc">
   <div class="panel">
-    <div class="ctrl noprint">
+    <div class="ctrl">
       <label for="curInput">Project Currency</label>
       <div class="cc">
         <input type="text" id="curInput" role="combobox" aria-expanded="false" aria-controls="curList" aria-autocomplete="list" aria-describedby="curHelp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="USD &ndash; United States Dollar">
@@ -253,10 +279,10 @@
       <label for="costNum">Total project cost <span class="val" id="costVal">USD&nbsp;$0</span></label>
       <input type="range" id="costRange" min="0" max="500000000" step="5000000" value="0" autocomplete="off" aria-label="Total project cost in USD">
       <div class="usdwrap" style="margin-top:9px"><input type="text" inputmode="decimal" id="costNum" class="numin" autocomplete="off" value="" placeholder="e.g. USD&nbsp;$50,000,000" aria-label="Total project cost in USD (United States Dollar)" aria-describedby="costNumErr"><span class="hint curcode">USD</span></div>
-      <p class="ferr noprint" id="costNumErr" role="alert" hidden></p>
+      <p class="ferr" id="costNumErr" role="alert" hidden></p>
       <p class="hint fmt">Enter full amounts. Commas separate thousands and a period marks decimals.</p>
     </div>
-    <div class="ctrl noprint">
+    <div class="ctrl">
       <div style="font-weight:600;font-size:14px">Enter each layer as</div>
       <div class="modetog" style="margin-top:10px" role="group" aria-label="Input mode">
         <button type="button" id="modeUsd" class="on" aria-pressed="true">Amount</button>
@@ -266,27 +292,31 @@
     <div class="divid"></div>
     <div class="ctrl">
       <label>Senior debt <span class="val" id="seniorVal">&mdash; &middot; USD&nbsp;$0</span></label>
-      <input type="range" id="seniorRange" min="0" max="90" step="0.5" value="0" autocomplete="off" data-ctl="pct" hidden aria-label="Senior debt as a percentage of project cost">
+      <div class="pctwrap" data-ctl="pct" hidden><input type="range" id="seniorRange" min="0" max="90" step="0.5" value="0" autocomplete="off" aria-label="Senior debt as a percentage of project cost"><input type="text" inputmode="decimal" id="seniorPct" class="numin pctin" autocomplete="off" value="" placeholder="0" aria-label="Senior debt, exact percentage of project cost" aria-describedby="seniorPctErr"><span class="hint">%</span></div>
+      <p class="ferr" id="seniorPctErr" role="alert" hidden></p>
       <div class="usdwrap" data-ctl="usd"><input type="text" inputmode="decimal" id="seniorNum" class="numin" autocomplete="off" value="" placeholder="e.g. USD&nbsp;$30,000,000" aria-label="Senior debt in USD (United States Dollar)" aria-describedby="seniorNumErr"><span class="hint curcode">USD</span></div>
-      <p class="ferr noprint" id="seniorNumErr" role="alert" hidden></p>
+      <p class="ferr" id="seniorNumErr" role="alert" hidden></p>
     </div>
     <div class="ctrl">
       <label>Mezzanine debt <span class="opt">optional</span> <span class="val" id="mezzVal">&mdash; &middot; USD&nbsp;$0</span></label>
-      <input type="range" id="mezzRange" min="0" max="50" step="0.5" value="0" autocomplete="off" data-ctl="pct" hidden aria-label="Mezzanine debt as a percentage of project cost">
+      <div class="pctwrap" data-ctl="pct" hidden><input type="range" id="mezzRange" min="0" max="50" step="0.5" value="0" autocomplete="off" aria-label="Mezzanine debt as a percentage of project cost"><input type="text" inputmode="decimal" id="mezzPct" class="numin pctin" autocomplete="off" value="" placeholder="0" aria-label="Mezzanine debt, exact percentage of project cost" aria-describedby="mezzPctErr"><span class="hint">%</span></div>
+      <p class="ferr" id="mezzPctErr" role="alert" hidden></p>
       <div class="usdwrap" data-ctl="usd"><input type="text" inputmode="decimal" id="mezzNum" class="numin" autocomplete="off" value="" placeholder="e.g. USD&nbsp;$5,000,000" aria-label="Mezzanine debt in USD (United States Dollar)" aria-describedby="mezzNumErr"><span class="hint curcode">USD</span></div>
-      <p class="ferr noprint" id="mezzNumErr" role="alert" hidden></p>
+      <p class="ferr" id="mezzNumErr" role="alert" hidden></p>
     </div>
     <div class="ctrl">
       <label>Preferred equity <span class="opt">optional</span> <span class="val" id="prefVal">&mdash; &middot; USD&nbsp;$0</span></label>
-      <input type="range" id="prefRange" min="0" max="50" step="0.5" value="0" autocomplete="off" data-ctl="pct" hidden aria-label="Preferred equity as a percentage of project cost">
+      <div class="pctwrap" data-ctl="pct" hidden><input type="range" id="prefRange" min="0" max="50" step="0.5" value="0" autocomplete="off" aria-label="Preferred equity as a percentage of project cost"><input type="text" inputmode="decimal" id="prefPct" class="numin pctin" autocomplete="off" value="" placeholder="0" aria-label="Preferred equity, exact percentage of project cost" aria-describedby="prefPctErr"><span class="hint">%</span></div>
+      <p class="ferr" id="prefPctErr" role="alert" hidden></p>
       <div class="usdwrap" data-ctl="usd"><input type="text" inputmode="decimal" id="prefNum" class="numin" autocomplete="off" value="" placeholder="e.g. USD&nbsp;$5,000,000" aria-label="Preferred equity in USD (United States Dollar)" aria-describedby="prefNumErr"><span class="hint curcode">USD</span></div>
-      <p class="ferr noprint" id="prefNumErr" role="alert" hidden></p>
+      <p class="ferr" id="prefNumErr" role="alert" hidden></p>
     </div>
     <div class="ctrl">
       <label>Common Equity (Sponsor &amp; Investors) <span class="val" id="sponsorVal">&mdash; &middot; USD&nbsp;$0</span></label>
-      <input type="range" id="sponsorRange" min="0" max="100" step="0.5" value="0" autocomplete="off" data-ctl="pct" hidden aria-label="Common equity as a percentage of project cost">
+      <div class="pctwrap" data-ctl="pct" hidden><input type="range" id="sponsorRange" min="0" max="100" step="0.5" value="0" autocomplete="off" aria-label="Common equity as a percentage of project cost"><input type="text" inputmode="decimal" id="sponsorPct" class="numin pctin" autocomplete="off" value="" placeholder="0" aria-label="Common equity, exact percentage of project cost" aria-describedby="sponsorPctErr"><span class="hint">%</span></div>
+      <p class="ferr" id="sponsorPctErr" role="alert" hidden></p>
       <div class="usdwrap" data-ctl="usd"><input type="text" inputmode="decimal" id="sponsorNum" class="numin" autocomplete="off" value="" placeholder="e.g. USD&nbsp;$10,000,000" aria-label="Common equity in USD (United States Dollar)" aria-describedby="sponsorNumErr"><span class="hint curcode">USD</span></div>
-      <p class="ferr noprint" id="sponsorNumErr" role="alert" hidden></p>
+      <p class="ferr" id="sponsorNumErr" role="alert" hidden></p>
     </div>
   </div>
 
@@ -324,12 +354,20 @@
     <div class="overcap" id="overCap" role="status" hidden></div>
     <div class="overcap" id="calcNote" hidden>One or more entries need correcting. These results use the last valid amounts.</div>
     <span class="sr" id="calcStatus" role="status"></span>
+    <div class="overcap" id="unitNote" hidden></div>
+    <details class="pinfo">
+      <summary>Add project name and location <span>(optional)</span></summary>
+      <div class="pf">
+        <div><label for="projName">Project name</label><input type="text" id="projName" class="numin" maxlength="160" autocomplete="off" spellcheck="false"></div>
+        <div><label for="projPlace">Project location</label><input type="text" id="projPlace" class="numin" maxlength="160" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <p>Shown on your printed summary only. These details stay in your browser and are not saved or sent.</p>
+    </details>
     <button type="button" class="printbtn" id="printBtn">Print / Save as PDF summary</button>
   </div>
  </div>
 
  <p class="calc-disc">This calculator is provided for illustrative capital structuring and planning purposes only. It does not account for debt-service coverage, interest reserves, financing fees, construction draw schedules, taxes, underwriting or lender-specific requirements unless expressly reflected in the amounts entered by the user. Currency selection changes the project denomination only and does not perform foreign exchange conversion. Results do not constitute a financing offer, quote or commitment. Actual financing is subject to underwriting, due diligence and capital availability. Modeling a capital structure does not mean it will be approved, and listing a currency does not mean The Medley Group arranges financing in every country that uses it.</p>
- <div class="printonly" style="margin-top:12px;border-top:1px solid #bbb;padding-top:10px;font-size:11.5px;color:#555">The Medley Group LLC &middot; themedleygroup.net &middot; (702) 530-8847 &middot; info@themedleygroup.net</div>
 
  <div class="calc-cta">
    <h2>Have a gap to fill?</h2>
@@ -349,6 +387,45 @@
  </div>
 </div></section>
 
+<!-- Printed summary: hidden on screen, the only thing shown on paper or in a PDF. Filled in by calculators/capital-stack-2.0.0.js -->
+<section class="psum" id="printSummary" aria-label="Printed capital stack summary">
+ <div class="ps-head">
+  <div class="ps-brand"><svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="8" fill="#f2c431"/><g transform="translate(8 8)" fill="none" stroke="#1e2b38" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"><path d="M32 5 L55 18.5 L55 45.5 L32 59 L9 45.5 L9 18.5 Z"/><path d="M20 43 L20 24 L32 36 L44 24 L44 43"/></g></svg>THE MEDLEY GROUP</div>
+  <div class="ps-contact">www.themedleygroup.net<br>info@themedleygroup.net<br>+1 (702) 530-8847</div>
+ </div>
+ <p class="ps-title">Commercial Real Estate Capital Stack Summary</p>
+ <dl class="ps-info">
+  <div hidden><dt>Project Name</dt><dd id="psName"></dd></div>
+  <div hidden><dt>Project Location</dt><dd id="psPlace"></dd></div>
+  <div><dt>Project Currency</dt><dd id="psCur"></dd></div>
+  <div><dt>Date Generated</dt><dd id="psDate"></dd></div>
+ </dl>
+ <dl class="ps-key">
+  <div><dt>Senior loan-to-cost</dt><dd id="psLTC"></dd></div>
+  <div><dt>Total debt-to-cost</dt><dd id="psDebt"></dd></div>
+  <div><dt>Equity-to-cost</dt><dd id="psEq"></dd></div>
+ </dl>
+ <div class="ps-body">
+  <div><svg class="ps-chart" viewBox="0 0 107 248" role="img" aria-label="Capital stack chart"><defs><pattern id="psHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fbe49a"/><rect width="2.4" height="7" fill="#f2c431"/></pattern></defs><g id="psChart"></g></svg>
+   <p class="ps-line" id="psLine" hidden>Dashed line: 100% of project cost</p></div>
+  <table>
+   <thead><tr><th scope="col">Capital layer</th><th scope="col" class="r">Amount</th><th scope="col" class="r">% of cost</th></tr></thead>
+   <tbody>
+     <tr><th scope="row"><svg class="ps-sw" viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#223241"/></svg>Senior debt</th><td id="ps_senior"></td><td id="ps_seniorP"></td></tr>
+     <tr><th scope="row"><svg class="ps-sw" viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#3c5064"/></svg>Mezzanine debt</th><td id="ps_mezz"></td><td id="ps_mezzP"></td></tr>
+     <tr><th scope="row"><svg class="ps-sw" viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#5f7183"/></svg>Preferred equity</th><td id="ps_pref"></td><td id="ps_prefP"></td></tr>
+     <tr><th scope="row"><svg class="ps-sw" viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#93a1ab"/></svg>Common equity (sponsor &amp; investors)</th><td id="ps_sponsor"></td><td id="ps_sponsorP"></td></tr>
+     <tr class="ps-strong"><th scope="row">Total identified capital</th><td id="psTotal"></td><td id="psTotalP"></td></tr>
+     <tr id="psGapRow"><th scope="row"><svg class="ps-sw" id="psGapSw" viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#f2c431"/></svg><span id="psGapL"></span></th><td id="psGap"></td><td id="psGapP"></td></tr>
+     <tr class="ps-strong"><th scope="row">Total project cost</th><td id="psCost"></td><td id="psCostP"></td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="ps-result" id="psResult"><div><b id="psResL"></b><span id="psResT"></span></div><strong id="psResA"></strong></div>
+ <p class="ps-note" id="psNote" hidden></p>
+ <p class="ps-disc" id="psDisc"></p>
+</section>
+
 </main>
 <footer class="foot"><div class="wrap">
   <div class="frow">
@@ -358,8 +435,10 @@
   <div class="fin"><span>Financing</span><a href="commercial-debt-financing.html">Commercial Debt Financing</a><a href="capital-structuring-advisory.html">Capital Structuring &amp; Advisory</a><a href="construction-loans.html">Construction Loans</a><a href="bridge-loans.html">Bridge Loans</a><a href="mezzanine-financing.html">Mezzanine Financing</a><a href="equity-placement.html">Equity Placement</a><a href="hotel-financing.html">Hotel &amp; Hospitality Financing</a><a href="acquisition-financing.html">Acquisition Financing</a><a href="refinance-recapitalization.html">Refinance &amp; Recapitalization</a><a href="multifamily-financing.html">Multifamily Financing</a><a href="healthcare-financing.html">Healthcare Financing</a><a href="casino-gaming-financing.html">Casino &amp; Gaming Financing</a><a href="sports-venue-financing.html">Stadium &amp; Sports Venue Financing</a></div><div class="fin"><span>Legal</span><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-use.html">Terms of Use</a><a href="financing-disclosures.html">Financing Disclosures</a></div>
   <div class="copy">&copy; <span id="yr">2026</span> The Medley Group LLC. All rights reserved.<a href="https://www.linkedin.com/company/the-medley-group/" target="_blank" rel="noopener" aria-label="The Medley Group on LinkedIn" style="color:rgba(255,255,255,.55);text-decoration:none;margin-left:14px;display:inline-flex;vertical-align:middle"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.48 0H11.8v2.2h.06c.53-1 1.84-2.2 3.78-2.2 4.04 0 4.79 2.66 4.79 6.12V24h-4v-6.9c0-1.65-.03-3.76-2.3-3.76-2.3 0-2.65 1.8-2.65 3.65V24h-4V8z"/></svg></a></div>
 </div></footer>
-<script src="/capital-stack-calculator.js?v=20261222" defer></script>
+<script src="/calculators/finance-core-1.0.0.js" defer></script>
+<script src="/calculators/finance-ui-1.0.0.js" defer></script>
+<script src="/calculators/capital-stack-2.0.0.js" defer></script>
 <script src="/analytics.js" defer></script>
-<script defer src="/mobile-nav.js"></script>
+<script defer src="/site-nav.js"></script>
 </body>
 </html>

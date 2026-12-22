@@ -78,7 +78,10 @@
     .callbtn{font-size:13px;gap:5px}
     .btns a{flex:1 1 auto;text-align:center}
   }
+  @media (max-width:413px){.hd .callbtn{padding:0 16px;min-width:44px;justify-content:center}.hd .callnum{display:none}.hd .callbtn svg{width:22px;height:22px}}
 </style>
+<style id="site-nav-css">.mnav-toggle{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;padding:10px;margin-left:10px;border-radius:8px;-webkit-tap-highlight-color:transparent}.mnav-toggle:focus-visible{outline:3px solid #f2c431;outline-offset:2px}.mnav-bars{display:block;width:24px;height:16px;position:relative;pointer-events:none}.mnav-bars span{position:absolute;left:0;top:0;width:100%;height:2px;background:currentColor;border-radius:2px;transition:transform .25s ease,opacity .2s ease}.mnav-bars span:nth-child(2){top:7px}.mnav-bars span:nth-child(3){top:14px}.hd .brand{flex:none}.hd .brand b{white-space:nowrap}@media (min-width:1240px){.hd nav[aria-label="Main"]{flex-wrap:nowrap}}@media (max-width:1239px){.nav .links,.hd nav[aria-label="Main"]>a:not(.callbtn){display:none}nav[aria-label="Main"] .mnav-toggle{display:inline-flex}.hd nav[aria-label="Main"]{flex-wrap:nowrap;gap:0;align-items:center}nav[aria-label="Main"] a.callbtn{min-height:44px;margin-left:10px}}@media (max-width:900px){nav[aria-label="Main"] a.callbtn .callnum{display:none}nav[aria-label="Main"] a.callbtn{min-width:44px;justify-content:center;gap:0;padding-left:0;padding-right:0}nav[aria-label="Main"] a.callbtn svg{width:22px;height:22px}}@media (max-width:359px){.hd .brand{gap:8px;padding-left:12px;padding-right:12px}.hd .brand svg{width:28px;height:28px}.hd .brand b{font-size:13px}.hd{padding-right:10px}nav[aria-label="Main"] a.callbtn,nav[aria-label="Main"] .mnav-toggle{margin-left:2px}}@media (prefers-reduced-motion:reduce){.mnav-bars span{transition:none}}</style>
+<noscript><style>@media (max-width:1239px){.nav .links{display:flex;flex-wrap:wrap}.hd nav[aria-label="Main"]>a:not(.callbtn){display:inline}.hd nav[aria-label="Main"]{flex-wrap:wrap;gap:12px}nav[aria-label="Main"] .mnav-toggle{display:none}}</style></noscript>
 </head>
 <body>
 
@@ -126,6 +129,6 @@
 </footer>
 
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-<script defer src="/mobile-nav.js"></script>
+<script defer src="/site-nav.js"></script>
 </body>
 </html>

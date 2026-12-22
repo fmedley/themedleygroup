@@ -9,3 +9,7 @@ exclude:
   - CONTENT-STANDARDS.md
   - CLAUDE.md
   - README.md
+  - CALCULATOR-STANDARDS.md
+  - tests
+  - tools
+  - node_modules

@@ -1,0 +1,18 @@
+/* Exact-arithmetic tests for the shared finance core. No dependencies:  node --test tests/core.test.js */
+const test=require('node:test'),A=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const F=require('../calculators/finance-core-1.0.0.js');const C=F.byCode;let n=0;const eq=(a,b,m)=>{A.deepEqual(a,b,m);n++;};
+/* three-decimal amounts below 1,000 need a trailing zero, because 1.234 alone could mean 1,234 */
+const amt=(s,c)=>{if(C[c].units===3&&/^\d{1,3}\.\d{3}$/.test(s))s+='0';const r=F.parseAmount(s,C[c]);A.ok('v' in r,s+' '+c+' '+r.err);return r.v;};
+const V=JSON.parse(fs.readFileSync(path.join(__dirname,'vectors.json')));
+test('results match Python Fraction arithmetic',()=>{for(const x of V){const cur=C[x.cur],c=amt(x.cost,x.cur),L=x.layers.map(s=>amt(s,x.cur)),T=L.reduce((a,b)=>a+b),G=c-T,ab=G<0n?-G:G,id=JSON.stringify(x);
+  eq([c,...L].map(v=>F.number(v,cur)),x.show,id);eq(F.number(T,cur),x.total,id);eq(F.number(ab,cur),x.gap,id);eq(G>0n?'gap':G===0n?'full':'over',x.status,id);
+  const p=v=>F.percent(F.frac(v,c));eq([p(L[0]),p(L[0]+L[1]),p(L[2]+L[3]),p(ab)],[x.ltc,x.debt,x.equity,x.gapPct],id);}});
+test('every currency: largest amount survives entry and display unchanged',()=>{for(const c of F.currencies){const d='987'.slice(0,c.units),s='999,999,999,999,999'+(d?'.'+d:'');eq(F.number(amt(s,c.code),c),s);eq(F.number(amt(F.number(amt(s,c.code),c),c.code),c),s);
+  A.match(F.parseAmount('1000000000000000',c).err,/supported maximum/);n++;if(c.units<3){A.match(F.parseAmount('1000000.'+'1'.repeat(c.units+1),c).err,/decimal places/);n++;}}});
+test('percentages split exactly: rounded layers always add up',()=>{let s=9;const r=m=>(s=(s*48271)%2147483647)%m;for(let i=0;i<3000;i++){const cur=F.currencies[r(155)],u=F.step(cur),cost=BigInt(r(2e9))*BigInt(1+r(5000))*u,k=[r(700001),r(300001),r(200001)];k.push(1000000-Math.min(1000000,k[0]+k[1]+k[2]));const f=k.map(x=>F.frac(BigInt(x),1000000n)),P=F.allocate(cost,f,cur),sum=k.reduce((a,b)=>a+b),want=F.divRound(cost*BigInt(sum),1000000n*u)*u;eq(P.reduce((a,b)=>a+b),want);P.forEach((p,j)=>{const e=cost*BigInt(k[j]);const d=p*1000000n-e;A.ok((d<0n?-d:d)<u*1000000n);});}});
+test('amount to percentage and back is exact',()=>{for(const x of V.slice(0,600)){const cur=C[x.cur],c=amt(x.cost,x.cur);for(const s of x.layers){const v=amt(s,x.cur);eq(F.allocate(c,[F.frac(v,c)],cur)[0],v);}}});
+test('percentage entry',()=>{for(const[a,b]of[['62.5','62.5'],['62,5','62.5'],['66.8564','66.8564'],['66,8564%','66.8564'],['33.3333','33.3333'],['100','100'],['112.5','112.5'],['0.0001','0.0001'],['.5','0.5'],['','0']]){eq(F.percentInput(F.parsePercent(a).v),b);}for(const b of['-5','abc','66.85641','1000','1.2.3','5e3','NaN'])A.ok(F.parsePercent(b).err,b),n++;});
+test('currency table',()=>{eq(F.currencies.length,155);eq(new Set(F.currencies.map(c=>c.code)).size,155);for(const x of['BGN','ANG','HRK','XAU','XDR','BTC','USN','CHE','XTS'])eq(C[x],undefined);for(const[k,u]of Object.entries({USD:2,EUR:2,JPY:0,KRW:0,VND:0,ISK:0,KWD:3,BHD:3,OMR:3,JOD:3,TND:3,IQD:3,LYD:3,XCG:2,AED:2}))eq(C[k].units,u);
+  const xml=path.join(__dirname,'.cache/list-one.xml');if(fs.existsSync(xml)){const t=fs.readFileSync(xml,'utf8');for(const c of F.currencies){const m=t.match(new RegExp('<Ccy>'+c.code+'</Ccy>\\s*<CcyNbr>\\d+</CcyNbr>\\s*<CcyMnrUnts>(\\d)'));A.ok(m,c.code);eq(c.units,+m[1],c.code);}}});
+test('ambiguous or unsupported entries are refused',()=>{for(const[c,s]of[['EUR','9.722'],['KWD','1.234'],['USD','-1'],['USD','5m'],['USD','1e9'],['USD','€5'],['EUR','$5'],['JPY','5.5'],['USD','1,23'+'4,5'],['USD','0x10'],['USD','1.2.3']])A.ok(F.parseAmount(s,C[c]).err,c+s),n++;eq(amt('1.2340','KWD'),1234n);});
+test.after(()=>console.log('individual checks: '+n));
