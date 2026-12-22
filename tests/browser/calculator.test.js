@@ -3,7 +3,7 @@ const L=require('./lib'),path=require('path');const ROOT=path.join(__dirname,'..
 let pass=0,fail=0;const log=[];
 const eq=(n,a,e)=>{const A=JSON.stringify(a),E=JSON.stringify(e);if(A===E)pass++;else{fail++;console.log('FAIL',n,'\n   got ',A,'\n   want',E)}};
 const nb=s=>s.replace(/\u00a0/g,' ');
-(async()=>{const s=await L.serve(ROOT,{fonts:true}),b=await L.launch();const errs=[];
+(async()=>{const s=await L.serve(ROOT),b=await L.launch();const errs=[];
 const open=async(w=1200)=>{const p=await b.newPage();await p.setViewport({width:w,height:900});p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()=='error'&&!/Failed to load resource/.test(m.text()))errs.push(m.text())});await p.goto(s.url+'/capital-stack-calculator.html',{waitUntil:'domcontentloaded'});return p};
 const type=async(p,id,v,blur=true)=>{await p.focus('#'+id);await p.evaluate(i=>document.getElementById(i).select(),id);await p.keyboard.press('Backspace');if(v)await p.keyboard.type(v);if(blur){await p.evaluate(()=>document.activeElement.blur());await new Promise(r=>setTimeout(r,8))}};
 const paste=async(p,id,v)=>{await p.evaluate((i,v)=>{const e=document.getElementById(i);e.focus();e.value=v;e.dispatchEvent(new InputEvent('input',{inputType:'insertFromPaste',data:null,bubbles:true}));e.blur()},id,v);await new Promise(r=>setTimeout(r,8))};
@@ -17,7 +17,7 @@ sec('A');await fill(p,[50000000,30000000,5000000,5000000,10000000]);g=await get(
 sec('B');await fill(p,[50000000,30000000,0,0,10000000]);g=await get(p);console.log(g.cost,g.sLTC,g.debt,g.eq,g.cap,g.card,g.gapP);eq('B',[g.sLTC,g.debt,g.eq,g.cap,g.gap,g.gapP,g.bar],['60%','60%','20%','USD $40,000,000 (80%)','USD $10,000,000','20% of cost',[60,0,0,20,20]]);
 sec('C');await cur(p,'Germany');await fill(p,[9722325,6500000,0,0,0]);g=await get(p);console.log(g.cost,g.sLTC,g.debt,g.eq,g.cap,g.card,g.gapP);eq('C',[g.cost,g.sLTC,g.debt,g.eq,g.cap,g.card,g.gapP],['€9,722,325','66.86%','66.86%','0%','€6,500,000 (66.86%)','Additional capital required €3,222,325','33.14% of cost']);
 await type(p,'prefNum','1000000');await type(p,'sponsorNum','1500000');g=await get(p);console.log('C2',g.card,g.gapP,g.cap,g.eq);eq('C2',[g.gap,g.cap,g.gapP],['€722,325','€9,000,000 (92.57%)','7.43% of cost']);
-sec('D');await cur(p,'USD');await fill(p,[10000000,7000000,2000000,1000000,1000000]);g=await get(p);console.log(g.cap,g.debt,g.eq,g.card,'|',g.over);eq('D',[g.cap,g.debt,g.eq,g.card,g.gapL,/Overfunded.*excess of USD \$1,000,000/.test(g.over),Math.round(g.bar.reduce((a,b)=>a+b,0))],['USD $11,000,000 (110%)','90%','20%','Excess funding USD $1,000,000','Excess funding (above project cost)',true,100]);
+sec('D');await cur(p,'USD');await fill(p,[10000000,7000000,2000000,1000000,1000000]);g=await get(p);console.log(g.cap,g.debt,g.eq,g.card,'|',g.over);eq('D',[g.cap,g.debt,g.eq,g.card,g.gapL,/Modeled funding surplus.*surplus of USD \$1,000,000/.test(g.over),Math.round(g.bar.reduce((a,b)=>a+b,0))],['USD $11,000,000 (110%)','90%','20%','Modeled funding surplus USD $1,000,000','Modeled funding surplus (above project cost)',true,100]);
 sec('E all currencies');const list=core.currencies.map(c=>[c.code,c.name,String(c.units),c.style]);const iso=Object.fromEntries(Object.entries(require('../iso-minor-units.json').units).map(([k,u])=>[k,{u}]));
 await fill(p,[9722325,6500000,0,1000000,1500000]);const strip=x=>x.replace(/[^\d,.% ()a-z]/gi,'').replace(/^[A-Za-z. ]+/,'').trim();
 const base=await get(p);let n=0;const samp={};
@@ -37,7 +37,7 @@ await type(p,'seniorNum','6500000');g=await get(p);eq('layers before cost',[g.sL
 await type(p,'costNum','9722325');g=await get(p);eq('then cost',[g.sLTC,g.gap],['66.86%','USD $3,222,325']);
 await type(p,'costNum','0');g=await get(p);eq('zero cost',[g.sLTC,g.gap,g.f[1],g.over],['—','—','6,500,000','']);
 await type(p,'costNum','');g=await get(p);eq('empty',[g.sLTC,g.f[0]],['—','']);
-await type(p,'costNum','50000000');await type(p,'seniorNum','60000000');g=await get(p);eq('senior>cost',[g.sLTC,g.f[1],g.card,g.bar],['120%','60,000,000','Excess funding USD $10,000,000',[100,0,0,0,0]]);
+await type(p,'costNum','50000000');await type(p,'seniorNum','60000000');g=await get(p);eq('senior>cost',[g.sLTC,g.f[1],g.card,g.bar],['120%','60,000,000','Modeled funding surplus USD $10,000,000',[100,0,0,0,0]]);
 await type(p,'seniorNum','30000000');await type(p,'costNum','60000000');g=await get(p);eq('cost revised keeps debt',[g.f[1],g.sLTC,g.gap],['30,000,000','50%','USD $30,000,000']);
 for(const[c,sn,e]of[['425000000','255000000',['60%','USD $170,000,000','40% of cost']],['1000000000','650000000',['65%','USD $350,000,000','35% of cost']],['5000000000','3250000000',['65%','USD $1,750,000,000','35% of cost']],['26000000000000','15600000000000',['60%','USD $10,400,000,000,000','40% of cost']]]){await type(p,'costNum',c);await type(p,'seniorNum',sn);g=await get(p);console.log(c,g.sLTC,g.card,g.gapP);eq('large '+c,[g.sLTC,g.gap,g.gapP],e)}
 await type(p,'costNum','50000000');await type(p,'seniorNum','49999999');g=await get(p);eq('near full',[g.sLTC,g.gap,g.gapP],['>99.99%','USD $1','<0.01% of cost']);
@@ -60,7 +60,7 @@ await p.close();p=await open();await type(p,'costNum','50000000');await p.click(
 const sl=(id,v)=>p.evaluate((i,v)=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))},id,v);
 await sl('seniorRange',62.5);await sl('sponsorRange',20);g=await get(p);eq('pct mode',[g.sLTC,g.leg[0],g.gap,g.gapP],['62.5%','USD $31,250,000','USD $8,750,000','17.5% of cost']);
 await type(p,'costNum','80000000');g=await get(p);eq('pct mode cost change scales',[g.sLTC,g.leg[0],g.leg[3],g.gap],['62.5%','USD $50,000,000','USD $16,000,000','USD $14,000,000']);
-await sl('mezzRange',50);g=await get(p);eq('pct >100',[g.debt,g.card,Math.round(g.bar.reduce((a,b)=>a+b))],['112.5%','Excess funding USD $26,000,000',100]);
+await sl('mezzRange',50);g=await get(p);eq('pct >100',[g.debt,g.card,Math.round(g.bar.reduce((a,b)=>a+b))],['112.5%','Modeled funding surplus USD $26,000,000',100]);
 await p.close();p=await open();await p.click('#modePct');await sl('seniorRange',60);await p.click('#modeUsd');await type(p,'costNum','50000000');g=await get(p);eq('pct before cost',[g.f[1],g.gap],['30,000,000','USD $20,000,000']);
 await sl('costRange',100000000);g=await get(p);eq('cost slider amount mode',[g.f[1],g.sLTC],['30,000,000','30%']);
 await p.close();
@@ -71,7 +71,7 @@ for(let t=0;t<400;t++){const r=pick(list),u=+iso[r[0]].u;const f=10n**BigInt(u);
  const C=mk(mag)+f,Ls=[.8,.3,.3,.4].map(x=>rnd()<.25?0n:mk(mag*x));const show=x=>{const w=(x/f).toString(),d=x%f;return w+(d?'.'+d.toString().padStart(u,'0'):'')};const fm=x=>{const[a,b]=show(x).split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b?'.'+b:'')};
  await cur(p,r[0]);const o=await p.evaluate((vals)=>{['costNum','seniorNum','mezzNum','prefNum','sponsorNum'].forEach((id,i)=>{const e=document.getElementById(id);e.focus();e.value=vals[i];e.dispatchEvent(new InputEvent('input',{inputType:'insertFromPaste',bubbles:true}));e.blur()});},[C,...Ls].map(fm));
  g=await get(p);const T=Ls.reduce((a,b)=>a+b),G=C-T,A=G<0n?-G:G;const N=x=>x.replace(/^[^\d]*/,'').replace(/ \(.*/,'');
- eq('rand '+t+' '+r[0]+' '+[C,...Ls].map(fm),[N(g.cost),N(g.cap),N(g.gap),g.sLTC,g.debt,g.eq,g.gapP,g.gapL.slice(0,3),g.err],[fm(C),fm(T),fm(A),pc(Ls[0],C),pc(Ls[0]+Ls[1],C),pc(Ls[2]+Ls[3],C),pc(A,C)+' of cost',G<0n?'Exc':'Fin','']);k++}
+ eq('rand '+t+' '+r[0]+' '+[C,...Ls].map(fm),[N(g.cost),N(g.cap),N(g.gap),g.sLTC,g.debt,g.eq,g.gapP,g.gapL.slice(0,3),g.err],[fm(C),fm(T),fm(A),pc(Ls[0],C),pc(Ls[0]+Ls[1],C),pc(Ls[2]+Ls[3],C),pc(A,C)+' of cost',G<0n?'Mod':'Fin','']);k++}
 console.log(k,'random stacks');await p.close();
 sec('Selector');p=await open();const first=async q=>{await p.focus('#curInput');await p.evaluate(()=>document.getElementById('curInput').select());await p.keyboard.type(q);const r=await p.$$eval('.cc-opt b',e=>e.map(x=>x.textContent));await p.keyboard.press('Escape');return r};
 for(const[q,e]of Object.entries({Germany:['EUR'],Dubai:['AED'],Aruba:['AWG'],'Abu Dhabi':['AED'],Bulgaria:['EUR'],'Curaçao':['XCG'],curacao:['XCG'],'st. lucia':['XCD'],Bermuda:['BMD'],Belize:['BZD'],Guyana:['GYD'],Suriname:['SRD'],Panama:['USD','PAB'],xyzzy:[],Brazil:['BRL'],Turkey:['TRY'],'Türkiye':['TRY'],England:['GBP'],Mauritius:['MUR'],zloty:['PLN'],BGN:[],ANG:null,HRK:[],BTC:[],XAU:[]}))if(e)eq('search '+q,(await first(q)).sort(),e.sort());else console.log('ANG ->',await first(q));

@@ -1,0 +1,42 @@
+// A summary can be printed only when every figure in it matches what is typed. Covers the button, the browser's own print
+// command (through real PDFs), every field, unfinished typing, mode and currency changes, and random editing.  Needs pdftotext for the PDF checks.
+const L=require('./lib'),path=require('path'),fs=require('fs'),{execFileSync}=require('child_process');const ROOT=path.join(__dirname,'../..');const F=require(ROOT+'/calculators/finance-core-1.0.0.js');
+let pass=0,fail=0;const eq=(n,a,e)=>{const A=JSON.stringify(a),E=JSON.stringify(e);if(A===E)pass++;else{fail++;console.log('FAIL',n,'\n   got ',A,'\n   want',E)}};
+(async()=>{const s=await L.serve(ROOT),b=await L.launch(),errs=[];const p=await b.newPage();await p.setViewport({width:1280,height:900});p.on('pageerror',e=>errs.push(e.message));
+await p.evaluateOnNewDocument(()=>{window.PR=0;window.print=()=>{PR++}});await p.goto(s.url+'/capital-stack-calculator.html',{waitUntil:'load'});
+const sel=async i=>{await p.focus('#'+i);await p.evaluate(i=>document.getElementById(i).select(),i);await p.keyboard.press('Backspace')};
+const blur=()=>p.evaluate(()=>new Promise(r=>{document.activeElement.blur();setTimeout(r,8)}));
+const type=async(i,v,b=true)=>{await sel(i);if(v)await p.keyboard.type(v);if(b)await blur()};
+const cur=async c=>{await p.focus('#curInput');await p.evaluate(()=>document.getElementById('curInput').select());await p.keyboard.type(c);await p.keyboard.press('Enter')};
+const st=()=>p.evaluate(()=>({off:document.getElementById('printBtn').getAttribute('aria-disabled')=='true',msg:document.getElementById('printStop').hidden?'':document.getElementById('printStop').textContent,blk:document.getElementById('printSummary').classList.contains('ps-blocked')}));
+const press=()=>p.evaluate(()=>{const n=PR;document.getElementById('printBtn').click();return [PR-n,document.activeElement.id]});
+const pdf=async()=>{const x=Buffer.from(await p.pdf({format:'Letter'}));fs.writeFileSync('/tmp/guard.pdf',x);return execFileSync('pdftotext',['-layout','/tmp/guard.pdf','-']).toString().replace(/\u00a0/g,' ')};
+const FIG=/€|USD \$|\d%|\d,\d{3}/;
+let x=await st();eq('blank page',[x.off,x.blk,x.msg],[true,true,'To print a summary: Enter the total project cost.']);eq('blank click',await press(),[0,'costNum']);eq('blank pdf',FIG.test(await pdf()),false);
+await cur('EUR');const good={costNum:'9722325',seniorNum:'6500000',mezzNum:'',prefNum:'1000000',sponsorNum:'1500000'};for(const i in good)await type(i,good[i]);x=await st();eq('valid',[x.off,x.blk,x.msg],[false,false,'']);eq('valid prints',(await press())[0],1);
+let t=await pdf();for(const w of['€722,325','€9,722,325','66.86%','Total modeled capital','Illustrative Financing Scenario | For Discussion Purposes Only','Percentages are rounded','do not represent verified or'])eq('pdf has '+w,t.includes(w),true);for(const w of['identified','Fully funded','Excess'])eq('pdf lacks '+w,t.includes(w),false);
+const NAME={cost:'Total project cost',senior:'Senior debt',mezz:'Mezzanine debt',pref:'Preferred equity',sponsor:'Common equity'};
+const BADN=['9.722','-5','abc','1.234,567','12.345678','1,23,4','9999999999999999','5m','1e6','€'],BADP=['-1','abc','1000','1.23456','50%%','..'];
+for(const mode of['Num','Pct']){if(mode=='Pct')await p.click('#modePct');for(const k in NAME){const id=k=='cost'?'costNum':k+mode;if(k=='cost'&&mode=='Pct')continue;const keep=await p.$eval('#'+id,e=>e.value);
+ for(const v of mode=='Num'?BADN:BADP)for(const how of['left','typing']){await type(id,v,how=='left');x=await st();eq(`${id} "${v}" ${how}`,[x.off,x.blk,x.msg.includes(NAME[k]+':')],[true,true,true]);
+  if(v==BADN[0]||v==BADP[0]){const t=await pdf();eq(`${id} "${v}" ${how} pdf has no figures, says why`,[FIG.test(t.replace(NAME[k]+':','').split('No figures were printed')[0]),t.includes('No figures were printed'),t.includes(NAME[k]),/722,325|9,000,000|66\.86/.test(t)],[false,true,true,false])}
+  if(how=='left'){eq(`${id} "${v}" click goes to the field`,await press(),[0,id])}}
+ await type(id,keep);x=await st();eq(id+' corrected',[x.off,x.blk],[false,false])}}
+eq('printing works again',[/€9,722,325/.test(await pdf()),(await press())[0]],[true,1]);
+// the entry mode cannot be used to drop a bad entry
+await type('seniorPct','abc');await p.click('#modeUsd');eq('mode held (percent)',await p.evaluate(()=>[document.getElementById('modePct').getAttribute('aria-pressed'),document.activeElement.id,document.getElementById('seniorPct').value]),['true','seniorPct','abc']);await type('seniorPct','60');await p.click('#modeUsd');
+await type('prefNum','9.722');await p.click('#modePct');eq('mode held (amount)',await p.evaluate(()=>[document.getElementById('modeUsd').getAttribute('aria-pressed'),document.activeElement.id]),['true','prefNum']);
+// currency change: 9.722 stays unclear in every currency; 5.25 is not possible in yen and exact in dollars
+for(const c of['USD','KWD','JPY']){await cur(c);eq('9.722 still blocked in '+c,(await st()).off,true)}await type('prefNum','5.25');eq('5.25 in JPY',(await st()).off,true);await cur('USD');x=await st();eq('5.25 in USD',[x.off,(await pdf()).includes('USD $5.25')],[false,true]);
+await type('costNum','9.7225.1');await p.click('#modePct');eq('bad cost stays blocked across modes',(await st()).off,true);await type('costNum','');eq('emptied cost',(await st()).off,true);
+// keyboard activation while blocked
+await p.focus('#printBtn');const n0=await p.evaluate(()=>PR);await p.keyboard.press('Enter');eq('Enter while blocked',[await p.evaluate(()=>PR)-n0,await p.evaluate(()=>document.activeElement.id)],[0,'costNum']);
+eq('button describes itself',await p.$eval('#printBtn',e=>e.getAttribute('aria-describedby').split(' ').every(i=>document.getElementById(i))),true);
+// random editing: if printing is allowed, the summary equals the text in the boxes, read independently with the core
+let seed=20261222;const rnd=n=>{seed=(seed*1103515245+12345)%2147483648;return seed%n};const CH='0123456789.,, -a%';let allowed=0,blocked=0;await p.reload({waitUntil:'load'});
+for(let i=0;i<1500;i++){if((await st()).off&&rnd(3)){const bad=await p.evaluate(()=>[...document.querySelectorAll('.numin[aria-invalid]')].map(e=>e.id));if(!await p.$eval('#costNum',e=>e.value)&&!bad.includes('costNum'))bad.push('costNum');for(const id of bad)await type(id,String(1+rnd(/Pct/.test(id)?99:90000000)));await blur()}
+ const r=rnd(20);if(r==0)await cur(['USD','EUR','JPY','KWD','AED'][rnd(5)]);else if(r==1)await p.evaluate(m=>document.getElementById(m).click(),rnd(2)?'modePct':'modeUsd');else{const pct=await p.evaluate(()=>document.getElementById('modePct').getAttribute('aria-pressed')=='true');const k=['cost','senior','mezz','pref','sponsor'][rnd(5)],id=k=='cost'?'costNum':k+(pct?'Pct':'Num');let v='';if(rnd(3))v=String(pct&&k!='cost'?rnd(100):rnd(90000000));else for(let j=rnd(9);j>=0;j--)v+=CH[rnd(CH.length)];if(rnd(4))await type(id,v,rnd(2)==1);else{await p.focus('#'+id);await p.keyboard.press(rnd(2)?'Backspace':'End');await p.keyboard.type(CH[rnd(CH.length)])}}
+ const g=await p.evaluate(()=>{const T=i=>document.getElementById(i).textContent.replace(/\u00a0/g,' ');const pct=document.getElementById('modePct').getAttribute('aria-pressed')=='true';const o={ok:document.getElementById('printBtn').getAttribute('aria-disabled')=='false',blk:document.getElementById('printSummary').classList.contains('ps-blocked'),pct,cur:T('psCur').slice(0,3),box:{cost:document.getElementById('costNum').value},out:{cost:T('psCost')}};for(const k of['senior','mezz','pref','sponsor']){o.box[k]=document.getElementById(k+(pct?'Pct':'Num')).value;o.out[k]=pct?T('ps_'+k+'P'):T('ps_'+k)}return o});
+ if(g.ok===g.blk){eq('button and page disagree '+i,1,0)}if(!g.ok){blocked++;continue}allowed++;const c=F.byCode[g.cur];
+ for(const k in g.box){let w;if(k!='cost'&&g.pct){const q=F.parsePercent(g.box[k]);w=q.err?'ERR '+q.err:F.percent(q.v)}else{const q=F.parseAmount(g.box[k],c);const own=c.units===3&&g.out[k]==='KWD '+g.box[k];/* the calculator's own three-decimal form, e.g. 7.86 tidied to 7.860 */w=own?g.out[k]:q.err?'ERR '+q.err:F.money(q.v,c).replace(/\u00a0/g,' ')}eq(`random ${i} ${k} "${g.box[k]}" ${g.cur}`,g.out[k],w)}}
+console.log('random edits: printing allowed',allowed,'blocked',blocked);eq('page errors',errs,[]);console.log('PASS',pass,'FAIL',fail);await b.close();s.close();process.exitCode=fail?1:0})().catch(e=>{console.error(e);process.exit(1)});

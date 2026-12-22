@@ -7,8 +7,8 @@ How The Medley Group's calculators are built, tested and maintained. This file i
 | File | Purpose | Reuse |
 |---|---|---|
 | `calculators/finance-core-1.0.0.js` | Currency list, amount and percentage entry rules, exact arithmetic, currency and percentage formatting | Every calculator. Works in the browser and in Node. |
-| `calculators/finance-ui-1.0.0.js` | Searchable currency selector, amount and percentage fields with safe entry and error messages | Every calculator with a form. |
-| `calculators/capital-stack-2.0.0.js` | Capital stack logic, chart and printed summary | This page only. Use its summary code as the pattern for the next one. |
+| `calculators/finance-ui-1.1.0.js` | Searchable currency selector, amount and percentage fields with safe entry and error messages | Every calculator with a form. |
+| `calculators/capital-stack-2.1.0.js` | Capital stack logic, chart and printed summary | This page only. Use its summary code as the pattern for the next one. |
 | `.psum` and `@media print` styles in `capital-stack-calculator.html` | One-page Letter and A4 summary layout | Copy for the next calculator. Move to a shared file once two pages use it. |
 | `tests/` | Automated tests and the sample PDF generator | Extend for each calculator. |
 
@@ -21,6 +21,33 @@ How The Medley Group's calculators are built, tested and maintained. This file i
 5. **Nothing the user enters leaves the browser.** No amounts, percentages, project names or locations in analytics, page title, address, storage, cookies or requests. `tests/browser/extras.test.js` checks this. Analytics receives event names, the currency code and the funding status only.
 6. **Released script files are never edited.** Copy to a new version number and update the script tags in the page. Pages can stay cached for ten minutes, so an old page must keep finding the exact script it was written for. Leave old versions in place, including `capital-stack-calculator.js` and `mobile-nav.js`.
 7. Listing a currency does not mean The Medley Group arranges financing in every country that uses it. Do not change the advertised coverage because the currency list changed.
+
+## Wording: modeled, never committed
+
+Nothing a visitor types is verified, so results must not read as committed capital. Use "modeled" for every total: "Total modeled capital", "No modeled funding gap", "Modeled capital equals total project cost", "Modeled funding surplus". Do not use "identified", "secured", "committed", "fully funded" or "excess funding" for results. (The analytics status values `fully_funded` and `overfunded` are internal and stay, so reports remain comparable.)
+
+Every printed summary carries, directly under its title, "Illustrative Financing Scenario | For Discussion Purposes Only", plus the page's disclaimer, which states that amounts entered do not represent verified or committed capital, and the note that rounded percentages may not add up exactly.
+
+## Printing
+
+1. **Print only what matches the screen.** While any entry is invalid, unfinished or missing its project cost, the print button is off, the reason is shown beside it, and pressing it moves to the entry to fix.
+2. **The browser's own print command cannot be blocked,** so the printed page itself must hold back every figure and say why. Keep that state current on every change, not only at print time.
+3. An invalid entry is never dropped by switching between Amount and Percent.
+4. Anything with light text on a dark shape is drawn in SVG, not made with a CSS background, so it survives printing without background graphics and in black and white. Never let color alone carry a meaning.
+5. One page on Letter and A4, including the largest amounts, long names, and browser headers and footers.
+6. The PDF filename is the page title. Never put a project name in the title or address to change it.
+
+`tests/browser/print-guard.test.js` enforces 1 to 3. `tests/browser/print-scenarios.js` covers 4 and 5 and saves PDFs to look at.
+
+## Fonts and layout shift
+
+Fraunces and Inter are served from `/fonts` under the SIL Open Font License. Keep the license files beside them. `python3 tools/apply-site-fonts.py` writes the font block into every page; run it for new pages. Only the two files every page uses are preloaded. Stand-in fonts already on the visitor's device are scaled to match, so text barely moves when the web fonts arrive. A short script holds the first paint until both fonts are in, for 0.3 seconds at most. The target is a layout shift of 0.10 or less on every page: run `npm run test:cls`.
+
+GitHub Pages sets a ten-minute browser cache on every file and does not let us change it. After that the browser asks again and gets a short "not changed" answer.
+
+## Accessibility
+
+WCAG 2.2 AA. Links inside text and breadcrumbs are underlined or bold. Tables that scroll sideways take keyboard focus. Run the checks in `npm test` and use the keyboard yourself.
 
 ## Maintaining the currency list
 
@@ -39,7 +66,9 @@ Fund, metal, testing, accounting and settlement codes are excluded.
 Run from `tests/`. Needs Node 22 and Chrome (`CHROME_PATH` if it is not at `/usr/bin/google-chrome`).
 
     npm install
-    npm test              # exact arithmetic, calculator, print and privacy, header on every page
+    npm test              # exact arithmetic, calculator, privacy, print guard, accessibility and header on every page
+    npm run test:cls      # layout shift, every page and width (slow; needs Python with fonttools and brotli)
+    npm run scenarios     # print variations, into tests/pdf
     npm run samples       # sample PDFs, Letter and A4, into tests/pdf (not committed)
     npm run test:firefox  # needs FIREFOX_DIR with firefox and geckodriver
     npm run test:webkit   # needs WebKitWebDriver and the WebKitGTK MiniBrowser (Linux)

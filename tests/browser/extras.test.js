@@ -1,7 +1,7 @@
 // Percentages, sliders, print summary, project details, privacy, menu keyboard behaviour, accessibility and overflow.
 const L=require('./lib'),fs=require('fs'),path=require('path');const ROOT=path.join(__dirname,'../..'),OUT=process.env.OUT_DIR;
 let pass=0,fail=0;const eq=(n,a,e)=>{const A=JSON.stringify(a),E=JSON.stringify(e);if(A===E)pass++;else{fail++;console.log('FAIL',n,'\n   got ',A,'\n   want',E)}};const wait=ms=>new Promise(r=>setTimeout(r,ms));
-(async()=>{const s=await L.serve(ROOT,{fonts:true}),b=await L.launch(),errs=[];const U=s.url+'/capital-stack-calculator.html';
+(async()=>{const s=await L.serve(ROOT),b=await L.launch(),errs=[];const U=s.url+'/capital-stack-calculator.html';
 const open=async(w=1280,u=U)=>{const p=await b.newPage();await p.setViewport({width:w,height:900,isMobile:w<1000,hasTouch:w<1000});p.on('pageerror',e=>errs.push(e.message));await p.goto(u,{waitUntil:'load'});return p};
 const type=async(p,id,v)=>{await p.focus('#'+id);await p.evaluate(i=>document.getElementById(i).select(),id);await p.keyboard.press('Backspace');if(v)await p.keyboard.type(v);await p.evaluate(()=>document.activeElement.blur());await wait(10)};
 const cur=async(p,c)=>{await p.focus('#curInput');await p.evaluate(()=>document.getElementById('curInput').select());await p.keyboard.type(c);await p.keyboard.press('Enter')};
@@ -11,6 +11,7 @@ let p=await open();
 await cur(p,'EUR');await type(p,'costNum','9722325');await p.click('#modePct');
 for(const[x,amt,show]of[['66.8564','€6,499,996.49','66.8564'],['62,5','€6,076,453.13','62.5'],['0.0001','€9.72','0.0001'],['33.3333','€3,240,771.76','33.3333'],['100','€9,722,325','100']]){await type(p,'seniorPct',x);eq('pct '+x,[(await t(p,'legSenior'))[0],await v(p,'seniorPct')],[amt,show])}
 for(const[x,re]of[['66.85641',/4 decimal/],['-5',/negative/],['1000',/below 1,000/],['abc',/percentage such as/]]){await type(p,'seniorPct',x);eq('reject '+x,[re.test((await t(p,'seniorPctErr'))[0]),(await t(p,'legSenior'))[0]],[true,'€9,722,325'])}
+await type(p,'seniorPct','50');
 // touching a slider without moving it changes nothing
 await p.click('#modeUsd');await type(p,'seniorNum','6500000.01');await p.click('#modePct');const sl=await p.evaluate(()=>[...document.querySelectorAll('.calcmain input[type=range]')].map(e=>e.id));eq('sliders',sl.length,5);/* 0 = cost, 1 = senior */
 await p.focus('#'+sl[1]);await p.evaluate(()=>document.activeElement.blur());eq('slider focus',(await t(p,'legSenior'))[0],'€6,500,000.01');await p.click('#modeUsd');eq('amount kept through modes',await v(p,'seniorNum'),'6,500,000.01');
@@ -44,6 +45,6 @@ for(const w of[320,375,390,414,768,820,912,1024,1100,1280,1440,1920]){p=await op
  await p.evaluate(()=>document.querySelector('.pinfo').open=true);await cur(p,'EUR');await type(p,'costNum','9722325');await type(p,'seniorNum','6500000');await ov('eur');
  if(OUT&&[390,820,1280].includes(w)){await p.click('#modePct');await (await p.$('.calc')).screenshot({path:`${OUT}/calc-${w}.png`});await p.click('#modeUsd')}
  await cur(p,'KWD');await type(p,'costNum','999999999999999.999');await type(p,'seniorNum','999999999999999.998');await ov('max');await p.click('#modePct');await ov('percent');
- if([320,820,1440].includes(w)){await p.evaluate(axe);const a=await p.evaluate(()=>axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice']}));eq('axe '+w,a.violations.flatMap(v=>v.nodes.map(n=>v.id+' '+n.target)).filter(x=>!/^link-in-text-block \.(wrap|crumb)/.test(x))/* breadcrumb style is sitewide */,[])}
+ if([320,820,1440].includes(w)){await p.evaluate(axe);const a=await p.evaluate(()=>axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice']}));eq('axe '+w,a.violations.flatMap(v=>v.nodes.map(n=>v.id+' '+n.target)),[])}
  await p.close()}
 eq('page errors',errs,[]);console.log('PASS',pass,'FAIL',fail);await b.close();s.close();process.exitCode=fail?1:0})().catch(e=>{console.error(e);process.exit(1)});
