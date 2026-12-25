@@ -70,7 +70,7 @@ A printed summary never carries the reviewer credit. Fred reviewed the method, n
 
 ## Fonts and layout shift
 
-Fraunces and Inter are served from `/fonts` under the SIL Open Font License. Keep the license files beside them. `python3 tools/apply-site-fonts.py` writes the font block into every page; run it for new pages. Only the two files every page uses are preloaded. Stand-in fonts already on the visitor's device are scaled to match, so text barely moves when the web fonts arrive. A short script holds the first paint until both fonts are in, for 0.3 seconds at most. The target is a layout shift of 0.10 or less on every page: run `npm run test:cls`.
+Fraunces and Inter are served from `/fonts` under the SIL Open Font License. Keep the license files beside them. `python3 tools/apply-site-fonts.py` writes the font block into every page; run it for new pages. Only the two files every page uses are preloaded. Stand-in fonts already on the visitor's device are scaled to match, so text barely moves when the web fonts arrive. A short script holds the first paint until both fonts are in, for 0.3 seconds at most. The target is a layout shift of 0.10 or less on every page: run `npm run test:cls`. Run it again after any change near the top of a page. Text that can wrap onto another line scores worst, so keep breadcrumbs on one line and give bylines fixed line breaks on phones. The slow case varies between runs: repeat it three times.
 
 GitHub Pages sets a ten-minute browser cache on every file and does not let us change it. After that the browser asks again and gets a short "not changed" answer.
 

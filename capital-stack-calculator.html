@@ -57,6 +57,8 @@
   .arthead .dek{color:rgba(255,255,255,.82);max-width:60ch;font-size:clamp(15.5px,1.4vw,18px)}
   .byline{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.72);font-size:13.5px}
   .byline .au{color:#fff;font-weight:600}.byline .dot{color:rgba(255,255,255,.4)}
+  /* fixed line breaks, so nothing jumps to another line when the web fonts arrive */
+  @media(max-width:560px){.byline{flex-direction:column;align-items:flex-start;gap:5px}.byline .dot{display:none}.byline time{display:block}.crumb .wrap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
   article.art{padding-block:clamp(34px,4.5vw,56px)}
   article.art .wrap{max-width:760px}
   .art h2{font-family:var(--fh);font-weight:600;line-height:1.2;color:var(--ink);font-size:clamp(22px,2.7vw,30px);margin:38px 0 14px;text-wrap:balance}
