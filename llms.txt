@@ -27,7 +27,11 @@ Sectors financed: hotels & hospitality, casino & gaming, multifamily & apartment
 - [Stadium & Sports Venue Financing](https://www.themedleygroup.net/sports-venue-financing.html): financing for stadiums, arenas and sports and entertainment venues.
 
 ## Tools
+- [Commercial Real Estate Financial Calculators](https://www.themedleygroup.net/financial-calculators.html): overview of all four free calculators and which question each one answers.
 - [Capital Stack Calculator](https://www.themedleygroup.net/capital-stack-calculator.html): a free interactive tool that models a commercial project's capital stack across senior debt, mezzanine debt, preferred equity and common equity. Users select the project currency (denomination only, no foreign exchange conversion).
+- [Mezzanine Financing Calculator](https://www.themedleygroup.net/mezzanine-financing-calculator.html): sizes a mezzanine loan to the financing gap and calculates interest, fees, combined loan-to-cost and loan-to-value, and principal due at maturity, with formulas and worked examples.
+- [Commercial Loan Payment Calculator](https://www.themedleygroup.net/commercial-loan-payment-calculator.html): monthly payment, annual debt service, interest-only periods, amortization schedule and balloon balance, with formulas and worked examples.
+- [DSCR Calculator](https://www.themedleygroup.net/dscr-calculator.html): senior and combined debt service coverage, required NOI, maximum debt service and stress tests, with formulas and worked examples.
 
 ## Capital Insights (commercial finance education)
 - [Insights Overview](https://www.themedleygroup.net/insights.html): educational articles on commercial real estate debt and equity.

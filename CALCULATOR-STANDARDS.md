@@ -7,9 +7,12 @@ How The Medley Group's calculators are built, tested and maintained. This file i
 | File | Purpose | Reuse |
 |---|---|---|
 | `calculators/finance-core-1.0.0.js` | Currency list, amount and percentage entry rules, exact arithmetic, currency and percentage formatting | Every calculator. Works in the browser and in Node. |
-| `calculators/finance-ui-1.1.1.js` | Searchable currency selector, amount and percentage fields with safe entry and error messages | Every calculator with a form. |
-| `calculators/capital-stack-2.1.1.js` | Capital stack logic, chart and printed summary | This page only. Use its summary code as the pattern for the next one. |
-| `.psum` and `@media print` styles in `capital-stack-calculator.html` | One-page Letter and A4 summary layout | Copy for the next calculator. Move to a shared file once two pages use it. |
+| `calculators/finance-loans-1.0.0.js` | Loan payment, interest-only, balloon, schedule, mezzanine and DSCR formulas. Pure functions, no page code | Every calculator with debt in it. Works in the browser and in Node. |
+| `calculators/finance-ui-1.2.0.js` | Searchable currency selector, amount and percentage fields with safe entry and error messages | Every calculator with a form. The capital stack page still uses 1.1.1, which is unchanged. |
+| `calculators/finance-form-1.0.0.js` | Runs a calculator page: choices, required entries, clearing results, print protection, reset, printed summary, analytics events | The mezzanine, loan payment and DSCR pages, and any new one. |
+| `calculators/mezzanine-1.0.0.js`, `loan-payment-1.0.0.js`, `dscr-1.0.0.js` | Fields, rules and wording for one page each | Pattern for the next calculator. |
+| `calculators/capital-stack-2.1.1.js` | Capital stack logic, chart and printed summary | This page only. New calculators use `finance-form` instead. |
+| `.psum` and `@media print` styles in `capital-stack-calculator.html` | One-page Letter and A4 summary layout | The three newer pages carry the same styles. Keep them in step. |
 | `tests/` | Automated tests and the sample PDF generator | Extend for each calculator. |
 
 ## Rules that must not change
@@ -21,6 +24,20 @@ How The Medley Group's calculators are built, tested and maintained. This file i
 5. **Nothing the user enters leaves the browser.** No amounts, percentages, project names or locations in analytics, page title, address, storage, cookies or requests. `tests/browser/extras.test.js` checks this. Analytics receives event names, the currency code and the funding status only.
 6. **Released script files are never edited.** Copy to a new version number and update the script tags in the page. Pages can stay cached for ten minutes, so an old page must keep finding the exact script it was written for. Leave old versions in place, including `capital-stack-calculator.js` and `mobile-nav.js`.
 7. Listing a currency does not mean The Medley Group arranges financing in every country that uses it. Do not change the advertised coverage because the currency list changed.
+
+## Loan conventions
+
+State these on the page, and do not change them without a new library version and new test values.
+
+- Fixed rate, fully funded at closing, equal months. Each month is one twelfth of the annual rate. No day count.
+- Payment = P × i ÷ (1 − (1 + i)^−n). At 0% it is P ÷ n. Interest-only is P × i, exact.
+- Compounding uses forty decimal places. Each result is rounded once, to the currency's smallest unit. A servicer who rounds every month will differ by a few cents, and the loan page shows that difference.
+- Amortization shorter than the maturity is refused. The page explains what to change and never adjusts it silently.
+- A required entry that is blank is not zero. The page asks for it and shows no result.
+- Mezzanine is cash-pay interest-only. Principal is never added to financing cost. The visitor says whether the origination fee is already in the project cost. PIK and deferred interest are not modeled.
+- DSCR = NOI ÷ annual scheduled debt service. No debt service gives "Not applicable", never infinity. The target is the visitor's own and starts blank. A ratio is never rounded up to a target it misses: 1.2499 shows as "<1.25x".
+- The illustrative maximum loan rounds down, so the target is still met.
+- Never show a rate, fee or ratio as a market figure or a lender requirement.
 
 ## Wording: modeled, never committed
 
@@ -36,9 +53,9 @@ Every printed summary carries, directly under its title, "Illustrative Financing
 4. Anything with light text on a dark shape is drawn in SVG, not made with a CSS background, so it survives printing without background graphics and in black and white. Never let color alone carry a meaning.
 5. Do not rely on focus and blur events for correctness. They do not arrive when the window is not in front. An entry is applied once, when typed, and never again at print time.
 6. One page on Letter and A4, including the largest amounts, long names, and browser headers and footers.
-6. The PDF filename is the page title. Never put a project name in the title or address to change it.
+7. The PDF filename is the page title. Never put a project name in the title or address to change it.
 
-`tests/browser/print-guard.test.js` enforces 1 to 3 and 5. `tests/browser/print-scenarios.js` covers 4 and 6 and saves PDFs to look at.
+`tests/browser/print-guard.test.js` enforces 1 to 3 and 5. `tests/browser/print-scenarios.js` covers 4 and 6 and saves PDFs to look at. `tests/browser/financial-tools.test.js` covers the other three pages. A loan schedule, or amounts in the trillions, may take more pages, but no figure may break across lines.
 
 ## Fonts and layout shift
 
@@ -67,25 +84,26 @@ Fund, metal, testing, accounting and settlement codes are excluded.
 Run from `tests/`. Needs Node 22 and Chrome (`CHROME_PATH` if it is not at `/usr/bin/google-chrome`).
 
     npm install
-    npm test              # exact arithmetic, calculator, privacy, print guard, accessibility and header on every page
+    npm test              # exact arithmetic, loans, all calculators, privacy, print protection, accessibility and header on every page
     npm run test:cls      # layout shift, every page and width (slow; needs Python with fonttools and brotli)
     npm run scenarios     # print variations, into tests/pdf
     npm run samples       # sample PDFs, Letter and A4, into tests/pdf (not committed)
     npm run test:firefox  # needs FIREFOX_DIR with firefox and geckodriver
     npm run test:webkit   # needs WebKitWebDriver and the WebKitGTK MiniBrowser (Linux)
 
-Expected values in `tests/vectors.json` come from `tests/make-vectors.py`, a separate Python program using exact fractions, so the calculator is not checked against itself. WebKitGTK shares Safari's engine but is not Safari. Before a major release, also check a real iPhone, a real Android phone, Safari and Edge, including their print dialogs.
+Expected values in `tests/vectors.json` come from `tests/make-vectors.py`, a separate Python program using exact fractions, so the calculator is not checked against itself. `tests/loan-vectors.json` comes from `tests/make-loan-vectors.py` in the same way. WebKitGTK shares Safari's engine but is not Safari. Before a major release, also check a real iPhone, a real Android phone, Safari and Edge, including their print dialogs.
 
 ## Header and menu
 
 Header styles live in `tools/site-nav.css`. After editing, run `python3 tools/apply-site-nav.py` from the repository root to write them into every page. New pages need the same step. The compact menu applies below 1,240 pixels.
 
-## Adding calculators (recommended approach)
+## Adding a calculator
 
-For DSCR, interest reserve, development profitability and loan payments:
+1. Put the formulas in a pure function that takes and returns exact values, in `finance-loans` (new version) or a new module, and test it in Node against values from a separate program.
+2. Write one page script that describes its fields, rules and results to `finance-form`.
+3. Write the page so that the formulas, worked example and limits are in the HTML and readable without JavaScript. Examples are labeled hypothetical, and their figures come from the tested library.
+4. Run `tools/apply-site-nav.py` and `tools/apply-site-fonts.py`.
+5. Add it to `financial-calculators.html`, `sitemap.xml`, `llms.txt` and the category list in `analytics.js`, and link it from related service pages and articles.
+6. Add it to `tests/browser/financial-tools.test.js`, then run all tests.
 
-- One page and one versioned page script per calculator, both built on `finance-core` and `finance-ui`. Keep plain JavaScript with no build step.
-- Put each calculator's formulas in a pure function that takes exact values and returns exact values, separate from the page, so it can be tested in Node.
-- DSCR and development profitability are ratios and sums, which the core already handles exactly.
-- Loan payments and interest reserves need powers of a periodic rate. Add a `finance-loans` module that calculates with extra digits, rounds each payment to the currency's smallest unit, and settles the difference in the final payment, as lenders do. State the day-count and rounding convention on the page.
-- When the second calculator is built, move the print layout into a shared `finance-print` script and stylesheet. Doing it earlier would mean guessing what they have in common.
+Structured data on calculator pages: WebPage, WebApplication and BreadcrumbList. No ratings or reviews. Name a reviewer only if that person has reviewed the page.

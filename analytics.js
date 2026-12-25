@@ -7,7 +7,7 @@
  *
  * Page-specific, timing-sensitive flows are wired inline on their own pages:
  *   - consultation_start / consultation_step / generate_lead  -> index.html form script
- *   - calculator_used                                         -> capital-stack-calculator.html
+ *   - calculator_start, calculator_used, calculator_currency_select, calculator_pdf_download, calculator_reset -> calculators/*.js
  *
  * Privacy: only predefined, non-identifying categories are sent. No names,
  * emails, phone numbers, company names, addresses, or free-text are transmitted.
@@ -40,6 +40,11 @@
   function serviceCategory() {
     var p = (location.pathname || '').toLowerCase();
     var map = {
+      /* calculators first: their names contain the names of service pages */
+      'mezzanine-financing-calculator': 'calculator',
+      'commercial-loan-payment-calculator': 'calculator',
+      'dscr-calculator': 'calculator',
+      'financial-calculators': 'calculator',
       'commercial-debt-financing': 'debt_financing',
       'capital-structuring-advisory': 'capital_advisory',
       'equity-placement': 'equity_placement',

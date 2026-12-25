@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2GF2N3QKZJ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2GF2N3QKZJ');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSCR Calculator for Commercial Real Estate Loans</title>
+<meta name="description" content="Calculate senior and combined debt service coverage, the NOI or loan size a target DSCR requires, and how falling income or higher rates change coverage.">
+<link rel="canonical" href="https://www.themedleygroup.net/dscr-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="DSCR Calculator for Commercial Real Estate Loans">
+<meta property="og:description" content="Calculate senior and combined debt service coverage, the NOI or loan size a target DSCR requires, and how falling income or higher rates change coverage.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.themedleygroup.net/dscr-calculator.html">
+<meta property="og:site_name" content="The Medley Group">
+<meta property="og:image" content="https://www.themedleygroup.net/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DSCR Calculator for Commercial Real Estate Loans">
+<meta name="twitter:description" content="Calculate senior and combined debt service coverage, the NOI or loan size a target DSCR requires, and how falling income or higher rates change coverage.">
+<meta name="twitter:image" content="https://www.themedleygroup.net/og-image.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"FinancialService","@id":"https://www.themedleygroup.net/#org","name":"The Medley Group","legalName":"The Medley Group LLC","url":"https://www.themedleygroup.net/","email":"info@themedleygroup.net","sameAs":["https://www.linkedin.com/company/the-medley-group/","https://www.crunchbase.com/organization/the-medley-group"],"telephone":"+1-702-530-8847","areaServed":["US","Caribbean","Europe"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.themedleygroup.net/"},{"@type":"ListItem","position":2,"name":"Financial Calculators","item":"https://www.themedleygroup.net/financial-calculators.html"},{"@type":"ListItem","position":3,"name":"DSCR Calculator for Commercial Real Estate","item":"https://www.themedleygroup.net/dscr-calculator.html"}]},{"@type":"WebPage","@id":"https://www.themedleygroup.net/dscr-calculator.html#webpage","url":"https://www.themedleygroup.net/dscr-calculator.html","name":"DSCR Calculator for Commercial Real Estate","description":"Calculate senior and combined debt service coverage, the NOI or loan size a target DSCR requires, and how falling income or higher rates change coverage.","inLanguage":"en-US","datePublished":"2026-12-25","dateModified":"2026-12-25","publisher":{"@id":"https://www.themedleygroup.net/#org"},"mainEntity":{"@id":"https://www.themedleygroup.net/dscr-calculator.html#calculator"}},{"@type":"WebApplication","@id":"https://www.themedleygroup.net/dscr-calculator.html#calculator","name":"DSCR Calculator for Commercial Real Estate","url":"https://www.themedleygroup.net/dscr-calculator.html","description":"Calculate senior and combined debt service coverage, the NOI or loan size a target DSCR requires, and how falling income or higher rates change coverage.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"featureList":["Senior-only and combined DSCR","Debt service entered directly or calculated from loan terms","Required NOI and maximum debt service at a chosen target","Illustrative maximum loan","NOI, rate and added-debt stress tests","Printable summary","155 currency denominations without conversion"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.themedleygroup.net/#org"}}]}
+</script>
+<link rel="preload" href="/fonts/fraunces-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<style id="site-fonts">@font-face{font-family:Fraunces;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/fraunces-latin-ext-1.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Fraunces;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/fraunces-latin-1.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin-ext-1.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin-1.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Head Georgia';font-weight:400 700;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:91.3%;ascent-override:107.1%;descent-override:27.9%;line-gap-override:0%}@font-face{font-family:'Head Noto';font-weight:400 700;src:local('Noto Serif Bold'),local('NotoSerif-Bold'),local('Noto Serif');size-adjust:93.0%;ascent-override:105.2%;descent-override:27.4%;line-gap-override:0%}@font-face{font-family:'Head Times';font-weight:400 700;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT');size-adjust:108.0%;ascent-override:90.6%;descent-override:23.6%;line-gap-override:0%}@media (max-width:700px){@font-face{font-family:'Head Georgia';font-weight:400 700;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:92.4%;ascent-override:105.8%;descent-override:27.6%;line-gap-override:0%}@font-face{font-family:'Head Noto';font-weight:400 700;src:local('Noto Serif Bold'),local('NotoSerif-Bold'),local('Noto Serif');size-adjust:94.3%;ascent-override:103.7%;descent-override:27.0%;line-gap-override:0%}@font-face{font-family:'Head Times';font-weight:400 700;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT');size-adjust:109.6%;ascent-override:89.2%;descent-override:23.3%;line-gap-override:0%}}@font-face{font-family:'Body Arial';font-weight:400 500;src:local('Arial'),local('ArialMT');size-adjust:107.3%;ascent-override:90.3%;descent-override:22.5%;line-gap-override:0%}@font-face{font-family:'Body Arial';font-weight:600 800;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:101.6%;ascent-override:95.4%;descent-override:23.7%;line-gap-override:0%}@font-face{font-family:'Body Roboto';font-weight:400 500;src:local('Roboto'),local('Roboto-Regular');size-adjust:107.3%;ascent-override:90.3%;descent-override:22.5%;line-gap-override:0%}@font-face{font-family:'Body Roboto';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold'),local('Roboto');size-adjust:107.2%;ascent-override:90.4%;descent-override:22.5%;line-gap-override:0%}.fw body{visibility:hidden}</style>
+<script id="site-fonts-wait">(function(d,h){function go(){h.classList.remove("fw")}setTimeout(go,300);if(d.fonts&&d.fonts.load){h.classList.add("fw");Promise.all([d.fonts.load("600 20px Fraunces"),d.fonts.load("16px Inter")]).then(go,go)}})(document,document.documentElement)</script>
+<style>
+  :root{--navy:#223241;--navy-deep:#16222d;--gold:#f2c431;--gold-deep:#d9ad1f;--gold-text:#846310;--ink:#1e2b38;--paper:#f7f3ea;--paper-2:#efe8d9;--muted:#52606c;--white:#fff;
+    --fh:'Fraunces','Head Georgia','Head Noto','Head Times',Georgia,serif;--fb:'Inter','Body Arial','Body Roboto',system-ui,Arial,sans-serif;
+    --gut:max(18px,env(safe-area-inset-left,0px));--gutr:max(18px,env(safe-area-inset-right,0px));color-scheme:light}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--fb);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+  a{color:inherit}
+  .hd{position:sticky;top:0;z-index:20;background:var(--navy);display:flex;align-items:center;justify-content:space-between;height:72px;padding-right:var(--gutr)}
+  .hd .brand{display:flex;align-items:center;gap:11px;background:var(--gold);color:var(--ink);height:100%;padding:0 20px 0 var(--gut);text-decoration:none}
+  .hd .brand svg{width:34px;height:34px;flex:none}.hd .brand b{font-weight:800;font-size:15px;letter-spacing:.03em;line-height:1}
+  .hd nav{display:flex;flex-wrap:wrap;gap:clamp(12px,2vw,28px);align-items:center}
+  .hd nav a{color:var(--white);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+  .hd nav a:hover,.hd nav a.active{color:var(--gold)}
+  .callbtn{display:inline-flex;align-items:center;gap:7px;color:var(--gold);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.02em;white-space:nowrap;margin-left:clamp(14px,2.4vw,34px)}
+  .callbtn svg{width:15px;height:15px;flex:none}.callbtn:hover{color:#fff}
+  .hd nav a.callbtn{color:var(--gold)}.hd nav a.callbtn:hover{color:#fff}
+  .crumb{background:var(--navy-deep);color:rgba(255,255,255,.6);font-size:12.5px}.crumb .wrap{padding-block:9px}
+  .crumb a{color:rgba(255,255,255,.7);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.crumb a:hover{color:var(--gold)}
+  .arthead{background:linear-gradient(180deg,#1b2a38,var(--navy-deep));color:#fff;padding-block:clamp(40px,6vw,66px)}
+  .arthead .wrap{max-width:820px}
+  .arthead .cat{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
+  .arthead .cat::before{content:"";width:28px;height:2px;background:var(--gold)}
+  .arthead h1{font-family:var(--fh);font-weight:600;line-height:1.12;font-size:clamp(28px,4.4vw,46px);margin:14px 0 10px;text-wrap:balance}
+  .arthead .dek{color:rgba(255,255,255,.82);max-width:60ch;font-size:clamp(15.5px,1.4vw,18px)}
+  .byline{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.72);font-size:13.5px}
+  .byline .au{color:#fff;font-weight:600}.byline .dot{color:rgba(255,255,255,.4)}
+  article.art{padding-block:clamp(34px,4.5vw,56px)}
+  article.art .wrap{max-width:760px}
+  .art h2{font-family:var(--fh);font-weight:600;line-height:1.2;color:var(--ink);font-size:clamp(22px,2.7vw,30px);margin:38px 0 14px;text-wrap:balance}
+  .art h2:first-child,.art > .wrap > h2:first-of-type{margin-top:0}
+  .art h3{font-family:var(--fh);font-weight:600;line-height:1.25;color:var(--ink);font-size:clamp(18px,1.9vw,22px);margin:28px 0 10px}
+  .art p{color:#3f4d5a;font-size:clamp(16px,1.15vw,17.5px);margin-bottom:17px}
+  .art p strong,.art li strong{color:var(--ink);font-weight:700}
+  .art ul,.art ol{margin:0 0 18px 0;padding-left:0;list-style:none}
+  .art ul li{position:relative;padding-left:26px;margin-bottom:10px;color:#3f4d5a;font-size:16.5px}
+  .art ul li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:3px;background:var(--gold)}
+  .art ol{counter-reset:li;padding-left:0}
+  .art ol li{position:relative;padding-left:40px;margin-bottom:12px;color:#3f4d5a;font-size:16.5px;counter-increment:li}
+  .art ol li::before{content:counter(li);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .art blockquote{margin:26px 0;padding:20px 24px;background:#fff;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;box-shadow:0 1px 3px rgba(20,30,40,.05)}
+  .art blockquote p{color:var(--ink);font-family:var(--fh);font-weight:500;font-size:clamp(17px,1.6vw,20px);line-height:1.4;margin:0}
+  .art table{width:100%;border-collapse:collapse;margin:22px 0;font-size:15px;background:#fff;border:1px solid #e4dbc6;border-radius:12px;overflow:hidden}
+  .art th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:11px 15px;font-size:13.5px;letter-spacing:.02em}
+  .art td{padding:11px 15px;border-top:1px solid #ece3d0;color:#3f4d5a}
+  .art tbody tr:nth-child(even) td{background:#fbf8f1}
+  .art td strong{color:var(--ink)}
+  .tablewrap{overflow-x:auto;margin:22px 0}.tablewrap table{margin:0}
+  .callout{background:var(--navy);color:#fff;border-radius:14px;padding:24px 26px;margin:24px 0;text-align:center}
+  .callout .cl-label{font-weight:700;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .callout .cl-big{font-family:var(--fh);font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.05;margin:8px 0}
+  .callout .cl-sub{color:rgba(255,255,255,.72);font-size:14px}
+  .stack{margin:24px 0}
+  .stack .stack-cap{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .stack .layer{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;padding:14px 18px;font-size:14.5px;font-weight:600}
+  .stack .layer:first-of-type{border-radius:10px 10px 0 0}.stack .layer:last-of-type{border-radius:0 0 10px 10px}
+  .stack .layer .amt{font-family:var(--fh);font-weight:600}
+  .stack .l1{background:#3c5064}.stack .l2{background:#334455}.stack .l3{background:#2a3a49}.stack .l4{background:var(--navy-deep)}
+  .stack .stack-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
+  .refs{margin-top:40px;padding-top:22px;border-top:1px solid #e0d6c0}
+  .refs h4{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .refs ul{list-style:none;padding:0}
+  .refs li{position:relative;padding-left:0;margin-bottom:8px;font-size:14px;color:var(--muted)}
+  .refs li::before{display:none}
+  .refs a{color:var(--gold-text);text-decoration:none;font-weight:600}.refs a:hover{text-decoration:underline}
+  .disclaimer{margin-top:22px;padding:16px 18px;background:#efe8d9;border-radius:10px;font-size:13px;color:#52606c;line-height:1.55}
+  .artcta{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(26px,4vw,44px);text-align:center;margin-top:40px}
+  .artcta .big{font-family:var(--fh);font-weight:600;font-size:clamp(20px,2.4vw,27px);color:#fff;margin-bottom:8px;text-wrap:balance}
+  .artcta p{color:rgba(255,255,255,.8);margin:0 auto 20px;max-width:54ch}
+  .artcta a.btn{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.04em;padding:13px 28px;border-radius:9px}.artcta a.btn:hover{background:var(--gold-deep)}
+  .related{background:var(--paper-2);padding-block:clamp(36px,5vw,60px)}
+  .related .wrap{max-width:1040px}
+  .related .eyebrow2{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text)}
+  .related h2{font-family:var(--fh);font-weight:600;font-size:clamp(22px,3vw,30px);color:var(--ink);margin:10px 0 18px}
+  .relgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .relgrid a{display:block;background:#fff;border:1px solid #e7dec9;border-radius:12px;padding:20px;text-decoration:none;transition:border-color .2s,transform .2s}
+  .relgrid a:hover{border-color:var(--gold-deep);transform:translateY(-3px)}
+  .relgrid .rc{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+  .relgrid .rt{font-family:var(--fh);font-weight:600;color:var(--ink);font-size:17px;line-height:1.25;margin:8px 0 4px}
+  .relgrid .ra{color:var(--gold-text);font-weight:700;font-size:13px;margin-top:8px;display:inline-block}
+  .foot{background:#101a23;color:rgba(255,255,255,.7);padding-block:clamp(30px,4vw,44px)}
+  .foot .frow{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+  .foot .fbrand{font-family:var(--fh);font-weight:600;color:#fff;font-size:18px;letter-spacing:.03em}
+  .foot nav{display:flex;flex-wrap:wrap;gap:14px 22px}
+  .foot nav a{color:rgba(255,255,255,.72);text-decoration:none;font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}.foot nav a:hover{color:var(--gold)}
+  .foot .fin{width:100%;border-top:1px solid rgba(255,255,255,.1);margin-top:18px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .foot .fin span{color:rgba(255,255,255,.6);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-right:4px}
+  .foot .fin a{color:rgba(255,255,255,.6);text-decoration:none;font-size:13px}.foot .fin a:hover{color:var(--gold)}
+  .foot .copy{width:100%;border-top:1px solid rgba(255,255,255,.1);margin-top:16px;padding-top:16px;font-size:13px;color:rgba(255,255,255,.5)}
+  @media (max-width:820px){.relgrid{grid-template-columns:1fr}}
+  @media (max-width:620px){.hd{height:auto;min-height:64px;padding-block:8px}.hd .brand{align-self:stretch}.callbtn{font-size:13px;gap:5px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  .amp{font-family:var(--fb,var(--font-body,'Inter','Body Arial','Body Roboto','Segoe UI',system-ui,sans-serif));font-weight:400}
+</style>
+<style>
+  .calcmain{padding-block:clamp(28px,4vw,50px)}
+  .calcmain .wrap{max-width:1040px}
+  .calc{display:grid;grid-template-columns:0.95fr 1.05fr;gap:clamp(20px,3vw,38px);align-items:start}
+  @media(max-width:820px){.calc{grid-template-columns:1fr}}
+  .panel{min-width:0;background:#fff;border:1px solid #e4dbc6;border-radius:16px;padding:clamp(20px,2.3vw,28px);box-shadow:0 1px 3px rgba(20,30,40,.05)}
+  .ctrl{margin-bottom:20px}.ctrl:last-child{margin-bottom:0}
+  .ctrl label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:9px}
+  .ctrl label .opt{color:var(--muted);font-weight:500;font-size:12px}
+  .ctrl .val{font-family:var(--fh);font-weight:600;color:var(--navy);font-size:16px;margin-left:auto;text-align:right;overflow-wrap:anywhere}
+  input[type=range]{width:100%;height:6px;margin:2px 0}
+  #seniorRange{accent-color:#223241}#mezzRange{accent-color:#3c5064}#prefRange{accent-color:#5f7183}#sponsorRange{accent-color:#93a1ab}#costRange{accent-color:var(--gold-deep)}
+  .modetog{display:inline-flex;border:1px solid #d9cfb8;border-radius:9px;overflow:hidden}
+  .modetog button{appearance:none;border:0;background:#fff;color:var(--muted);font-weight:700;font-size:13px;padding:8px 18px;cursor:pointer}
+  .modetog button.on{background:var(--navy);color:#fff}.modetog button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:-3px}
+  .numin{flex:1;min-width:0;max-width:260px;padding:9px 11px;border:1px solid #8b8069;border-radius:8px;font-size:16px;font-family:var(--fb);color:var(--ink);background:#fcfaf4}
+  .numin:focus{outline:2px solid var(--gold-deep);outline-offset:1px}
+  .usdwrap{display:flex;align-items:center;gap:8px}
+  .numin[aria-invalid]{border-color:#a3341f;background:#fdf3ef}
+  .numin::placeholder{color:#6b7682;opacity:1}
+  .hint{font-size:12px;color:var(--muted)}.fmt{line-height:1.5;margin-top:9px}
+  .ferr{color:#96301c;font-size:13px;line-height:1.45;margin-top:7px}
+  .cc{position:relative}
+  .cc input{width:100%;padding:11px 46px 11px 13px;border:1px solid var(--navy);border-radius:9px;font-size:16px;font-weight:600;font-family:var(--fb);color:var(--ink);background:#fff;text-overflow:ellipsis}
+  .cc input:focus{outline:2px solid var(--gold-deep);outline-offset:1px}
+  .cc button{position:absolute;right:1px;top:1px;bottom:1px;width:44px;border:0;background:none;cursor:pointer;color:var(--navy);display:flex;align-items:center;justify-content:center}
+  .cc-list{position:absolute;z-index:15;left:0;right:0;top:calc(100% + 5px);max-height:min(330px,46vh);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #cfc4aa;border-radius:10px;box-shadow:0 12px 30px rgba(20,30,40,.18)}
+  .cc-grp{list-style:none}
+  .cc-h{position:sticky;top:0;background:#f6f1e7;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 13px;line-height:1.4}
+  .cc-opt{display:flex;gap:12px;align-items:baseline;padding:10px 13px;min-height:44px;font-size:14.5px;line-height:1.4;color:var(--ink);cursor:pointer}
+  .cc-opt b{flex:none;width:38px;color:var(--navy)}.cc-opt small{display:block;color:var(--muted);font-size:12.5px}
+  .cc-opt[aria-selected=true] span{font-weight:700}.cc-opt:hover{background:#faf6ec}.cc-opt.act{background:var(--paper-2);box-shadow:inset 3px 0 0 var(--gold-deep)}
+  .cc-none{padding:14px 13px;font-size:14px;color:var(--muted)}
+  .curhelp{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+  .pctwrap{display:flex;align-items:center;gap:10px}.pctwrap[hidden]{display:none}.pctwrap input[type=range]{flex:1;min-width:0}.numin.pctin{flex:none;width:96px;text-align:right}
+  .pinfo{margin-top:16px;border:1px solid #e4dbc6;border-radius:9px;font-size:14px}
+  .pinfo summary{cursor:pointer;padding:11px 14px;font-weight:600;color:var(--navy);border-radius:9px}.pinfo summary:focus-visible{outline:2px solid var(--gold-deep);outline-offset:1px}
+  .pinfo summary span{color:var(--muted);font-weight:500}
+  .pinfo .pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;padding:4px 14px 0}
+  .pinfo label{display:block;font-weight:600;color:var(--ink);font-size:13px;margin-bottom:5px}.pinfo .numin{width:100%;max-width:none}
+  .pinfo p{font-size:12px;color:var(--muted);padding:9px 14px 12px;line-height:1.5}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .totals{margin:18px 0 0;border-top:1px solid #ece3d0}
+  .totals div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 0;border-bottom:1px solid #ece3d0;font-size:13.5px;font-weight:600;color:var(--ink)}
+  .totals dd{font-family:var(--fh);color:var(--navy);font-size:15.5px;margin-left:auto;text-align:right;overflow-wrap:anywhere}
+  .divid{height:1px;background:#ece3d0;margin:4px 0 18px}
+  .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+  .mt{background:#f6f1e7;border:1px solid #e9e0cc;border-radius:11px;padding:12px 10px;text-align:center}
+  .mt-lab{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.25}
+  .mt-val{font-family:var(--fh);font-weight:600;color:var(--navy);font-size:clamp(18px,2.2vw,23px);margin-top:4px;overflow-wrap:anywhere}
+  .stackviz{display:flex;gap:16px;align-items:stretch}
+  .bar{width:70px;flex:none;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;min-height:320px;border:1px solid #e4dbc6;background:#f3ece0}
+  .seg{transition:height .3s ease;min-height:0}
+  .seg.senior{background:#223241}.seg.mezz{background:#3c5064}.seg.pref{background:#5f7183}.seg.sponsor{background:#93a1ab}.seg.gap{background:var(--gold)}
+  .legend{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:11px}
+  .leg{display:flex;align-items:flex-start;gap:10px}
+  .leg .sw{width:13px;height:13px;border-radius:3px;flex:none;margin-top:4px}
+  .leg .nm{font-weight:600;color:var(--ink);font-size:13.5px;line-height:1.25}
+  .leg .amt{font-family:var(--fh);font-weight:600;color:var(--navy);font-size:15.5px;overflow-wrap:anywhere}
+  .leg .pc{color:var(--muted);font-size:12px;font-weight:600}
+  .leg.gaprow .amt{color:var(--gold-text)}
+  .leg.zero .sw{opacity:.45}.leg.zero .nm,.leg.zero .amt{color:var(--muted)}
+  .gapcard{margin-top:18px;background:var(--navy);color:#fff;border-radius:12px;padding:18px 20px;text-align:center}
+  .gapcard .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .gapcard .big{font-family:var(--fh);font-weight:600;font-size:clamp(26px,4vw,34px);line-height:1.12;margin:6px 0 3px;overflow-wrap:anywhere}.gapcard .big.long{font-size:clamp(20px,2.6vw,24px)}
+  .gapcard.isover{background:#7a3f12}.gapcard.isover .lab{color:#ffd98a}.gapcard.isover .sub{color:#fff}
+  .gapcard .sub{color:rgba(255,255,255,.72);font-size:12.5px;line-height:1.4}
+  .overcap{margin-top:14px;background:#fbe6c8;border:1px solid #e9cf8f;color:#7a5b12;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5}
+  .calc-disc{font-size:12.5px;color:var(--muted);margin:24px auto 0;text-align:center;max-width:820px;line-height:1.55}
+  .calc-cta{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(26px,4vw,42px);text-align:center;margin-top:36px}
+  .calc-cta h2{font-family:var(--fh);font-weight:600;color:#fff;font-size:clamp(22px,2.6vw,30px);margin:0 0 10px}
+  .calc-cta p{color:rgba(255,255,255,.82);max-width:56ch;margin:0 auto 20px;font-size:16px;line-height:1.6}
+  .calc-cta a.btn{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.04em;padding:13px 30px;border-radius:9px}
+  .calc-cta a.btn:hover{background:var(--gold-deep)}
+  .calc-faq{max-width:780px;margin:44px auto 0}
+  .calc-faq h2{font-family:var(--fh);font-weight:600;color:var(--ink);font-size:clamp(22px,2.6vw,28px);margin:0 0 6px}
+  .calc-faq .fsub{color:var(--muted);font-size:15px;margin-bottom:20px}
+  .faq-item{border-top:1px solid #e4dbc6;padding:18px 0}
+  .faq-item h3{font-family:var(--fh);font-weight:600;color:var(--ink);font-size:17.5px;margin:0 0 8px}
+  .faq-item p{color:#3f4d5a;font-size:15.5px;line-height:1.6;margin:0}
+  .faq-item a{color:var(--gold-text);text-decoration:none;font-weight:600}
+  .printbtn{display:block;width:100%;margin-top:14px;background:#fff;color:var(--navy);border:1px solid var(--navy);border-radius:9px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--fb)}
+  .printbtn:hover{background:var(--navy);color:#fff}
+  .printbtn[aria-disabled=true],.printbtn[aria-disabled=true]:hover{background:#f3f1ec;color:#626c76;border-color:#b9b2a3;cursor:not-allowed}
+  .printbtn:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+  .printstop{font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}.printstop.isbad{color:#96301c}
+  .printtip{margin-top:8px;line-height:1.5}.rnd{margin-top:8px;line-height:1.5}
+  .psum{display:none}
+  @media print{
+    @page{margin:13mm 14mm}
+    html,body{background:#fff !important;overflow:visible !important}
+    body>*,main>*{display:none !important}
+    body>main{display:block !important}main>.psum{display:block !important}
+    .psum{padding:0 1pt;color:#1e2b38;font-family:var(--fb);font-size:10pt;line-height:1.45;font-variant-numeric:tabular-nums lining-nums}
+    .psum *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .ps-head{display:flex;justify-content:space-between;align-items:center;gap:16pt;border-bottom:2pt solid #f2c431;padding-bottom:9pt}
+    .ps-brand{display:flex;align-items:center;gap:8pt;font-weight:800;font-size:12.5pt;letter-spacing:.03em;white-space:nowrap}
+    .ps-brand svg{width:33pt;height:33pt;flex:none}
+    .ps-contact{text-align:right;font-size:8.5pt;line-height:1.5;color:#3f4d5a}
+    .ps-title{font-family:var(--fh);font-weight:600;font-size:18pt;line-height:1.2;margin:13pt 0 1pt;color:#223241}
+    .ps-sub{font-size:9.5pt;font-weight:600;color:#52606c;margin:0 0 9pt}
+    .ps-stop{display:none}
+    .psum.ps-blocked>:not(.ps-head,.ps-title,.ps-stop){display:none !important}
+    .psum.ps-blocked .ps-stop{display:block;border:1.5pt solid #8a2f0e;border-radius:6pt;padding:11pt 13pt;margin-top:12pt}
+    .ps-stop b{font-size:12pt;color:#8a2f0e}.ps-stop p{margin-top:5pt}
+    .ps-info{display:grid;grid-template-columns:auto 1fr;gap:3pt 14pt;font-size:10pt}
+    .ps-info>div{display:contents}.ps-info>div[hidden]{display:none !important}
+    .ps-info dt{color:#52606c}.ps-info dd{font-weight:600;overflow-wrap:anywhere;min-width:0}
+    .ps-key{display:grid;grid-template-columns:repeat(3,1fr);gap:8pt;margin:13pt 0}
+    .ps-key div{border:.75pt solid #cfc4aa;border-radius:5pt;padding:7pt 9pt;break-inside:avoid}
+    .ps-key dt{font-size:8.5pt;color:#52606c;font-weight:600}.ps-key dd{font-family:var(--fh);font-weight:600;font-size:15pt;line-height:1.25;color:#223241;overflow-wrap:anywhere}
+    .ps-body{display:grid;grid-template-columns:82pt minmax(0,1fr);gap:16pt;align-items:start;break-inside:avoid}
+    .ps-body svg.ps-chart{width:82pt;height:auto;display:block;font-family:var(--fb)}
+    .ps-line{font-size:8pt;color:#8a2f0e;line-height:1.3;margin-top:4pt}
+    .psum table{width:100%;border-collapse:collapse;font-size:10pt}
+    .psum th{text-align:left;font-size:8.5pt;font-weight:600;color:#52606c;border-bottom:1pt solid #223241;padding:0 0 4pt;vertical-align:bottom}
+    .psum tbody th{font-size:10pt;font-weight:500;color:#1e2b38;border-bottom:.5pt solid #ddd3bd;padding:5.6pt 8pt 5.6pt 0;vertical-align:baseline}
+    .psum td{text-align:right;border-bottom:.5pt solid #ddd3bd;padding:5.6pt 0 5.6pt 8pt;font-weight:600;white-space:nowrap;vertical-align:baseline}
+    .psum.ps-long td{font-size:8.8pt}.psum.ps-long .ps-result .ps-ra{font-size:14pt}
+    .psum th.r{text-align:right}.psum td+td{width:62pt;font-weight:500}
+    .psum .ps-sw{width:8pt;height:8pt;margin-right:6pt;display:inline-block;vertical-align:-.5pt}
+    .psum tr.ps-strong th,.psum tr.ps-strong td{font-weight:700;border-bottom:1pt solid #223241}
+    .psum tr.ps-over th,.psum tr.ps-over td{color:#8a2f0e;font-weight:700}
+    /* a drawing, not CSS backgrounds and page text: it keeps its dark box and white text even when a browser drops backgrounds or darkens text */
+    .ps-result{margin-top:13pt;break-inside:avoid}.ps-result svg{display:block;width:100%;height:39pt;fill:#223241}.ps-result.ps-isover svg{fill:#7a3f12}
+    .ps-result text{fill:#fff;font-family:var(--fb)}.ps-result .ps-rl{font-size:9pt;font-weight:700;fill:#f2c431}.ps-result .ps-rt{font-size:9.5pt}
+    .ps-result .ps-ra{font-family:var(--fh);font-weight:600;font-size:18pt}
+    .ps-note{font-size:8.5pt;color:#3f4d5a;margin-top:8pt}
+    .ps-disc{font-size:8pt;line-height:1.45;color:#3f4d5a;border-top:.75pt solid #cfc4aa;margin-top:11pt;padding-top:7pt;orphans:3;widows:3}
+  }
+</style>
+<style>
+  .ctrl{position:relative}.fset{border:0;min-width:0;margin-bottom:6px}.fset .ctrl:last-child{margin-bottom:20px}
+  .mt-val.amt{font-size:clamp(14px,1.35vw,16.5px);line-height:1.3;margin-top:6px}@media(max-width:820px){.mt-val.amt{font-size:clamp(12.5px,3.6vw,18px)}}
+  .fset>legend{font-family:var(--fh);font-weight:600;font-size:18px;color:var(--ink);padding:0;margin-bottom:12px}
+  .modetog.wide{display:flex;flex-wrap:wrap}.modetog.wide button{flex:1 1 auto;border-left:1px solid #d9cfb8;margin-left:-1px;min-height:42px}.modetog button{min-height:40px;font-family:var(--fb)}.modetog button.on:focus-visible{outline-color:var(--gold)}
+  @media(max-width:560px){.metrics{grid-template-columns:1fr;gap:8px}.mt{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:10px 14px}.mt .mt-val,.mt .mt-val.amt{margin:0;font-size:18px;text-align:right}.schedscroll:has(.stress){max-height:none}.sched.stress{min-width:0}.sched.stress thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.sched.stress tr{display:grid;grid-template-columns:1fr 1fr;padding:11px 12px;gap:6px 14px;border-bottom:1px solid var(--rule,#e4dac5)}.sched.stress tbody th{grid-column:1/-1;padding:0;border:0;white-space:normal;text-align:left}.sched.stress tbody td{padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:anywhere}.sched.stress td::before{content:attr(data-l);display:block;font-size:12px;color:#52606c;font-weight:500}}
+  .chlab{font-weight:600;font-size:14px;color:var(--ink);margin-bottom:9px}
+  .numin.sm{max-width:120px}.ymwrap{display:flex;flex-wrap:wrap;gap:8px 16px}.ymwrap .usdwrap{flex:none}.ymwrap .numin{width:84px;flex:none}
+  .numin::placeholder{opacity:.85}
+  .fldhint{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:7px}
+  .calcstate{background:#f6f1e7;border:1px solid #e9e0cc;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:var(--ink);margin-bottom:16px}.calcstate.isbad{background:#fdf3ef;border-color:#dfb3a6;color:#96301c}
+  #results.waiting .stackviz,#results.waiting .hbarbox{display:none}
+  .rh{font-family:var(--fh);font-weight:600;font-size:16.5px;color:var(--ink);margin:20px 0 0}
+  .totals dt{flex:1 1 150px}.totals .strong{font-weight:700;border-bottom-color:#cdbf9c}.totals .strong dd{font-size:17px}.totals dd small{display:block;font-family:var(--fb);font-size:12px;font-weight:600;color:var(--muted)}
+  .stackviz svg.stk{width:92px;flex:none;height:auto;display:block;font-family:var(--fb)}
+  .hbarbox{margin:16px 0 4px}.hbarbox svg{display:block;width:100%;height:auto;border-radius:7px;font-family:var(--fb)}.hbarbox .cap{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .keys{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12.5px;color:var(--ink);list-style:none}.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .resetbtn{display:block;width:100%;margin-top:10px;background:none;border:0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font:600 14px var(--fb);padding:11px;cursor:pointer;border-radius:9px;min-height:44px}.resetbtn:focus-visible{outline:2px solid var(--gold-deep)}
+  .rnote{font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:12px}
+  .schedwrap{margin-top:26px;background:#fff;border:1px solid #e4dbc6;border-radius:16px;padding:clamp(18px,2.3vw,28px)}
+  .schedwrap h2{font-family:var(--fh);font-weight:600;font-size:22px;color:var(--ink);margin-bottom:4px}.schedtop{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .schedscroll{overflow:auto;max-height:520px;border:1px solid #ece3d0;border-radius:10px}.schedscroll:focus-visible{outline:2px solid var(--gold-deep)}
+  .sched{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}.sched th,.sched td{padding:9px 13px;text-align:right;white-space:nowrap;border-bottom:1px solid #ece3d0}
+  .sched thead th{position:sticky;top:0;background:var(--navy);color:#fff;font-size:13px;font-weight:600}.sched th:first-child{text-align:left}.sched tbody th{font-weight:600;color:var(--ink)}.sched td{color:#3f4d5a}.sched small{font-weight:500;color:var(--muted)}.sched .due th,.sched .due td{font-weight:700;color:var(--ink);background:#fbf5e2}
+  .art .wrap>h2:first-child{margin-top:0}.art a:not(.btn){color:var(--gold-text);font-weight:600}
+  .art .formula{background:#fff;border:1px solid #e4dbc6;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 12px;color:var(--ink);font-size:16px;line-height:1.7;overflow-wrap:anywhere}.art .formula sup{line-height:0}.art .formula var{font-family:var(--fh);font-style:normal;font-weight:600}
+  .art .num td,.art .num thead th{text-align:right}.art .num td{white-space:nowrap}.art .tablewrap .num th,.art .tablewrap .num td{padding-inline:12px}.art .refs li{padding-left:0}.art .num th:first-child,.art .num td:first-child{text-align:left}.art tbody th{background:none;color:var(--ink);border-top:1px solid #ece3d0;font-size:15px}.art tbody tr:nth-child(even) th{background:#fbf8f1}
+  .art .tnote{font-size:13.5px;color:var(--muted);margin-top:-10px}
+  .toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:8px 0 0}@media(max-width:820px){.toolgrid{grid-template-columns:1fr}}
+  .tool{background:#fff;border:1px solid #e4dbc6;border-radius:16px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column}.tool h2{font-family:var(--fh);font-weight:600;font-size:22px;line-height:1.25;color:var(--ink)}.tool .q{color:var(--gold-text);font-weight:700;font-size:14px;margin:6px 0 10px}.tool p{color:#3f4d5a;font-size:15.5px;line-height:1.6}.tool dl{font-size:14.5px;line-height:1.55;margin:12px 0 18px}.tool dt{font-weight:700;color:var(--ink)}.tool dd{color:#3f4d5a;margin-bottom:7px}
+  .tool a.go{margin-top:auto;display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 18px;border-radius:9px}.tool a.go:hover{background:var(--navy-deep)}.tool a.go:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px}
+  .noscr{background:#fbe6c8;border:1px solid #e9cf8f;color:#6b4e0c;border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:15px}
+  @media print{
+    .ps-cols{display:grid;grid-template-columns:1fr 1fr;gap:18pt;align-items:start}.ps-cols.three{grid-template-columns:82pt 1fr 1fr;gap:14pt}
+    .ps-cols table{font-size:9pt}.ps-cols .psum-h,.ps-h{font-family:var(--fh);font-weight:600;font-size:11.5pt;color:#223241;border-bottom:1pt solid #223241;padding-bottom:3pt}
+    .psum .ps-cols tbody th{font-size:9pt;padding:4.2pt 6pt 4.2pt 0;line-height:1.3}.psum .ps-cols td{padding:4.2pt 0;font-size:9pt}#psSched{break-before:page;margin-top:0}#psStress{break-inside:avoid}
+    .psum.ps-long .ps-cols{grid-template-columns:1fr;gap:9pt}.psum.ps-long .ps-cols.three{grid-template-columns:82pt 1fr}.psum.ps-long .ps-cols.three>:last-child{grid-column:1/-1}.psum.ps-long .ps-cols tbody th,.psum.ps-long .ps-cols td{padding-block:2.4pt;font-size:8.6pt}.psum.ps-long .ps-key dd{font-size:11pt}.ps-key dd.sm,.psum.ps-long .ps-key dd.sm{font-family:var(--fb);font-size:7.6pt;line-height:1.7;white-space:nowrap}.psum.ps-long .ps-result .ps-ra{font-size:12pt;transform:translateY(-11px)}
+    .ps-bar{margin:0 0 11pt;break-inside:avoid}.ps-bar svg{width:100%;height:auto;display:block;font-family:var(--fb)}.ps-bar p{font-size:8.5pt;color:#3f4d5a;margin-bottom:3pt}.ps-keys{font-size:8.5pt;margin-top:4pt}.ps-keys span{margin-right:14pt}.ps-keys svg{display:inline-block;width:8pt;height:8pt;margin-right:4pt;vertical-align:-.5pt}
+    .ps-res2{display:contents}.ps-tab{margin-top:13pt}.ps-tab table{font-size:9pt}.ps-tab thead{display:table-header-group}.ps-tab tr{break-inside:avoid}.psum .ps-tab thead th{padding-top:4pt}.psum .ps-tab th+th{text-align:right}.psum .ps-tab td{width:auto;font-weight:500;padding:3.2pt 0 3.2pt 8pt}.psum .ps-tab tbody th{padding:3.2pt 0;font-size:9pt}.psum .ps-tab .due th,.psum .ps-tab .due td{font-weight:700}
+  }
+</style>
+<style id="site-nav-css">.mnav-toggle{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;padding:10px;margin-left:10px;border-radius:8px;-webkit-tap-highlight-color:transparent}.mnav-toggle:focus-visible{outline:3px solid #f2c431;outline-offset:2px}.mnav-bars{display:block;width:24px;height:16px;position:relative;pointer-events:none}.mnav-bars span{position:absolute;left:0;top:0;width:100%;height:2px;background:currentColor;border-radius:2px;transition:transform .25s ease,opacity .2s ease}.mnav-bars span:nth-child(2){top:7px}.mnav-bars span:nth-child(3){top:14px}.hd .brand{flex:none}.hd .brand b{white-space:nowrap}@media (min-width:1240px){.hd nav[aria-label="Main"]{flex-wrap:nowrap}}@media (max-width:1239px){.nav .links,.hd nav[aria-label="Main"]>a:not(.callbtn){display:none}nav[aria-label="Main"] .mnav-toggle{display:inline-flex}.hd nav[aria-label="Main"]{flex-wrap:nowrap;gap:0;align-items:center}nav[aria-label="Main"] a.callbtn{min-height:44px;margin-left:10px}}@media (max-width:900px){nav[aria-label="Main"] a.callbtn .callnum{display:none}nav[aria-label="Main"] a.callbtn{min-width:44px;justify-content:center;gap:0;padding-left:0;padding-right:0}nav[aria-label="Main"] a.callbtn svg{width:22px;height:22px}}@media (max-width:359px){.hd .brand{gap:8px;padding-left:12px;padding-right:12px}.hd .brand svg{width:28px;height:28px}.hd .brand b{font-size:13px}.hd{padding-right:10px}nav[aria-label="Main"] a.callbtn,nav[aria-label="Main"] .mnav-toggle{margin-left:2px}}@media (prefers-reduced-motion:reduce){.mnav-bars span{transition:none}}</style>
+<noscript><style>@media (max-width:1239px){.nav .links{display:flex;flex-wrap:wrap}.hd nav[aria-label="Main"]>a:not(.callbtn){display:inline}.hd nav[aria-label="Main"]{flex-wrap:wrap;gap:12px}nav[aria-label="Main"] .mnav-toggle{display:none}}</style></noscript>
+</head>
+<body>
+<header class="hd">
+  <a class="brand" href="/" aria-label="The Medley Group home"><svg viewBox="0 0 64 64" fill="none" stroke="#1e2b38" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 5 L55 18.5 L55 45.5 L32 59 L9 45.5 L9 18.5 Z"/><path d="M20 43 L20 24 L32 36 L44 24 L44 43"/></svg><b>THE MEDLEY GROUP</b></a>
+  <nav aria-label="Main">
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="projects.html">Projects</a>
+    <a href="insights.html">Insights</a>
+    <a href="financial-calculators.html" class="active">Calculators</a>
+    <a href="faq.html">FAQ</a>
+    <a href="/#contact">Contact</a>
+  <a class="callbtn" href="tel:+17025308847" aria-label="Call The Medley Group at 702-530-8847."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="callnum">(702) 530-8847</span></a>
+  <button type="button" class="mnav-toggle" aria-label="Open menu" aria-expanded="false"><span class="mnav-bars"><span></span><span></span><span></span></span></button>
+  </nav>
+</header>
+<main>
+
+<nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a> &nbsp;/&nbsp; <a href="financial-calculators.html">Financial Calculators</a> &nbsp;/&nbsp; DSCR Calculator</div></nav>
+<section class="arthead"><div class="wrap">
+  <span class="cat">Free Financial Tool</span>
+  <h1>DSCR Calculator for Commercial Real Estate</h1>
+  <p class="dek">Debt service coverage ratio (DSCR) compares a property&rsquo;s annual net operating income with its annual loan payments. At 1.25x, income covers scheduled debt service with 25% to spare. This calculator works from debt service you already know or from loan terms, and shows senior coverage, combined coverage and how far income can fall.</p>
+  <div class="byline"><span class="au">Published by The Medley Group</span><span class="dot">&middot;</span><span><time datetime="2026-12-25">December 25, 2026</time></span><span class="dot">&middot;</span><span>Free, with no registration</span></div>
+</div></section>
+
+<section class="calcmain"><div class="wrap">
+ <noscript><p class="noscr">The interactive calculator needs JavaScript. The formulas, definitions and worked examples below are complete without it.</p></noscript>
+ <div class="calc">
+  <div class="panel">
+    <div class="ctrl">
+      <label for="curInput">Project Currency</label>
+      <div class="cc">
+        <input type="text" id="curInput" role="combobox" aria-expanded="false" aria-controls="curList" aria-autocomplete="list" aria-describedby="curHelp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="USD &ndash; United States Dollar">
+        <button type="button" id="curBtn" tabindex="-1" aria-label="Show currencies"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
+        <div class="cc-list" id="curList" role="listbox" aria-label="Project currency" tabindex="-1" hidden></div>
+      </div>
+      <p class="curhelp" id="curHelp">Select the currency in which your project is denominated. All calculations use the selected currency. No foreign exchange conversion is performed.</p>
+      <span class="sr" id="curCount" role="status"></span>
+    </div>
+    <div class="divid"></div>
+    <fieldset class="fset"><legend>Income and method</legend>
+    <div class="ctrl">
+      <label for="noi">Annual net operating income (NOI) <span class="sr">in <span class="curcode">USD</span></span></label>
+      <div class="usdwrap"><input type="text" inputmode="decimal" id="noi" class="numin" autocomplete="off" aria-describedby="noiErr noiHint"><span class="hint curcode" aria-hidden="true">USD</span></div>
+      <p class="fldhint" id="noiHint">Income after operating expenses, before debt service, capital expenditures and income taxes.</p>
+      <p class="ferr" id="noiErr" role="alert" hidden></p>
+    </div>
+    <div class="ctrl">
+      <div class="chlab" id="methodLab">Senior debt service</div>
+      <div class="modetog wide" role="group" aria-labelledby="methodLab" data-choice="method"><button type="button" data-v="direct" class=on aria-pressed="true">I know the annual amount</button><button type="button" data-v="calc" aria-pressed="false">Calculate it from the loan</button></div>
+    </div>
+    </fieldset>
+    <fieldset class="fset"><legend>Senior debt</legend>
+    <div class="ctrl" data-show="method:direct">
+      <label for="sds">Annual senior debt service <span class="sr">in <span class="curcode">USD</span></span></label>
+      <div class="usdwrap"><input type="text" inputmode="decimal" id="sds" class="numin" autocomplete="off" aria-describedby="sdsErr sdsHint"><span class="hint curcode" aria-hidden="true">USD</span></div>
+      <p class="fldhint" id="sdsHint">Twelve months of principal and interest.</p>
+      <p class="ferr" id="sdsErr" role="alert" hidden></p>
+    </div>
+    <div class="ctrl" data-show="method:calc">
+      <label for="principal">Loan principal <span class="sr">in <span class="curcode">USD</span></span></label>
+      <div class="usdwrap"><input type="text" inputmode="decimal" id="principal" class="numin" autocomplete="off" aria-describedby="principalErr"><span class="hint curcode" aria-hidden="true">USD</span></div>
+      <p class="ferr" id="principalErr" role="alert" hidden></p>
+    </div>
+    <div class="ctrl" data-show="method:calc">
+      <label for="rate">Annual interest rate, fixed</label>
+      <div class="usdwrap"><input type="text" inputmode="decimal" id="rate" class="numin sm" autocomplete="off" aria-describedby="rateErr rateHint"><span class="hint">%</span></div>
+      <p class="fldhint" id="rateHint">Your assumption. This page does not quote market rates.</p>
+      <p class="ferr" id="rateErr" role="alert" hidden></p>
+    </div>
+    <div class="ctrl" data-show="method:calc">
+      <div class="chlab" id="strLab">Payment structure</div>
+      <div class="modetog wide" role="group" aria-labelledby="strLab" data-choice="str"><button type="button" data-v="am" class=on aria-pressed="true">Principal and interest</button><button type="button" data-v="io" aria-pressed="false">Interest-only</button></div>
+    </div>
+    <div class="ctrl" data-show="method:calc str:am">
+      <div class="chlab">Amortization period</div>
+      <div class="ymwrap"><div class="usdwrap"><input type="text" inputmode="numeric" id="amY" class="numin" autocomplete="off" aria-label="Amortization period, years" aria-describedby="amYErr amHint"><span class="hint" aria-hidden="true">years</span></div><div class="usdwrap"><input type="text" inputmode="numeric" id="amM" class="numin" autocomplete="off" aria-label="Amortization period, months" aria-describedby="amMErr amHint"><span class="hint" aria-hidden="true">months</span></div></div>
+      <p class="fldhint" id="amHint">How long the payments would take to repay the loan in full.</p>
+      <p class="ferr" id="amYErr" role="alert" hidden></p><p class="ferr" id="amMErr" role="alert" hidden></p>
+    </div>
+    </fieldset>
+    <fieldset class="fset"><legend>Other debt and target</legend>
+    <div class="ctrl">
+      <label for="add">Additional annual debt service <span class="sr">in <span class="curcode">USD</span></span> <span class="opt">optional</span></label>
+      <div class="usdwrap"><input type="text" inputmode="decimal" id="add" class="numin" autocomplete="off" aria-describedby="addErr addHint"><span class="hint curcode" aria-hidden="true">USD</span></div>
+      <p class="fldhint" id="addHint">Mezzanine interest or any other scheduled debt payments.</p>
+      <p class="ferr" id="addErr" role="alert" hidden></p>
+    </div>
+    <div class="ctrl">
+      <label for="target">Target DSCR <span class="opt">optional</span></label>
+      <div class="usdwrap"><input type="text" inputmode="decimal" id="target" class="numin sm" autocomplete="off" aria-describedby="targetErr targetHint"><span class="hint">x</span></div>
+      <p class="fldhint" id="targetHint">Your choice, such as 1.25. Lenders set their own requirements, and there is no universal figure.</p>
+      <p class="ferr" id="targetErr" role="alert" hidden></p>
+    </div>
+    </fieldset>
+    <fieldset class="fset"><legend>Stress test <span class="opt" style="font:500 13px var(--fb);color:var(--muted)">optional</span></legend>
+    <div class="ctrl">
+      <label for="sNoi">NOI falls by</label>
+      <div class="usdwrap"><input type="text" inputmode="decimal" id="sNoi" class="numin sm" autocomplete="off" aria-describedby="sNoiErr"><span class="hint">%</span></div>
+      <p class="ferr" id="sNoiErr" role="alert" hidden></p>
+    </div>
+    <div class="ctrl" data-show="method:calc">
+      <label for="sRate">Interest rate rises by</label>
+      <div class="usdwrap"><input type="text" inputmode="decimal" id="sRate" class="numin sm" autocomplete="off" aria-describedby="sRateErr"><span class="hint">percentage points</span></div>
+      <p class="ferr" id="sRateErr" role="alert" hidden></p>
+    </div>
+    <div class="ctrl">
+      <label for="sAdd">New debt service added <span class="sr">in <span class="curcode">USD</span></span></label>
+      <div class="usdwrap"><input type="text" inputmode="decimal" id="sAdd" class="numin" autocomplete="off" aria-describedby="sAddErr"><span class="hint curcode" aria-hidden="true">USD</span></div>
+      <p class="ferr" id="sAddErr" role="alert" hidden></p>
+    </div>
+    </fieldset>
+  </div>
+
+  <div class="panel" id="results">
+    <p class="calcstate" id="calcState">Enter your figures to see results.</p>
+    <div class="metrics"><div class="mt"><div class="mt-lab">Senior-only DSCR</div><div class="mt-val" data-out="sd">&mdash;</div></div><div class="mt"><div class="mt-lab">Combined DSCR</div><div class="mt-val" data-out="cd">&mdash;</div></div><div class="mt"><div class="mt-lab">Total annual debt service</div><div class="mt-val" data-out="tot">&mdash;</div></div></div>
+    <div class="gapcard"><div class="lab" data-out="cardL">Combined DSCR</div><div class="big" data-out="cardA">&mdash;</div><div class="sub" data-out="cardS"></div></div>
+    <div class="hbarbox"><p class="cap" id="barCap"></p><svg id="noiBar" viewBox="0 0 600 44" role="img" aria-label="How net operating income is used"></svg><ul class="keys"><li><i style="background:#223241"></i>Senior debt service</li><li><i style="background:#5f7183"></i>Additional debt service</li><li id=leftLeg><i style="background:var(--gold)"></i>NOI remaining</li></ul></div>
+    <h2 class="rh">Debt service</h2>
+    <dl class="totals" style="margin-top:8px">
+      <div data-show="method:calc"><dt>Monthly senior payment</dt><dd><span data-out="pay">&mdash;</span></dd></div>
+      <div><dt>Annual senior debt service</dt><dd><span data-out="senior">&mdash;</span></dd></div>
+      <div><dt>Additional annual debt service</dt><dd><span data-out="add">&mdash;</span></dd></div>
+      <div class=strong><dt>Total annual debt service</dt><dd><span data-out="total">&mdash;</span></dd></div>
+      <div class=strong><dt>NOI after modeled debt service</dt><dd><span data-out="after">&mdash;</span></dd></div>
+      <div><dt>NOI decline that brings coverage to 1.00x</dt><dd><span data-out="be">&mdash;</span></dd></div>
+    </dl>
+    <h2 class="rh">What it takes <span data-out="targetL">at your target</span></h2>
+    <dl class="totals" style="margin-top:8px">
+      <div><dt>Required NOI</dt><dd><span data-out="req">&mdash;</span></dd></div>
+      <div><dt>Maximum annual debt service, all debt</dt><dd><span data-out="max">&mdash;</span></dd></div>
+      <div data-show="method:calc"><dt>Illustrative maximum senior loan</dt><dd><span data-out="loan">&mdash;</span></dd></div>
+    </dl>
+    <p data-show="method:calc" class="rnote">The maximum loan considers coverage only. Value, cost, debt yield and the lender&rsquo;s own limits can all produce a smaller number.</p>
+    <p class="calcnote overcap" id="unitNote" hidden></p>
+    <span class="sr" id="calcStatus" role="status"></span>
+    <details class="pinfo">
+      <summary>Add project name and location <span>(optional)</span></summary>
+      <div class="pf">
+        <div><label for="projName">Project name</label><input type="text" id="projName" class="numin" maxlength="160" autocomplete="off" spellcheck="false"></div>
+        <div><label for="projPlace">Project location</label><input type="text" id="projPlace" class="numin" maxlength="160" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <p>Shown on your printed summary only. These details stay in your browser and are not saved or sent.</p>
+    </details>
+    <button type="button" class="printbtn" id="printBtn" aria-disabled="true" aria-describedby="printStop printTip">Print / Save as PDF summary</button>
+    <p class="printstop" id="printStop"></p>
+    <p class="hint printtip" id="printTip">For a cleaner PDF, turn off &ldquo;Headers and footers&rdquo; in your browser&rsquo;s print window.</p>
+    <button type="button" class="resetbtn" id="resetBtn">Clear all entries</button>
+  </div>
+ </div>
+
+ <div class="schedwrap" id="stressBox" hidden>
+  <h2 style="margin-bottom:12px">Stress test</h2>
+  <div class="schedscroll" tabindex="0" role="region" aria-label="Stress test results"><table class="sched stress" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Case</th><th role="columnheader" scope="col">NOI</th><th role="columnheader" scope="col">Total debt service</th><th role="columnheader" scope="col">Senior DSCR</th><th role="columnheader" scope="col">Combined DSCR</th></tr></thead><tbody role="rowgroup" id="stressBody"></tbody></table></div>
+  <p class="rnote">Each case changes one entry and leaves the rest as entered. The last line applies them together.</p>
+ </div>
+ <p class="calc-disc">This calculator is for education and preliminary financial modeling. Results are based only on the amounts, rates and terms you enter, which are modeled figures and do not represent verified or committed capital, or current market rates. DSCR results use one year of income and scheduled payments only. The target ratio is your selection and is not presented as a lender requirement. Lenders use their own underwriting methods, and actual financing terms may differ. Results are not a financing commitment, approval, offer or quote, and are not investment, legal or tax advice. Currency selection changes the denomination only and does not perform foreign exchange conversion. The Medley Group is a commercial financing intermediary and capital advisor, not a direct lender. Actual financing is subject to underwriting, due diligence and capital availability.</p>
+
+ <div class="calc-cta">
+   <h2>Coverage tighter than you want?</h2>
+   <p>Sometimes the answer is a different structure, and sometimes it&rsquo;s a different lender. We work with 50+ lending partners on debt and equity from $10 million to more than $400 million.</p>
+   <a class="btn" id="ctaBtn" href="/#contact">Discuss Your Financing Requirements &rarr;</a>
+ </div>
+</div></section>
+
+<article class="art"><div class="wrap">
+<h2>What does DSCR measure?</h2>
+<p>DSCR measures how many times a property&rsquo;s net operating income covers its scheduled debt payments in a year. At 1.00x every dollar of income goes to lenders. Below 1.00x the owner has to add cash. Above it, the excess is the cushion for vacancies, repairs and bad years.</p>
+<p>Senior-only and combined DSCR answer different questions. The senior ratio covers the first mortgage alone. The combined ratio adds mezzanine interest and any other scheduled debt. A deal can look comfortable on the first and tight on the second, so check both before you add a layer to the <a href="capital-stack-explained.html">capital stack</a>.</p>
+
+<h2>How is DSCR calculated?</h2>
+<p>Divide annual net operating income by annual debt service. That is the definition the Office of the Comptroller of the Currency uses in its commercial real estate handbook.</p>
+<p class="formula"><var>Senior DSCR</var> = NOI &divide; Annual senior debt service</p>
+<p class="formula"><var>Combined DSCR</var> = NOI &divide; (Senior debt service + Additional debt service)</p>
+<p class="formula"><var>Required NOI</var> = Total annual debt service &times; Target DSCR</p>
+<p class="formula"><var>Maximum debt service</var> = NOI &divide; Target DSCR</p>
+<p class="formula"><var>Maximum senior loan</var> = (Maximum debt service &minus; Additional debt service) &divide; Annual payment per dollar borrowed</p>
+<p>If you don&rsquo;t know the debt service, choose &ldquo;Calculate it from the loan.&rdquo; The payment then uses the same formula as our <a href="commercial-loan-payment-calculator.html">commercial loan payment calculator</a>, multiplied by twelve. NOI is income after operating expenses and before debt service. Lenders often adjust it for vacancy, management fees and reserves, so their figure may be lower than yours.</p>
+
+<h2>Worked example: senior coverage of 1.50x that becomes 1.20x</h2>
+<p>A property earns $1.8 million of NOI and pays $1.2 million a year on its senior loan, which is 1.50x coverage. Add $300,000 of annual mezzanine interest and combined coverage drops to 1.20x. The numbers are hypothetical.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Worked DSCR example"><table class=num><thead><tr><th scope="col">Measure</th><th scope="col">Calculation</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Senior-only DSCR</th><td>$1,800,000 &divide; $1,200,000</td><td>1.50x</td></tr><tr><th scope="row">Combined DSCR</th><td>$1,800,000 &divide; $1,500,000</td><td>1.20x</td></tr><tr><th scope="row">NOI after debt service</th><td>$1,800,000 &minus; $1,500,000</td><td>$300,000</td></tr><tr><th scope="row">Maximum total debt service at 1.25x</th><td>$1,800,000 &divide; 1.25</td><td>$1,440,000</td></tr><tr><th scope="row">Required NOI at 1.25x</th><td>$1,500,000 &times; 1.25</td><td>$1,875,000</td></tr></tbody></table></div>
+<p>If the target is 1.25x, this deal misses by $60,000 of debt service or $75,000 of income. Seeing the shortfall both ways helps, because one is fixed by resizing the debt and the other by growing the property.</p>
+
+<h2>How far can income fall before coverage runs out?</h2>
+<p>In the same example, NOI can fall 16.67% before it no longer covers all debt service. The senior loan alone would still be covered at that point.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="DSCR as NOI declines"><table class=num><thead><tr><th scope="col">NOI change</th><th scope="col">NOI</th><th scope="col">Senior DSCR</th><th scope="col">Combined DSCR</th><th scope="col">After debt service</th></tr></thead><tbody><tr><th scope="row">As entered</th><td>$1,800,000</td><td>1.50x</td><td>1.20x</td><td>$300,000</td></tr><tr><th scope="row">5% lower</th><td>$1,710,000</td><td>1.43x</td><td>1.14x</td><td>$210,000</td></tr><tr><th scope="row">10% lower</th><td>$1,620,000</td><td>1.35x</td><td>1.08x</td><td>$120,000</td></tr><tr><th scope="row">15% lower</th><td>$1,530,000</td><td>1.28x</td><td>1.02x</td><td>$30,000</td></tr><tr><th scope="row">20% lower</th><td>$1,440,000</td><td>1.20x</td><td>0.96x</td><td>Shortfall of $60,000</td></tr></tbody></table></div>
+
+<h2>Why does the same property support a smaller loan when rates rise?</h2>
+<p>Because a higher rate raises the payment on every dollar borrowed while income stays put. This table tests a $90 million loan on a property with $9 million of NOI, amortized over 30 years, and shows the largest loan that would keep coverage at 1.25x. The rates are hypothetical test points.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Loan size as rates change"><table class=num><thead><tr><th scope="col">Interest rate</th><th scope="col">Annual debt service on $90 million</th><th scope="col">DSCR</th><th scope="col">Largest loan at 1.25x</th></tr></thead><tbody><tr><th scope="row">6%</th><td>$6,475,146</td><td>1.39x</td><td>$100,074,969</td></tr><tr><th scope="row">6.5%</th><td>$6,826,335</td><td>1.32x</td><td>$94,926,492</td></tr><tr><th scope="row">7%</th><td>$7,185,267</td><td>1.25x</td><td>$90,184,541</td></tr><tr><th scope="row">7.5%</th><td>$7,551,517</td><td>1.19x</td><td>$85,810,576</td></tr><tr><th scope="row">8%</th><td>$7,924,657</td><td>1.14x</td><td>$81,770,096</td></tr></tbody></table></div>
+<p>Going from 6% to 8% takes about $18.3 million off the loan this property supports. Nothing about the building changed. That gap is what an owner has to fill with <a href="mezzanine-financing-calculator.html">mezzanine debt</a>, <a href="equity-placement.html">new equity</a> or a paydown when an older loan matures.</p>
+
+<h2>How does interest-only change DSCR?</h2>
+<p>It makes coverage look stronger, because no principal is in the payment. Consider a hypothetical $400 million loan at 6% on a property earning $40 million, with $4.8 million of annual mezzanine interest behind it:</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Interest-only and amortizing coverage"><table class=num><thead><tr><th scope="col">Senior payment structure</th><th scope="col">Annual senior debt service</th><th scope="col">Senior DSCR</th><th scope="col">Combined DSCR</th></tr></thead><tbody><tr><th scope="row">30-year amortization</th><td>$28,778,425</td><td>1.39x</td><td>1.19x</td></tr><tr><th scope="row">Interest-only</th><td>$24,000,000</td><td>1.67x</td><td>1.39x</td></tr></tbody></table></div>
+<p>Same property, same loan, very different ratios. The OCC handbook says interest-only loans should still meet coverage requirements as if they were amortizing. It&rsquo;s a sensible habit for borrowers as well, since the payment usually steps up later.</p>
+
+<h2>What DSCR do lenders require?</h2>
+<p>There is no universal number. The OCC handbook sets none. It says the right level depends on how fast the loan amortizes and how volatile the income is. Stable income on long leases to strong tenants may support a lower ratio, and hotels and other volatile properties may call for a higher one.</p>
+<p>That is why this calculator leaves the target blank until you choose it. If you have a term sheet, use the ratio in it, and check whether the lender tests it on actual or underwritten income.</p>
+
+<h2>How is DSCR different from LTV and debt yield?</h2>
+<p>DSCR tests income against payments. Loan-to-value tests the loan against what the property is worth. Debt yield divides NOI by the loan amount, so interest rate and amortization don&rsquo;t affect it. In the $90 million example, debt yield is 10% in every row while DSCR runs from 1.39x down to 1.14x. A lender may use all three and size the loan to the tightest one. Our guide to <a href="loan-to-cost-vs-loan-to-value.html">LTC and LTV</a> covers the other side of that sizing.</p>
+
+<h2>What does this calculator leave out?</h2>
+<p>It uses a single year of income and one fixed-rate senior loan. It does not underwrite NOI, model lease rollover, or include reserves, taxes, floating rates or future rate resets. It accepts income of zero or more. If operating expenses exceed income, coverage has no useful meaning and the property needs a different analysis.</p>
+
+<h2>Questions borrowers ask about DSCR</h2>
+<h3>Does preferred equity count in DSCR?</h3>
+<p>Usually not as debt service, because preferred equity isn&rsquo;t a loan. Lenders can still look at required preferred payments when they judge cash flow, so ask how yours treats them. To test the effect, enter the annual payment as additional debt service.</p>
+<h3>Can I use DSCR on a construction project?</h3>
+<p>You can on the projected stabilized NOI, to see whether the finished building supports permanent financing. During <a href="construction-loans.html">construction</a> there is typically no income to cover payments, and interest is often paid from a reserve.</p>
+<h3>Why does a result sometimes read &ldquo;&lt;1.25x&rdquo;?</h3>
+<p>Because the exact ratio is a hair under the target but would round up to it. The calculator won&rsquo;t show a target as met when it isn&rsquo;t.</p>
+<h3>What can I do if coverage is too low?</h3>
+<p>The main levers are a smaller loan, longer amortization, a lower rate, an interest-only period, or higher income. Some of these only move the problem to the maturity date. <a href="capital-structuring-advisory.html">Capital structuring</a> is the work of deciding which ones hold up.</p>
+<div class="refs"><h2 style="font-size:20px">Sources</h2><ul><li><a href="https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf" rel="noopener" target="_blank">Comptroller&rsquo;s Handbook: Commercial Real Estate Lending, Version 2.0</a>, Office of the Comptroller of the Currency, March 2022. Debt service coverage, interest-only loans, debt yield and stress testing.</li></ul></div>
+</div></article>
+
+<section class="related"><div class="wrap">
+  <span class="eyebrow2">Keep Going</span>
+  <h2>Related tools and reading</h2>
+  <div class="relgrid"><a href="mezzanine-financing-calculator.html"><div class="rc">Calculator</div><div class="rt">Mezzanine Financing Calculator</div><span class="ra">Price the gap &rarr;</span></a><a href="commercial-loan-payment-calculator.html"><div class="rc">Calculator</div><div class="rt">Commercial Loan Payment Calculator</div><span class="ra">See the schedule &rarr;</span></a><a href="refinance-recapitalization.html"><div class="rc">Service</div><div class="rt">Refinance and Recapitalization</div><span class="ra">Plan the next loan &rarr;</span></a></div>
+</div></section>
+
+<!-- Printed summary: hidden on screen, the only thing shown on paper or in a PDF. Filled in by calculators/finance-form-1.0.0.js -->
+<section class="psum ps-blocked" id="printSummary" aria-label="Printed summary">
+ <div class="ps-head">
+  <div class="ps-brand"><svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="8" fill="#f2c431"/><g transform="translate(8 8)" fill="none" stroke="#1e2b38" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"><path d="M32 5 L55 18.5 L55 45.5 L32 59 L9 45.5 L9 18.5 Z"/><path d="M20 43 L20 24 L32 36 L44 24 L44 43"/></g></svg>THE MEDLEY GROUP</div>
+  <div class="ps-contact">www.themedleygroup.net<br>info@themedleygroup.net<br>+1 (702) 530-8847</div>
+ </div>
+ <p class="ps-title">Debt Service Coverage Summary</p>
+ <p class="ps-sub">Illustrative Financing Scenario | For Discussion Purposes Only</p>
+ <div class="ps-stop"><b>No figures were printed.</b><p>The calculator had an entry that needs correcting or completing, so the summary was held back rather than show results that do not match it. <span id="psStopText"></span></p><p>Correct the entry on the calculator page, then print again.</p></div>
+ <dl class="ps-info">
+  <div hidden><dt>Project Name</dt><dd id="psName"></dd></div>
+  <div hidden><dt>Project Location</dt><dd id="psPlace"></dd></div>
+  <div><dt>Project Currency</dt><dd id="psCur"></dd></div>
+  <div><dt>Date Generated</dt><dd id="psDate"></dd></div>
+ </dl>
+ <dl class="ps-key" id="psKey"></dl>
+ <div class="ps-bar"><p id="psBarCap"></p><svg id="psBar" viewBox="0 0 600 44" role="img" aria-label="How net operating income is used"></svg><p class="ps-keys"><span><svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#223241"/></svg>Senior debt service</span><span><svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#5f7183"/></svg>Additional debt service</span><span><svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#f2c431"/></svg>NOI remaining</span></p></div>
+ <div class="ps-cols">
+  <div><p class="ps-h">Assumptions entered</p><table><tbody id="psIn"></tbody></table></div>
+  <div><p class="ps-h">Modeled results</p><table><tbody id="psOut"></tbody></table></div>
+ </div>
+ <div class="ps-result" id="psResult"><svg role="group"><rect width="100%" height="100%" rx="8"/><text class="ps-rl" id="psResL" x="17" y="22"></text><text class="ps-rt" id="psResT" x="17" y="38"></text><text class="ps-ra" id="psResA" x="100%" dx="-17" y="35" text-anchor="end"></text></svg></div>
+ <div id="psNotes"></div>
+ <p class="ps-disc" id="psDisc"></p>
+ <section class="ps-tab" id="psStress" hidden><p class="ps-h">Stress test</p><table><thead><tr><th scope="col">Case</th><th scope="col">NOI</th><th scope="col">Total debt service</th><th scope="col">Senior DSCR</th><th scope="col">Combined DSCR</th></tr></thead><tbody id="psStressBody"></tbody></table></section>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="frow">
+    <div class="fbrand">THE MEDLEY GROUP</div>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="insights.html">Insights</a><a href="financial-calculators.html">Calculators</a><a href="press.html">Press</a><a href="faq.html">FAQ</a><a href="/#contact">Contact</a></nav>
+  </div>
+  <div class="fin"><span>Financing</span><a href="commercial-debt-financing.html">Commercial Debt Financing</a><a href="capital-structuring-advisory.html">Capital Structuring &amp; Advisory</a><a href="construction-loans.html">Construction Loans</a><a href="bridge-loans.html">Bridge Loans</a><a href="mezzanine-financing.html">Mezzanine Financing</a><a href="equity-placement.html">Equity Placement</a><a href="hotel-financing.html">Hotel &amp; Hospitality Financing</a><a href="acquisition-financing.html">Acquisition Financing</a><a href="refinance-recapitalization.html">Refinance &amp; Recapitalization</a><a href="multifamily-financing.html">Multifamily Financing</a><a href="healthcare-financing.html">Healthcare Financing</a><a href="casino-gaming-financing.html">Casino &amp; Gaming Financing</a><a href="sports-venue-financing.html">Stadium &amp; Sports Venue Financing</a></div><div class="fin"><span>Legal</span><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-use.html">Terms of Use</a><a href="financing-disclosures.html">Financing Disclosures</a></div>
+  <div class="copy">&copy; <span id="yr">2026</span> The Medley Group LLC. All rights reserved.<a href="https://www.linkedin.com/company/the-medley-group/" target="_blank" rel="noopener" aria-label="The Medley Group on LinkedIn" style="color:rgba(255,255,255,.55);text-decoration:none;margin-left:14px;display:inline-flex;vertical-align:middle"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.48 0H11.8v2.2h.06c.53-1 1.84-2.2 3.78-2.2 4.04 0 4.79 2.66 4.79 6.12V24h-4v-6.9c0-1.65-.03-3.76-2.3-3.76-2.3 0-2.65 1.8-2.65 3.65V24h-4V8z"/></svg></a></div>
+</div></footer>
+<script src="/calculators/finance-core-1.0.0.js" defer></script>
+<script src="/calculators/finance-ui-1.2.0.js" defer></script>
+<script src="/calculators/finance-loans-1.0.0.js" defer></script>
+<script src="/calculators/finance-form-1.0.0.js" defer></script>
+<script src="/calculators/dscr-1.0.0.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script defer src="/site-nav.js"></script>
+</body>
+</html>
