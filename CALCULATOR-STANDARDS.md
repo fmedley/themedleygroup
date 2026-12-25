@@ -10,7 +10,7 @@ How The Medley Group's calculators are built, tested and maintained. This file i
 | `calculators/finance-loans-1.0.0.js` | Loan payment, interest-only, balloon, schedule, mezzanine and DSCR formulas. Pure functions, no page code | Every calculator with debt in it. Works in the browser and in Node. |
 | `calculators/finance-ui-1.2.0.js` | Searchable currency selector, amount and percentage fields with safe entry and error messages | Every calculator with a form. The capital stack page still uses 1.1.1, which is unchanged. |
 | `calculators/finance-form-1.0.0.js` | Runs a calculator page: choices, required entries, clearing results, print protection, reset, printed summary, analytics events | The mezzanine, loan payment and DSCR pages, and any new one. |
-| `calculators/mezzanine-1.1.0.js`, `loan-payment-1.1.0.js`, `dscr-1.1.0.js` | Fields, rules and wording for one page each | Pattern for the next calculator. |
+| `calculators/mezzanine-1.1.0.js`, `loan-payment-1.2.0.js`, `dscr-1.1.0.js` | Fields, rules and wording for one page each | Pattern for the next calculator. |
 | `calculators/capital-stack-2.2.0.js` | Capital stack logic, chart and printed summary | This page only. New calculators use `finance-form` instead. |
 | `.psum` and `@media print` styles in `capital-stack-calculator.html` | One-page Letter and A4 summary layout | The three newer pages carry the same styles. Keep them in step. |
 | `tests/` | Automated tests and the sample PDF generator | Extend for each calculator. |
@@ -49,7 +49,7 @@ Say what a figure leaves out when a reader could assume otherwise:
 
 - The modeled project funding gap excludes financing costs payable separately.
 - Principal plus exit fee excludes the final interest payment due the same day.
-- A balloon is in addition to the final scheduled payment.
+- A balloon is in addition to the final scheduled payment. Show the total due on the maturity date, which is the two added together.
 - Scheduled debt service excludes a balloon or other principal due at maturity.
 - Total interest, fees and costs excludes principal.
 
@@ -63,7 +63,8 @@ A printed summary never carries the reviewer credit. Fred reviewed the method, n
 4. Anything with light text on a dark shape is drawn in SVG, not made with a CSS background, so it survives printing without background graphics and in black and white. Never let color alone carry a meaning.
 5. Do not rely on focus and blur events for correctness. They do not arrive when the window is not in front. An entry is applied once, when typed, and never again at print time.
 6. One page on Letter and A4, including the largest amounts, long names, and browser headers and footers.
-7. The PDF filename is the page title. Never put a project name in the title or address to change it.
+7. Every page after the first carries The Medley Group's name, the summary title, the project name if entered, the currency and a page number. Split long tables into one table per page in the script. Do not rely on the browser to repeat headings or number pages.
+8. The PDF filename is the page title. Never put a project name in the title or address to change it.
 
 `tests/browser/print-guard.test.js` enforces 1 to 3 and 5. `tests/browser/print-scenarios.js` covers 4 and 6 and saves PDFs to look at. `tests/browser/financial-tools.test.js` covers the other three pages. A loan schedule, or amounts in the trillions, may take more pages, but no figure may break across lines.
 

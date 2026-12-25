@@ -32,7 +32,7 @@ The "95% client success rate" claim, and every variant (95% funding success, clo
 
 Traditional SEO and visibility in AI search are permanent considerations in everything published on themedleygroup.net. Every new or substantially changed page must meet this list before it goes live.
 
-1. **Answer first.** The opening states the direct answer to the page's main question in about 40 to 60 words. Each main section also opens with its answer.
+1. **Answer first.** The first two sentences directly answer the main question asked or implied by the page title, in about 40 to 60 words. Each main section also opens with its answer.
 2. **Readable without JavaScript.** Text, formulas, worked examples, assumptions and limitations are in the page HTML. No text is hidden from people and shown only to search engines or AI tools.
 3. **One clear purpose.** A unique title, meta description, H1 and canonical URL. Published URLs do not change without a redirect plan and Fred's approval.
 4. **Structured data that matches the page.** Use only supported types that apply. No invented ratings, reviews, credentials or experimental markup.
