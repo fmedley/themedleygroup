@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Size a mezzanine loan to your financing gap, then see monthly interest, fees, total cost, combined LTC and LTV, and principal due at maturity. Free to use.">
 <meta name="twitter:image" content="https://www.themedleygroup.net/og-image.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"FinancialService","@id":"https://www.themedleygroup.net/#org","name":"The Medley Group","legalName":"The Medley Group LLC","url":"https://www.themedleygroup.net/","email":"info@themedleygroup.net","sameAs":["https://www.linkedin.com/company/the-medley-group/","https://www.crunchbase.com/organization/the-medley-group"],"telephone":"+1-702-530-8847","areaServed":["US","Caribbean","Europe"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.themedleygroup.net/"},{"@type":"ListItem","position":2,"name":"Financial Calculators","item":"https://www.themedleygroup.net/financial-calculators.html"},{"@type":"ListItem","position":3,"name":"Mezzanine Financing Calculator","item":"https://www.themedleygroup.net/mezzanine-financing-calculator.html"}]},{"@type":"WebPage","@id":"https://www.themedleygroup.net/mezzanine-financing-calculator.html#webpage","url":"https://www.themedleygroup.net/mezzanine-financing-calculator.html","name":"Mezzanine Financing Calculator","description":"Size a mezzanine loan to your financing gap, then see monthly interest, fees, total cost, combined LTC and LTV, and principal due at maturity. Free to use.","inLanguage":"en-US","datePublished":"2026-12-25","dateModified":"2026-12-25","publisher":{"@id":"https://www.themedleygroup.net/#org"},"mainEntity":{"@id":"https://www.themedleygroup.net/mezzanine-financing-calculator.html#calculator"}},{"@type":"WebApplication","@id":"https://www.themedleygroup.net/mezzanine-financing-calculator.html#calculator","name":"Mezzanine Financing Calculator","url":"https://www.themedleygroup.net/mezzanine-financing-calculator.html","description":"Size a mezzanine loan to your financing gap, then see monthly interest, fees, total cost, combined LTC and LTV, and principal due at maturity. Free to use.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"featureList":["Mezzanine loan sizing to the financing gap","Combined loan-to-cost and loan-to-value","Monthly, annual and total interest","Origination and exit fees","Printable summary","155 currency denominations without conversion"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.themedleygroup.net/#org"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"FinancialService","@id":"https://www.themedleygroup.net/#org","name":"The Medley Group","legalName":"The Medley Group LLC","url":"https://www.themedleygroup.net/","email":"info@themedleygroup.net","sameAs":["https://www.linkedin.com/company/the-medley-group/","https://www.crunchbase.com/organization/the-medley-group"],"telephone":"+1-702-530-8847","areaServed":["US","Caribbean","Europe"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.themedleygroup.net/"},{"@type":"ListItem","position":2,"name":"Financial Calculators","item":"https://www.themedleygroup.net/financial-calculators.html"},{"@type":"ListItem","position":3,"name":"Mezzanine Financing Calculator","item":"https://www.themedleygroup.net/mezzanine-financing-calculator.html"}]},{"@type":"WebPage","@id":"https://www.themedleygroup.net/mezzanine-financing-calculator.html#webpage","url":"https://www.themedleygroup.net/mezzanine-financing-calculator.html","name":"Mezzanine Financing Calculator","description":"Size a mezzanine loan to your financing gap, then see monthly interest, fees, total cost, combined LTC and LTV, and principal due at maturity. Free to use.","inLanguage":"en-US","datePublished":"2026-12-25","dateModified":"2026-12-25","lastReviewed":"2026-12-25","reviewedBy":{"@type":"Person","@id":"https://www.themedleygroup.net/about.html#fred","name":"Fred Medley","url":"https://www.themedleygroup.net/about.html","jobTitle":"Founder & Chief Executive Officer","worksFor":{"@id":"https://www.themedleygroup.net/#org"}},"publisher":{"@id":"https://www.themedleygroup.net/#org"},"mainEntity":{"@id":"https://www.themedleygroup.net/mezzanine-financing-calculator.html#calculator"}},{"@type":"WebApplication","@id":"https://www.themedleygroup.net/mezzanine-financing-calculator.html#calculator","name":"Mezzanine Financing Calculator","url":"https://www.themedleygroup.net/mezzanine-financing-calculator.html","description":"Size a mezzanine loan to your financing gap, then see monthly interest, fees, total cost, combined LTC and LTV, and principal due at maturity. Free to use.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"featureList":["Mezzanine loan sizing to the financing gap","Combined loan-to-cost and loan-to-value","Monthly, annual and total interest","Origination and exit fees","Printable summary","155 currency denominations without conversion"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.themedleygroup.net/#org"}}]}
 </script>
 <link rel="preload" href="/fonts/fraunces-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-1.woff2" as="font" type="font/woff2" crossorigin>
@@ -212,6 +212,7 @@
   .printbtn:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
   .printstop{font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}.printstop.isbad{color:#96301c}
   .printtip{margin-top:8px;line-height:1.5}.rnd{margin-top:8px;line-height:1.5}
+  .resetbtn{display:block;width:100%;margin-top:10px;background:none;border:0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font:600 14px var(--fb);padding:11px;cursor:pointer;border-radius:9px;min-height:44px}.resetbtn:focus-visible{outline:2px solid var(--gold-deep)}
   .psum{display:none}
   @media print{
     @page{margin:13mm 14mm}
@@ -273,7 +274,7 @@
   .stackviz svg.stk{width:92px;flex:none;height:auto;display:block;font-family:var(--fb)}
   .hbarbox{margin:16px 0 4px}.hbarbox svg{display:block;width:100%;height:auto;border-radius:7px;font-family:var(--fb)}.hbarbox .cap{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
   .keys{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12.5px;color:var(--ink);list-style:none}.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-  .resetbtn{display:block;width:100%;margin-top:10px;background:none;border:0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font:600 14px var(--fb);padding:11px;cursor:pointer;border-radius:9px;min-height:44px}.resetbtn:focus-visible{outline:2px solid var(--gold-deep)}
+  
   .rnote{font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:12px}
   .schedwrap{margin-top:26px;background:#fff;border:1px solid #e4dbc6;border-radius:16px;padding:clamp(18px,2.3vw,28px)}
   .schedwrap h2{font-family:var(--fh);font-weight:600;font-size:22px;color:var(--ink);margin-bottom:4px}.schedtop{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
@@ -291,10 +292,10 @@
   @media print{
     .ps-cols{display:grid;grid-template-columns:1fr 1fr;gap:18pt;align-items:start}.ps-cols.three{grid-template-columns:82pt 1fr 1fr;gap:14pt}
     .ps-cols table{font-size:9pt}.ps-cols .psum-h,.ps-h{font-family:var(--fh);font-weight:600;font-size:11.5pt;color:#223241;border-bottom:1pt solid #223241;padding-bottom:3pt}
-    .psum .ps-cols tbody th{font-size:9pt;padding:4.2pt 6pt 4.2pt 0;line-height:1.3}.psum .ps-cols td{padding:4.2pt 0;font-size:9pt}#psSched{break-before:page;margin-top:0}#psStress{break-inside:avoid}
+    .psum .ps-cols tbody th{font-size:9pt;padding:3.3pt 6pt 3.3pt 0;line-height:1.25}.psum .ps-cols td{padding:3.3pt 0;font-size:9pt}#psSched{break-before:page;margin-top:0}#psStress{break-inside:avoid}
     .psum.ps-long .ps-cols{grid-template-columns:1fr;gap:9pt}.psum.ps-long .ps-cols.three{grid-template-columns:82pt 1fr}.psum.ps-long .ps-cols.three>:last-child{grid-column:1/-1}.psum.ps-long .ps-cols tbody th,.psum.ps-long .ps-cols td{padding-block:2.4pt;font-size:8.6pt}.psum.ps-long .ps-key dd{font-size:11pt}.ps-key dd.sm,.psum.ps-long .ps-key dd.sm{font-family:var(--fb);font-size:7.6pt;line-height:1.7;white-space:nowrap}.psum.ps-long .ps-result .ps-ra{font-size:12pt;transform:translateY(-11px)}
     .ps-bar{margin:0 0 11pt;break-inside:avoid}.ps-bar svg{width:100%;height:auto;display:block;font-family:var(--fb)}.ps-bar p{font-size:8.5pt;color:#3f4d5a;margin-bottom:3pt}.ps-keys{font-size:8.5pt;margin-top:4pt}.ps-keys span{margin-right:14pt}.ps-keys svg{display:inline-block;width:8pt;height:8pt;margin-right:4pt;vertical-align:-.5pt}
-    .ps-res2{display:contents}.ps-tab{margin-top:13pt}.ps-tab table{font-size:9pt}.ps-tab thead{display:table-header-group}.ps-tab tr{break-inside:avoid}.psum .ps-tab thead th{padding-top:4pt}.psum .ps-tab th+th{text-align:right}.psum .ps-tab td{width:auto;font-weight:500;padding:3.2pt 0 3.2pt 8pt}.psum .ps-tab tbody th{padding:3.2pt 0;font-size:9pt}.psum .ps-tab .due th,.psum .ps-tab .due td{font-weight:700}
+    .psum .ps-info{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr);grid-auto-columns:auto;grid-auto-flow:column;grid-template-rows:auto auto;gap:1pt 14pt}.psum .ps-key{margin:10pt 0}.ps-res2{display:contents}.ps-leg{list-style:none;margin:6pt 0 0;padding:0;font-size:8pt;line-height:1.3}.ps-leg li{display:flex;align-items:center;gap:4pt;margin-bottom:2.5pt}.ps-leg svg{width:8pt;height:8pt;flex:none}#psStress{margin-top:6pt}#psStress .ps-h{font-size:10.5pt;padding-bottom:2pt}#psStress th,#psStress td{padding-block:1.8pt!important;font-size:8.6pt!important}.ps-tab{margin-top:13pt}.ps-tab table{font-size:9pt}.ps-tab thead{display:table-header-group}.ps-tab tr{break-inside:avoid}.psum .ps-tab thead th{padding-top:4pt}.psum .ps-tab th+th{text-align:right}.psum .ps-tab td{width:auto;font-weight:500;padding:3.2pt 0 3.2pt 8pt}.psum .ps-tab tbody th{padding:3.2pt 0;font-size:9pt}.psum .ps-tab .due th,.psum .ps-tab .due td{font-weight:700}
   }
 </style>
 <style id="site-nav-css">.mnav-toggle{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;padding:10px;margin-left:10px;border-radius:8px;-webkit-tap-highlight-color:transparent}.mnav-toggle:focus-visible{outline:3px solid #f2c431;outline-offset:2px}.mnav-bars{display:block;width:24px;height:16px;position:relative;pointer-events:none}.mnav-bars span{position:absolute;left:0;top:0;width:100%;height:2px;background:currentColor;border-radius:2px;transition:transform .25s ease,opacity .2s ease}.mnav-bars span:nth-child(2){top:7px}.mnav-bars span:nth-child(3){top:14px}.hd .brand{flex:none}.hd .brand b{white-space:nowrap}@media (min-width:1240px){.hd nav[aria-label="Main"]{flex-wrap:nowrap}}@media (max-width:1239px){.nav .links,.hd nav[aria-label="Main"]>a:not(.callbtn){display:none}nav[aria-label="Main"] .mnav-toggle{display:inline-flex}.hd nav[aria-label="Main"]{flex-wrap:nowrap;gap:0;align-items:center}nav[aria-label="Main"] a.callbtn{min-height:44px;margin-left:10px}}@media (max-width:900px){nav[aria-label="Main"] a.callbtn .callnum{display:none}nav[aria-label="Main"] a.callbtn{min-width:44px;justify-content:center;gap:0;padding-left:0;padding-right:0}nav[aria-label="Main"] a.callbtn svg{width:22px;height:22px}}@media (max-width:359px){.hd .brand{gap:8px;padding-left:12px;padding-right:12px}.hd .brand svg{width:28px;height:28px}.hd .brand b{font-size:13px}.hd{padding-right:10px}nav[aria-label="Main"] a.callbtn,nav[aria-label="Main"] .mnav-toggle{margin-left:2px}}@media (prefers-reduced-motion:reduce){.mnav-bars span{transition:none}}</style>
@@ -322,7 +323,7 @@
   <span class="cat">Free Financial Tool</span>
   <h1>Mezzanine Financing Calculator</h1>
   <p class="dek">This mezzanine financing calculator shows how much mezzanine debt a commercial real estate project needs to close the gap between its senior loan and equity, what that debt costs in interest and fees, and how much principal comes due at maturity. It also reports combined loan-to-cost and loan-to-value.</p>
-  <div class="byline"><span class="au">Published by The Medley Group</span><span class="dot">&middot;</span><span><time datetime="2026-12-25">December 25, 2026</time></span><span class="dot">&middot;</span><span>Free, with no registration</span></div>
+  <div class="byline"><span class="au">Published by The Medley Group</span><span class="dot">&middot;</span><span>Reviewed by <a href="about.html" style="color:#fff;font-weight:600">Fred Medley</a>, Founder &amp; CEO, <time datetime="2026-12-25">December 25, 2026</time></span><span class="dot">&middot;</span><span>Free, with no registration</span></div>
 </div></section>
 
 <section class="calcmain"><div class="wrap">
@@ -451,9 +452,11 @@
     <h2 class="rh">What falls due at maturity</h2>
     <dl class="totals" style="margin-top:8px">
       <div class=strong><dt>Principal repayment</dt><dd><span data-out="principal">&mdash;</span></dd></div>
-      <div><dt>Principal plus exit fee</dt><dd><span data-out="mat">&mdash;</span></dd></div>
+      <div><dt>Principal plus exit fee, before final interest payment</dt><dd><span data-out="mat">&mdash;</span></dd></div>
       <div><dt>Financing cost not already in project cost</dt><dd><span data-out="outside">&mdash;</span></dd></div>
     </dl>
+    <p class="rnote" data-out="finalNote"></p>
+    <p class="rnote" data-out="gapNote"></p>
     <p class="rnote">Principal is repaid, so it is kept out of the financing cost. Percentages are rounded to two decimals.</p>
     <p class="calcnote overcap" id="unitNote" hidden></p>
     <span class="sr" id="calcStatus" role="status"></span>
@@ -498,7 +501,8 @@
 <p class="formula"><var>Monthly interest</var> = Mezzanine loan &times; Annual rate &divide; 12</p>
 <p class="formula"><var>Total interest</var> = Mezzanine loan &times; Annual rate &times; Months &divide; 12</p>
 <p class="formula"><var>Total financing cost</var> = Total interest + Origination fee + Exit fee</p>
-<p class="formula"><var>Due at maturity</var> = Mezzanine loan + Exit fee</p>
+<p class="formula"><var>Principal plus exit fee at maturity</var> = Mezzanine loan + Exit fee</p>
+<p>The last monthly interest payment also falls due at maturity. It is counted in total interest, so it is not repeated here.</p>
 <p>Both fees are percentages of the mezzanine loan. Principal is reported on its own line because repaying it is not a cost of the money. You do need a source for it, though, usually a refinance, a sale or a recapitalization.</p>
 
 <h2>Worked example: a $50 million project with a $10 million gap</h2>
@@ -565,7 +569,7 @@
  </dl>
  <dl class="ps-key" id="psKey"></dl>
  <div class="ps-cols three">
-  <div class="ps-body" style="display:block"><svg class="ps-chart" viewBox="0 0 107 242" role="img" aria-label="Capital stack chart"><defs><pattern id="psHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fbe49a"/><rect width="2.4" height="7" fill="#f2c431"/></pattern></defs><g id="psStackG"></g></svg><p class="ps-line" id="psLine" hidden>Dashed line: 100% of project cost</p></div>
+  <div class="ps-body" style="display:block"><svg class="ps-chart" viewBox="0 0 107 242" role="img" aria-label="Capital stack chart"><defs><pattern id="psHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fbe49a"/><rect width="2.4" height="7" fill="#f2c431"/></pattern></defs><g id="psStackG"></g></svg><p class="ps-line" id="psLine" hidden>Dashed line: 100% of project cost</p><ul class="ps-leg" id="psLegend" aria-label="Chart key"></ul></div>
   <div><p class="ps-h">Assumptions entered</p><table><tbody id="psIn"></tbody></table></div>
   <div><p class="ps-h">Modeled results</p><table><tbody id="psOut"></tbody></table></div>
  </div>
@@ -587,7 +591,7 @@
 <script src="/calculators/finance-ui-1.2.0.js" defer></script>
 <script src="/calculators/finance-loans-1.0.0.js" defer></script>
 <script src="/calculators/finance-form-1.0.0.js" defer></script>
-<script src="/calculators/mezzanine-1.0.0.js" defer></script>
+<script src="/calculators/mezzanine-1.1.0.js" defer></script>
 <script src="/analytics.js" defer></script>
 <script defer src="/site-nav.js"></script>
 </body>

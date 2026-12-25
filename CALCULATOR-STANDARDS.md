@@ -10,8 +10,8 @@ How The Medley Group's calculators are built, tested and maintained. This file i
 | `calculators/finance-loans-1.0.0.js` | Loan payment, interest-only, balloon, schedule, mezzanine and DSCR formulas. Pure functions, no page code | Every calculator with debt in it. Works in the browser and in Node. |
 | `calculators/finance-ui-1.2.0.js` | Searchable currency selector, amount and percentage fields with safe entry and error messages | Every calculator with a form. The capital stack page still uses 1.1.1, which is unchanged. |
 | `calculators/finance-form-1.0.0.js` | Runs a calculator page: choices, required entries, clearing results, print protection, reset, printed summary, analytics events | The mezzanine, loan payment and DSCR pages, and any new one. |
-| `calculators/mezzanine-1.0.0.js`, `loan-payment-1.0.0.js`, `dscr-1.0.0.js` | Fields, rules and wording for one page each | Pattern for the next calculator. |
-| `calculators/capital-stack-2.1.1.js` | Capital stack logic, chart and printed summary | This page only. New calculators use `finance-form` instead. |
+| `calculators/mezzanine-1.1.0.js`, `loan-payment-1.1.0.js`, `dscr-1.1.0.js` | Fields, rules and wording for one page each | Pattern for the next calculator. |
+| `calculators/capital-stack-2.2.0.js` | Capital stack logic, chart and printed summary | This page only. New calculators use `finance-form` instead. |
 | `.psum` and `@media print` styles in `capital-stack-calculator.html` | One-page Letter and A4 summary layout | The three newer pages carry the same styles. Keep them in step. |
 | `tests/` | Automated tests and the sample PDF generator | Extend for each calculator. |
 
@@ -45,6 +45,16 @@ Nothing a visitor types is verified, so results must not read as committed capit
 
 Every printed summary carries, directly under its title, "Illustrative Financing Scenario | For Discussion Purposes Only", plus the page's disclaimer, which states that amounts entered do not represent verified or committed capital, and the note that rounded percentages may not add up exactly.
 
+Say what a figure leaves out when a reader could assume otherwise:
+
+- The modeled project funding gap excludes financing costs payable separately.
+- Principal plus exit fee excludes the final interest payment due the same day.
+- A balloon is in addition to the final scheduled payment.
+- Scheduled debt service excludes a balloon or other principal due at maturity.
+- Total interest, fees and costs excludes principal.
+
+A printed summary never carries the reviewer credit. Fred reviewed the method, not the visitor's figures.
+
 ## Printing
 
 1. **Print only what matches the screen.** While any entry is invalid, unfinished or missing its project cost, the print button is off, the reason is shown beside it, and pressing it moves to the entry to fix.
@@ -62,6 +72,10 @@ Every printed summary carries, directly under its title, "Illustrative Financing
 Fraunces and Inter are served from `/fonts` under the SIL Open Font License. Keep the license files beside them. `python3 tools/apply-site-fonts.py` writes the font block into every page; run it for new pages. Only the two files every page uses are preloaded. Stand-in fonts already on the visitor's device are scaled to match, so text barely moves when the web fonts arrive. A short script holds the first paint until both fonts are in, for 0.3 seconds at most. The target is a layout shift of 0.10 or less on every page: run `npm run test:cls`.
 
 GitHub Pages sets a ten-minute browser cache on every file and does not let us change it. After that the browser asks again and gets a short "not changed" answer.
+
+## Search and AI visibility (permanent)
+
+Every calculator page follows "Search and AI visibility" in `CONTENT-STANDARDS.md`. For calculators that also means: formulas with every variable defined, at least one labeled hypothetical example, conventions, limitations and sources, all in the HTML and readable without JavaScript. A calculator with thin or missing methodology text is not finished.
 
 ## Accessibility
 

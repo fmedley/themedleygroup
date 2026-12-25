@@ -20,14 +20,15 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-# AI assistants — indexing / training crawlers
+# Perplexity search index: finds and links pages in Perplexity search results. Not used for model training.
+User-agent: PerplexityBot
+Allow: /
+
+# AI assistants — model training and other AI data crawlers
 User-agent: GPTBot
 Allow: /
 
 User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
 Allow: /
 
 User-agent: Google-Extended
