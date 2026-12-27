@@ -36,6 +36,20 @@ Publish no success, closing, approval or funding rate, and no other performance 
 4. **Client names, companies, quotes and transaction amounts** appear only with the client's permission and Fred's approval. A case study needs documents that support each figure.
 5. If a real figure is found, replace it everywhere, including older script versions still being served, and tell Fred privately. Do not describe it in a commit message or in this file.
 
+## Voice and editorial standards (permanent)
+
+These apply to every article, case study, calculator page and piece written for an outside publication.
+
+1. **Answer the title's main question in the first two sentences.**
+2. **Write in Fred Medley's own voice:** how he would explain a financing situation to a developer or investor in conversation. Include practical financial insight, and plain "parking lot" commentary where it fits.
+3. **No recognizable AI writing patterns,** generic language or unnecessary promotion. **Never use em dashes** in new or rewritten text.
+4. **Verify every calculation and factual claim** independently before publishing. Date any market figure.
+5. **Include one natural link in the body to the calculator that fits best.** In outside publications, follow the publisher's rules.
+6. **Improve, do not rewrite.** Keep good content, published URLs, original publication dates and useful links. Change a modification date only when the content changes.
+7. **Byline:** Fred Medley, Founder & CEO, The Medley Group, linked to about.html, where the attribution is accurate.
+8. **Case studies:** describe the firm's role exactly. Never invent obstacles, rates, lender names, timelines, conversations or outcomes. Each one needs Fred's approval before it is published.
+9. **Legal and licensing statements** need the primary source and Fred's approval of the exact wording.
+
 ## Search and AI visibility (permanent)
 
 Traditional SEO and visibility in AI search are permanent considerations in everything published on themedleygroup.net. Every new or substantially changed page must meet this list before it goes live.
@@ -45,7 +59,7 @@ Traditional SEO and visibility in AI search are permanent considerations in ever
 3. **One clear purpose.** A unique title, meta description, H1 and canonical URL. Published URLs do not change without a redirect plan and Fred's approval.
 4. **Structured data that matches the page.** Use only supported types that apply. No invented ratings, reviews, credentials or experimental markup.
 5. **Contextual internal links.** Link from and to related service pages, articles and calculators, on words that read naturally. Articles, case studies and underwriting analyses link to the calculator that fits the topic, where one does. The same applies to work offered to outside publications, within their rules.
-6. **Images.** Photographs of people, service or completed projects must be genuine.
+6. **Images.** Photographs of people and service must be genuine. A photo beside a transaction either shows the actual property, with permission, or carries the caption "Illustrative property image." Alt text describes what the photo shows, not the deal.
 7. **Primary sources.** Support factual and regulatory statements with the original source, checked on the day of writing.
 8. **Sitemap and llms.txt.** Add new pages. Change a sitemap date only when the content really changed. Keep llms.txt in its Markdown structure.
 9. **Crawler access.** Do not change crawler permissions in robots.txt, or add noindex or snippet limits, without Fred's approval. Keep its comments accurate: search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot) and training crawlers (GPTBot, ClaudeBot) do different jobs.
