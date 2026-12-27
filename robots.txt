@@ -1,10 +1,10 @@
-# The Medley Group — crawler access
+# The Medley Group: crawler access
 # Open to all well-behaved crawlers. AI assistants and search engines welcome.
 
 User-agent: *
 Allow: /
 
-# AI assistants — live retrieval (triggered when a user asks the assistant)
+# AI assistants: live retrieval (triggered when a user asks the assistant)
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -24,7 +24,7 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-# AI assistants — model training and other AI data crawlers
+# AI assistants: model training and other AI data crawlers
 User-agent: GPTBot
 Allow: /
 

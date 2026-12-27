@@ -1,6 +1,6 @@
 // A summary can be printed only when every figure in it matches what is typed. Covers the button, the browser's own print
 // command (through real PDFs), every field, unfinished typing, mode and currency changes, and random editing.  Needs pdftotext for the PDF checks.
-const L=require('./lib'),path=require('path'),fs=require('fs'),{execFileSync}=require('child_process');const ROOT=path.join(__dirname,'../..');const F=require(ROOT+'/calculators/finance-core-1.0.1.js');
+const L=require('./lib'),path=require('path'),fs=require('fs'),{execFileSync}=require('child_process');const ROOT=path.join(__dirname,'../..');const F=require(ROOT+'/calculators/finance-core-1.0.2.js');
 let pass=0,fail=0;const eq=(n,a,e)=>{const A=JSON.stringify(a),E=JSON.stringify(e);if(A===E)pass++;else{fail++;console.log('FAIL',n,'\n   got ',A,'\n   want',E)}};
 (async()=>{const s=await L.serve(ROOT),b=await L.launch(),errs=[];const p=await b.newPage();await p.setViewport({width:1280,height:900});p.on('pageerror',e=>errs.push(e.message));
 await p.evaluateOnNewDocument(()=>{window.PR=0;window.print=()=>{PR++}});await p.goto(s.url+'/capital-stack-calculator.html',{waitUntil:'load'});

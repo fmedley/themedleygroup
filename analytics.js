@@ -1,4 +1,4 @@
-/* The Medley Group — GA4 event tracking (centralized, site-wide)
+/* The Medley Group: GA4 event tracking (centralized, site-wide)
  * -----------------------------------------------------------------
  * This file owns the DELEGATED click events that apply across every page:
  *   - phone_click            (any tel: link)

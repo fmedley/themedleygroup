@@ -1,4 +1,4 @@
-/* The Medley Group — accessible mobile navigation.
+/* The Medley Group: accessible mobile navigation.
    The menu button and header styles are in each page's HTML (tools/apply-site-nav.py), so the header
    has its final size before this script runs. This file adds the slide-out panel. No dependencies. */
 (function () {

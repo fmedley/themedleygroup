@@ -1,6 +1,6 @@
 /* Exact-arithmetic tests for the shared finance core. No dependencies:  node --test tests/core.test.js */
 const test=require('node:test'),A=require('node:assert/strict'),fs=require('fs'),path=require('path');
-const F=require('../calculators/finance-core-1.0.1.js');const C=F.byCode;let n=0;const eq=(a,b,m)=>{A.deepEqual(a,b,m);n++;};
+const F=require('../calculators/finance-core-1.0.2.js');const C=F.byCode;let n=0;const eq=(a,b,m)=>{A.deepEqual(a,b,m);n++;};
 /* three-decimal amounts below 1,000 need a trailing zero, because 1.234 alone could mean 1,234 */
 const amt=(s,c)=>{if(C[c].units===3&&/^\d{1,3}\.\d{3}$/.test(s))s+='0';const r=F.parseAmount(s,C[c]);A.ok('v' in r,s+' '+c+' '+r.err);return r.v;};
 const V=JSON.parse(fs.readFileSync(path.join(__dirname,'vectors.json')));

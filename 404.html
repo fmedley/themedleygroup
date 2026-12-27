@@ -3,8 +3,8 @@
 <head>
 <script>
   // 404 privacy hardening: strip the query string and fragment from the URL BEFORE anything
-  // (analytics included) can read it, so sensitive data in a mistyped/invalid URL — tokens,
-  // emails, credentials — is never captured or transmitted. The path is preserved for
+  // (analytics included) can read it, so sensitive data in a mistyped/invalid URL (tokens,
+  // emails, credentials) is never captured or transmitted. The path is preserved for
   // diagnostics. replaceState only rewrites the URL, so the page still returns HTTP 404.
   try { if (location.search || location.hash) history.replaceState(null, '', location.origin + location.pathname); } catch (e) {}
 </script>

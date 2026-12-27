@@ -396,24 +396,24 @@
 
   <div class="panel" id="results">
     <p class="calcstate" id="calcState">Enter your figures to see results.</p>
-    <div class="metrics"><div class="mt"><div class="mt-lab">Monthly payment</div><div class="mt-val" data-out="keyPay">&mdash;</div></div><div class="mt"><div class="mt-lab">Annual debt service</div><div class="mt-val" data-out="keyAnn">&mdash;</div></div><div class="mt"><div class="mt-lab">Principal repaid by payments</div><div class="mt-val" data-out="keyRep">&mdash;</div></div></div>
-    <div class="gapcard"><div class="lab" data-out="cardL">Balloon payment at maturity</div><div class="big" data-out="cardA">&mdash;</div><div class="sub" data-out="cardS"></div></div>
+    <div class="metrics"><div class="mt"><div class="mt-lab">Monthly payment</div><div class="mt-val" data-out="keyPay">-</div></div><div class="mt"><div class="mt-lab">Annual debt service</div><div class="mt-val" data-out="keyAnn">-</div></div><div class="mt"><div class="mt-lab">Principal repaid by payments</div><div class="mt-val" data-out="keyRep">-</div></div></div>
+    <div class="gapcard"><div class="lab" data-out="cardL">Balloon payment at maturity</div><div class="big" data-out="cardA">-</div><div class="sub" data-out="cardS"></div></div>
     <div class="hbarbox"><p class="cap">Where the original loan goes</p><svg id="loanBar" viewBox="0 0 600 44" role="img" aria-label="Share of principal repaid by scheduled payments and share due at maturity"></svg><ul class="keys"><li><i style="background:#223241"></i>Repaid by scheduled payments</li><li><i style="background:var(--gold)"></i>Due as a balloon</li></ul></div>
     <h2 class="rh">Payments</h2>
     <dl class="totals" style="margin-top:8px">
-      <div data-show="str:ioam|io"><dt>Interest-only monthly payment</dt><dd><span data-out="iop">&mdash;</span></dd></div>
-      <div data-show="str:ioam|io"><dt>Annual debt service, interest-only</dt><dd><span data-out="ioann">&mdash;</span></dd></div>
-      <div data-show="str:am|ioam"><dt>Monthly principal and interest</dt><dd><span data-out="pay">&mdash;</span></dd></div>
-      <div data-show="str:am|ioam"><dt>Annual debt service, amortizing</dt><dd><span data-out="ann">&mdash;</span></dd></div>
+      <div data-show="str:ioam|io"><dt>Interest-only monthly payment</dt><dd><span data-out="iop">-</span></dd></div>
+      <div data-show="str:ioam|io"><dt>Annual debt service, interest-only</dt><dd><span data-out="ioann">-</span></dd></div>
+      <div data-show="str:am|ioam"><dt>Monthly principal and interest</dt><dd><span data-out="pay">-</span></dd></div>
+      <div data-show="str:am|ioam"><dt>Annual debt service, amortizing</dt><dd><span data-out="ann">-</span></dd></div>
     </dl>
     <h2 class="rh">Through maturity</h2>
     <dl class="totals" style="margin-top:8px">
-      <div><dt>Principal repaid by scheduled payments</dt><dd><span data-out="repaid">&mdash;</span></dd></div>
-      <div><dt>Interest paid</dt><dd><span data-out="interest">&mdash;</span></dd></div>
-      <div><dt>Loan fees and costs, paid separately</dt><dd><span data-out="fees">&mdash;</span></dd></div>
-      <div class=strong><dt>Total interest, fees and costs</dt><dd><span data-out="cost">&mdash;</span></dd></div>
-      <div class=strong><dt>Balloon principal due at maturity</dt><dd><span data-out="balloon">&mdash;</span></dd></div>
-      <div class=strong><dt>Total due on the maturity date</dt><dd><span data-out="due">&mdash;</span></dd></div>
+      <div><dt>Principal repaid by scheduled payments</dt><dd><span data-out="repaid">-</span></dd></div>
+      <div><dt>Interest paid</dt><dd><span data-out="interest">-</span></dd></div>
+      <div><dt>Loan fees and costs, paid separately</dt><dd><span data-out="fees">-</span></dd></div>
+      <div class=strong><dt>Total interest, fees and costs</dt><dd><span data-out="cost">-</span></dd></div>
+      <div class=strong><dt>Balloon principal due at maturity</dt><dd><span data-out="balloon">-</span></dd></div>
+      <div class=strong><dt>Total due on the maturity date</dt><dd><span data-out="due">-</span></dd></div>
     </dl>
     <p class="rnote" data-out="dueNote"></p>
     <p class="rnote" data-out="note"></p>
@@ -519,7 +519,7 @@
   <div class="relgrid"><a href="commercial-debt-financing.html"><div class="rc">Service</div><div class="rt">Commercial Debt Financing</div><span class="ra">See how we place it &rarr;</span></a><a href="dscr-calculator.html"><div class="rc">Calculator</div><div class="rt">DSCR Calculator</div><span class="ra">Test the coverage &rarr;</span></a><a href="refinance-recapitalization.html"><div class="rc">Service</div><div class="rt">Refinance and Recapitalization</div><span class="ra">Plan for the balloon &rarr;</span></a></div>
 </div></section>
 
-<!-- Printed summary: hidden on screen, the only thing shown on paper or in a PDF. Filled in by calculators/finance-form-1.0.0.js -->
+<!-- Printed summary: hidden on screen, the only thing shown on paper or in a PDF. Filled in by calculators/finance-form-1.0.1.js -->
 <section class="psum ps-blocked" id="printSummary" aria-label="Printed summary">
  <div class="ps-head">
   <div class="ps-brand"><svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="8" fill="#f2c431"/><g transform="translate(8 8)" fill="none" stroke="#1e2b38" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"><path d="M32 5 L55 18.5 L55 45.5 L32 59 L9 45.5 L9 18.5 Z"/><path d="M20 43 L20 24 L32 36 L44 24 L44 43"/></g></svg>THE MEDLEY GROUP</div>
@@ -555,10 +555,10 @@
   <div class="fin"><span>Financing</span><a href="commercial-debt-financing.html">Commercial Debt Financing</a><a href="capital-structuring-advisory.html">Capital Structuring &amp; Advisory</a><a href="construction-loans.html">Construction Loans</a><a href="bridge-loans.html">Bridge Loans</a><a href="mezzanine-financing.html">Mezzanine Financing</a><a href="equity-placement.html">Equity Placement</a><a href="hotel-financing.html">Hotel &amp; Hospitality Financing</a><a href="acquisition-financing.html">Acquisition Financing</a><a href="refinance-recapitalization.html">Refinance &amp; Recapitalization</a><a href="multifamily-financing.html">Multifamily Financing</a><a href="healthcare-financing.html">Healthcare Financing</a><a href="casino-gaming-financing.html">Casino &amp; Gaming Financing</a><a href="sports-venue-financing.html">Stadium &amp; Sports Venue Financing</a></div><div class="fin"><span>Legal</span><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-use.html">Terms of Use</a><a href="financing-disclosures.html">Financing Disclosures</a></div>
   <div class="copy">&copy; <span id="yr">2026</span> The Medley Group LLC. All rights reserved.<a href="https://www.linkedin.com/company/the-medley-group/" target="_blank" rel="noopener" aria-label="The Medley Group on LinkedIn" style="color:rgba(255,255,255,.55);text-decoration:none;margin-left:14px;display:inline-flex;vertical-align:middle"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.48 0H11.8v2.2h.06c.53-1 1.84-2.2 3.78-2.2 4.04 0 4.79 2.66 4.79 6.12V24h-4v-6.9c0-1.65-.03-3.76-2.3-3.76-2.3 0-2.65 1.8-2.65 3.65V24h-4V8z"/></svg></a></div>
 </div></footer>
-<script src="/calculators/finance-core-1.0.1.js" defer></script>
+<script src="/calculators/finance-core-1.0.2.js" defer></script>
 <script src="/calculators/finance-ui-1.2.0.js" defer></script>
 <script src="/calculators/finance-loans-1.0.0.js" defer></script>
-<script src="/calculators/finance-form-1.0.0.js" defer></script>
+<script src="/calculators/finance-form-1.0.1.js" defer></script>
 <script src="/calculators/loan-payment-1.2.0.js" defer></script>
 <script src="/analytics.js" defer></script>
 <script defer src="/site-nav.js"></script>

@@ -1,4 +1,4 @@
-# The Medley Group — Internal Content Standards
+# The Medley Group: Internal Content Standards
 
 Internal reference for anyone (or any AI assistant) editing themedleygroup.net.
 Not public-facing, not linked from the site, and excluded from sitemap.xml.
@@ -42,7 +42,7 @@ These apply to every article, case study, calculator page and piece written for 
 
 1. **Answer the title's main question in the first two sentences.**
 2. **Write in Fred Medley's own voice:** how he would explain a financing situation to a developer or investor in conversation. Include practical financial insight, and plain "parking lot" commentary where it fits.
-3. **No recognizable AI writing patterns,** generic language or unnecessary promotion. **Never use em dashes** in new or rewritten text.
+3. **No recognizable AI writing patterns,** generic language or unnecessary promotion. **Never use em dashes** anywhere public: page text, titles, meta descriptions, structured data, calculators, printed summaries, alt text or code comments, including encoded forms. Use the punctuation the sentence needs, or restructure it. Do not just swap in a hyphen. The one exception is an original client testimonial or third-party quotation, which is never altered. Run `node --test tests/em-dash.test.js` before publishing.
 4. **Verify every calculation and factual claim** independently before publishing. Date any market figure.
 5. **Include one natural link in the body to the calculator that fits best.** In outside publications, follow the publisher's rules.
 6. **Improve, do not rewrite.** Keep good content, published URLs, original publication dates and useful links. Change a modification date only when the content changes.
@@ -79,6 +79,6 @@ As of 2026-12-25 it applies to the capital stack, mezzanine, loan payment and DS
 - Preserve answer-first editorial style, professional tone, and boutique, relationship-driven positioning.
 - Keep structured data valid and consistent with the visible content on the same page.
 - Geographic coverage (United States, the Caribbean, Europe) must not imply physical offices, licenses, or completed transactions in every country. Individual transactions remain subject to lender criteria, jurisdictional requirements, underwriting, and capital availability.
-- Avoid unnecessary em dashes and keyword stuffing.
+- No em dashes and no keyword stuffing.
 
 Last updated: 2026-12-27

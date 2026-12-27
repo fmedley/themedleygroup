@@ -1,5 +1,5 @@
 // Calculator behaviour in Chrome: worked examples, every currency, edge cases, selector, fallbacks.
-const L=require('./lib'),path=require('path');const ROOT=path.join(__dirname,'../..');const core=require(ROOT+'/calculators/finance-core-1.0.1.js');
+const L=require('./lib'),path=require('path');const ROOT=path.join(__dirname,'../..');const core=require(ROOT+'/calculators/finance-core-1.0.2.js');
 let pass=0,fail=0;const log=[];
 const eq=(n,a,e)=>{const A=JSON.stringify(a),E=JSON.stringify(e);if(A===E)pass++;else{fail++;console.log('FAIL',n,'\n   got ',A,'\n   want',E)}};
 const nb=s=>s.replace(/\u00a0/g,' ');
@@ -12,7 +12,7 @@ const get=p=>p.evaluate(()=>{const t=i=>document.getElementById(i).textContent.r
 const fill=async(p,a)=>{const ids=['costNum','seniorNum','mezzNum','prefNum','sponsorNum'];for(let i=0;i<5;i++)await type(p,ids[i],String(a[i]))};
 const sec=n=>console.log('== '+n);
 let p=await open(),g;
-sec('Default');g=await get(p);eq('default',[g.cost,g.cap,g.sLTC,g.debt,g.eq,g.gap,g.bar,g.f.join('')],['USD $0','USD $0','—','—','—','—',[0,0,0,0,0],'']);
+sec('Default');g=await get(p);eq('default',[g.cost,g.cap,g.sLTC,g.debt,g.eq,g.gap,g.bar,g.f.join('')],['USD $0','USD $0','-','-','-','-',[0,0,0,0,0],'']);
 sec('A');await fill(p,[50000000,30000000,5000000,5000000,10000000]);g=await get(p);console.log(g.cost,g.sLTC,g.debt,g.eq,g.cap,g.card);eq('A',[g.sLTC,g.debt,g.eq,g.cap,g.gap,g.gapP,g.bar],['60%','70%','30%','USD $50,000,000 (100%)','USD $0','0% of cost',[60,10,10,20,0]]);
 sec('B');await fill(p,[50000000,30000000,0,0,10000000]);g=await get(p);console.log(g.cost,g.sLTC,g.debt,g.eq,g.cap,g.card,g.gapP);eq('B',[g.sLTC,g.debt,g.eq,g.cap,g.gap,g.gapP,g.bar],['60%','60%','20%','USD $40,000,000 (80%)','USD $10,000,000','20% of cost',[60,0,0,20,20]]);
 sec('C');await cur(p,'Germany');await fill(p,['12345678.90',7250000,0,0,0]);g=await get(p);console.log(g.cost,g.sLTC,g.debt,g.eq,g.cap,g.card,g.gapP);eq('C',[g.cost,g.sLTC,g.debt,g.eq,g.cap,g.card,g.gapP],['€12,345,678.90','58.73%','58.73%','0%','€7,250,000 (58.73%)','Additional capital required €5,095,678.90','41.27% of cost']);
@@ -33,10 +33,10 @@ console.log('decimal precision checked',decs,samp);
 // change to zero-decimal and back leaves the stored value intact
 await cur(p,'USD');await type(p,'costNum','1000000.55');await cur(p,'JPY');const jp=(await get(p)).cost;await cur(p,'USD');eq('USD>JPY>USD',[jp,(await get(p)).cost],['JPY ¥1,000,001','USD $1,000,000.55']);await p.close();
 sec('F edge cases');p=await open();
-await type(p,'seniorNum','7250000');g=await get(p);eq('layers before cost',[g.sLTC,g.gap,g.cap,g.leg[0],g.bar],['—','—','USD $7,250,000','USD $7,250,000',[0,0,0,0,0]]);
+await type(p,'seniorNum','7250000');g=await get(p);eq('layers before cost',[g.sLTC,g.gap,g.cap,g.leg[0],g.bar],['-','-','USD $7,250,000','USD $7,250,000',[0,0,0,0,0]]);
 await type(p,'costNum','12345678');g=await get(p);eq('then cost',[g.sLTC,g.gap],['58.73%','USD $5,095,678']);
-await type(p,'costNum','0');g=await get(p);eq('zero cost',[g.sLTC,g.gap,g.f[1],g.over],['—','—','7,250,000','']);
-await type(p,'costNum','');g=await get(p);eq('empty',[g.sLTC,g.f[0]],['—','']);
+await type(p,'costNum','0');g=await get(p);eq('zero cost',[g.sLTC,g.gap,g.f[1],g.over],['-','-','7,250,000','']);
+await type(p,'costNum','');g=await get(p);eq('empty',[g.sLTC,g.f[0]],['-','']);
 await type(p,'costNum','50000000');await type(p,'seniorNum','60000000');g=await get(p);eq('senior>cost',[g.sLTC,g.f[1],g.card,g.bar],['120%','60,000,000','Modeled funding surplus USD $10,000,000',[100,0,0,0,0]]);
 await type(p,'seniorNum','30000000');await type(p,'costNum','60000000');g=await get(p);eq('cost revised keeps debt',[g.f[1],g.sLTC,g.gap],['30,000,000','50%','USD $30,000,000']);
 for(const[c,sn,e]of[['425000000','255000000',['60%','USD $170,000,000','40% of cost']],['1000000000','650000000',['65%','USD $350,000,000','35% of cost']],['5000000000','3250000000',['65%','USD $1,750,000,000','35% of cost']],['26000000000000','15600000000000',['60%','USD $10,400,000,000,000','40% of cost']]]){await type(p,'costNum',c);await type(p,'seniorNum',sn);g=await get(p);console.log(c,g.sLTC,g.card,g.gapP);eq('large '+c,[g.sLTC,g.gap,g.gapP],e)}

@@ -6,12 +6,12 @@ How The Medley Group's calculators are built, tested and maintained. This file i
 
 | File | Purpose | Reuse |
 |---|---|---|
-| `calculators/finance-core-1.0.1.js` | Currency list, amount and percentage entry rules, exact arithmetic, currency and percentage formatting | Every calculator. Works in the browser and in Node. |
+| `calculators/finance-core-1.0.2.js` | Currency list, amount and percentage entry rules, exact arithmetic, currency and percentage formatting | Every calculator. Works in the browser and in Node. |
 | `calculators/finance-loans-1.0.0.js` | Loan payment, interest-only, balloon, schedule, mezzanine and DSCR formulas. Pure functions, no page code | Every calculator with debt in it. Works in the browser and in Node. |
 | `calculators/finance-ui-1.2.0.js` | Searchable currency selector, amount and percentage fields with safe entry and error messages | Every calculator with a form. The capital stack page still uses 1.1.1, which is unchanged. |
-| `calculators/finance-form-1.0.0.js` | Runs a calculator page: choices, required entries, clearing results, print protection, reset, printed summary, analytics events | The mezzanine, loan payment and DSCR pages, and any new one. |
+| `calculators/finance-form-1.0.1.js` | Runs a calculator page: choices, required entries, clearing results, print protection, reset, printed summary, analytics events | The mezzanine, loan payment and DSCR pages, and any new one. |
 | `calculators/mezzanine-1.1.0.js`, `loan-payment-1.2.0.js`, `dscr-1.1.0.js` | Fields, rules and wording for one page each | Pattern for the next calculator. |
-| `calculators/capital-stack-2.2.0.js` | Capital stack logic, chart and printed summary | This page only. New calculators use `finance-form` instead. |
+| `calculators/capital-stack-2.2.1.js` | Capital stack logic, chart and printed summary | This page only. New calculators use `finance-form` instead. |
 | `.psum` and `@media print` styles in `capital-stack-calculator.html` | One-page Letter and A4 summary layout | The three newer pages carry the same styles. Keep them in step. |
 | `tests/` | Automated tests and the sample PDF generator | Extend for each calculator. |
 
