@@ -6,7 +6,7 @@ How The Medley Group's calculators are built, tested and maintained. This file i
 
 | File | Purpose | Reuse |
 |---|---|---|
-| `calculators/finance-core-1.0.0.js` | Currency list, amount and percentage entry rules, exact arithmetic, currency and percentage formatting | Every calculator. Works in the browser and in Node. |
+| `calculators/finance-core-1.0.1.js` | Currency list, amount and percentage entry rules, exact arithmetic, currency and percentage formatting | Every calculator. Works in the browser and in Node. |
 | `calculators/finance-loans-1.0.0.js` | Loan payment, interest-only, balloon, schedule, mezzanine and DSCR formulas. Pure functions, no page code | Every calculator with debt in it. Works in the browser and in Node. |
 | `calculators/finance-ui-1.2.0.js` | Searchable currency selector, amount and percentage fields with safe entry and error messages | Every calculator with a form. The capital stack page still uses 1.1.1, which is unchanged. |
 | `calculators/finance-form-1.0.0.js` | Runs a calculator page: choices, required entries, clearing results, print protection, reset, printed summary, analytics events | The mezzanine, loan payment and DSCR pages, and any new one. |
@@ -18,11 +18,11 @@ How The Medley Group's calculators are built, tested and maintained. This file i
 ## Rules that must not change
 
 1. **Money is exact.** Amounts are whole counts of one thousandth of a currency unit (BigInt). Ratios are fractions. Rounding happens only when a figure is displayed. Never use ordinary JavaScript numbers for money.
-2. **Never alter what the user typed.** Refuse input that is unclear or beyond the limits and say why. Do not round, truncate or guess. `9.722` could mean 9,722 or 9.722, so the field asks.
+2. **Never alter what the user typed.** Refuse input that is unclear or beyond the limits and say why. Do not round, truncate or guess. `12.345` could mean 12,345 or 12.345, so the field asks.
 3. **Limits.** Up to 999,999,999,999,999 units plus the currency's own decimals (0, 2 or 3). Percentages take four decimals and must be below 1,000.
 4. **Changing currency relabels the project. It never converts.** Keep the statement and disclaimer that say so.
 5. **Nothing the user enters leaves the browser.** No amounts, percentages, project names or locations in analytics, page title, address, storage, cookies or requests. `tests/browser/extras.test.js` checks this. Analytics receives event names, the currency code and the funding status only.
-6. **Released script files are never edited.** Copy to a new version number and update the script tags in the page. Pages can stay cached for ten minutes, so an old page must keep finding the exact script it was written for. Leave old versions in place, including `capital-stack-calculator.js` and `mobile-nav.js`.
+6. **Released script files are never edited.** Copy to a new version number and update the script tags in the page. Pages can stay cached for ten minutes, so an old page must keep finding the exact script it was written for. Leave old versions in place, including `capital-stack-calculator.js` and `mobile-nav.js`. The one exception is wording that must be removed for confidentiality, with Fred's approval. Change the wording only, never the behavior.
 7. Listing a currency does not mean The Medley Group arranges financing in every country that uses it. Do not change the advertised coverage because the currency list changed.
 
 ## Loan conventions
@@ -88,7 +88,7 @@ The source is ISO 4217 List One, published by SIX, the ISO 4217 Maintenance Agen
 
 1. Download "List One (XML)": https://www.six-group.com/en/products-services/financial-information/data-standards.html
 2. Run `node tools/update-currencies.mjs list-one.xml`. It reports added, removed and changed currencies.
-3. If something relevant changed, run it again with `--write 1.0.1` (the next unused version). It creates a new core file and leaves the old one alone.
+3. If something relevant changed, run it again with `--write 1.0.2` (the next unused version). It creates a new core file and leaves the old one alone.
 4. Check new names by hand. New currencies show the code only. Give one a symbol only if the symbol belongs to that currency alone.
 5. Point the page and the tests at the new version, update the count in the page text if it changed, then run all tests.
 
@@ -105,6 +105,8 @@ Run from `tests/`. Needs Node 22 and Chrome (`CHROME_PATH` if it is not at `/usr
     npm run samples       # sample PDFs, Letter and A4, into tests/pdf (not committed)
     npm run test:firefox  # needs FIREFOX_DIR with firefox and geckodriver
     npm run test:webkit   # needs WebKitWebDriver and the WebKitGTK MiniBrowser (Linux)
+
+Every amount, name and place in the tests and samples is invented. Keep it that way: see "Transaction and client confidentiality" in `CONTENT-STANDARDS.md`.
 
 Expected values in `tests/vectors.json` come from `tests/make-vectors.py`, a separate Python program using exact fractions, so the calculator is not checked against itself. `tests/loan-vectors.json` comes from `tests/make-loan-vectors.py` in the same way. WebKitGTK shares Safari's engine but is not Safari. Before a major release, also check a real iPhone, a real Android phone, Safari and Edge, including their print dialogs.
 

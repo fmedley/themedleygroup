@@ -2,14 +2,14 @@
 const L=require('./lib'),fs=require('fs');const OUT=process.env.OUT_DIR||'pdf';(async()=>{const s=await L.serve(require('path').join(__dirname,'../..')),b=await L.launch();fs.mkdirSync(OUT,{recursive:true});
 const J=[ // file,currency,cost,senior,mezz,pref,common,name,place,sizes
 ['USD-Las-Vegas-Example','USD','50000000','30000000','5000000','5000000','','Sample Mixed-Use Development','Las Vegas, Nevada'],
-['EUR-Germany-Example','EUR','9722325','6500000','','1000000','1500000','Sample Residential Project','Berlin, Germany'],
-['EUR-Germany-Senior-Only','EUR','9722325','6500000','','','','Sample Residential Project','Berlin, Germany'],
+['EUR-Example','EUR','12345678.90','7250000','','2000000','1250000','Sample Mixed-Use Project','Sample City'],
+['EUR-Senior-Only','EUR','12345678.90','7250000','','','','Sample Mixed-Use Project','Sample City'],
 ['AED-Dubai-Example','AED','185000000','111000000','18500000','','37000000','Sample Hotel Development','Dubai, United Arab Emirates'],
 ['USD-No-Modeled-Gap','USD','50000000','30000000','5000000','5000000','10000000','',''],
 ['USD-Modeled-Surplus','USD','10000000','7000000','2000000','1000000','1000000','',''],
 ['VND-Very-Large','VND','26000000000000','15600000000000','2600000000000','1300000000000','','Sample Resort Development','Da Nang, Vietnam'],
-['KWD-Maximum-Long-Names','KWD','999999999999999.999','599999999999999.123','100000000000000.456','99999999999999.789','199999999999999.630','Example Waterfront Mixed-Use Redevelopment Phase Two Including Hospitality, Residential, Retail and Structured Parking Components, Second Amended Budget Version','Donaudampfschifffahrtsgesellschaftsstrasse 123, Beispielhausen an der Donau, Bavaria, Germany'],
-['EUR-Percent-Decimals','EUR','9722325.55','','','','','','']];
+['KWD-Maximum-Long-Names','KWD','999999999999999.999','599999999999999.123','100000000000000.456','99999999999999.789','199999999999999.630','Example Waterfront Mixed-Use Redevelopment Phase Two Including Hospitality, Residential, Retail and Structured Parking Components, Second Amended Budget Version','Donaudampfschifffahrtsgesellschaftsstrasse 123, Beispielstadt an der Donau, Austria'],
+['EUR-Percent-Decimals','EUR','12345678.55','','','','','','']];
 const only=process.argv[2];
 for(const[f,c,...r]of J){if(only&&!f.includes(only))continue;const p=await L.page(b);await p.goto(s.url+'/capital-stack-calculator.html',{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
  await p.focus('#curInput');await p.evaluate(()=>document.getElementById('curInput').select());await p.keyboard.type(c);await p.keyboard.press('Enter');

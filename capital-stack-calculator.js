@@ -57,12 +57,12 @@
     t.split(/\s+/).forEach(function(w){
       if(!w||bad)return;
       var u=w.toUpperCase().replace(/\.$/,''),m=u.match(/^([A-Z]{3})(\D)$/),list;
-      if(/^(K|M|MN|MM|MIO|MILL?|MILLIONS?|B|BN|BILLIONS?|T|TN|TRILLIONS?|THOUSANDS?|MRD|MILLIONEN|MILLIARDEN|CR|CRORES?|LAKHS?)$/.test(u)){bad='Enter the full amount in digits, for example 9,722,325, without abbreviations such as M or million.';return;}
+      if(/^(K|M|MN|MM|MIO|MILL?|MILLIONS?|B|BN|BILLIONS?|T|TN|TRILLIONS?|THOUSANDS?|MRD|MILLIONEN|MILLIARDEN|CR|CRORES?|LAKHS?)$/.test(u)){bad='Enter the full amount in digits, for example 12,345,678, without abbreviations such as M or million.';return;}
       if(m&&BY[m[1]])u=m[1];
       if(BY[u])list=[u];
       else if(u==='$')list=LIST.filter(function(x){return x.style==='b'&&x.code!=='JPY'&&x.code!=='CNY';}).map(function(x){return x.code;});
       else if(ALT[u])list=ALT[u].split(' ');
-      if(!list){bad='Use digits only, for example 9,722,325. "'+w.slice(0,12)+'" was not recognized.';return;}
+      if(!list){bad='Use digits only, for example 12,345,678. "'+w.slice(0,12)+'" was not recognized.';return;}
       if(list.indexOf(c.code)<0)bad='This amount is marked '+(list.length===1?list[0]:w)+' but the project currency is '+c.code+'. No conversion is performed. Change the project currency or enter the amount in '+c.code+'.';
     });
     return bad;
@@ -70,14 +70,14 @@
   function groups(s,sep){return s.split(sep).every(function(g,i){return i?/^\d{3}$/.test(g):/^[1-9]\d{0,2}$/.test(g);});}
   function lakh(s){return /^[1-9]\d?(,\d{2})+,\d{3}$/.test(s);}
   function parseAmount(raw){
-    var c=S.cur,GEN='That number format was not recognized. Enter it as 9,722,325 or 9722325, with a period for decimals.';
+    var c=S.cur,GEN='That number format was not recognized. Enter it as 12,345,678 or 12345678, with a period for decimals.';
     var s=String(raw).replace(/[\u00a0\u2007\u2009\u202f\t]/g,' ').replace(/[\u2018\u2019\u02bc`]/g,"'").replace(/[\u2212\u2013\u2014]/g,'-').trim();
     if(!s)return{v:0};
     s=s.replace(/([.,])-+(?=\D*$)/,'');                      /* European "5.000,-" */
     if(/^\(.*\)$/.test(s)||/^\D*-/.test(s)||/-\s*$/.test(s))return{err:'Amounts cannot be negative.'};
     if(/%/.test(s))return{err:'This field takes an amount. Choose Percent above to enter percentages.'};
     var m=s.match(/^(\D*?)([.,]?\d[\d.,' ]*)(\D*)$/);
-    if(!m)return{err:/\d/.test(s)?GEN:'Use digits only, for example 9,722,325.'};
+    if(!m)return{err:/\d/.test(s)?GEN:'Use digits only, for example 12,345,678.'};
     var pre=m[1].trim(),num=m[2].trim(),suf=m[3].trim();
     if(/[A-Za-z]$/.test(pre)&&num.charAt(0)==='.')num=num.slice(1);   /* "Rs.5000" */
     var af=affix(pre+' '+suf);if(af)return{err:af};

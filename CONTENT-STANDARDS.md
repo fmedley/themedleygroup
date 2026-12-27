@@ -24,23 +24,32 @@ This describes the combined professional experience of the whole team across the
 
 Do NOT use: "collective industry experience", "collective experience", "collective expertise", "combined expertise", or any similar variant.
 
-## Removed claim — do not reintroduce
+## Performance claims
 
-The "95% client success rate" claim, and every variant (95% funding success, closing rate, approval rate, transaction success, and similar), has been permanently removed. Do not reintroduce it anywhere, including visible copy, page titles, meta descriptions, Open Graph and Twitter tags, JSON-LD, llms.txt, accessibility labels, or HTML comments.
+Publish no success, closing, approval or funding rate, and no other performance percentage, in any form: visible copy, page titles, meta descriptions, social tags, structured data, llms.txt, accessibility labels or HTML comments. The four statements above are the only approved credibility figures. A new one needs written support and Fred's approval first.
+
+## Transaction and client confidentiality (permanent)
+
+1. **Never use figures from an actual or prospective client transaction** in anything public without Fred's explicit authorization for that use. This covers pages, code, comments, error messages, placeholders, automated tests, test data, sample reports, screenshots, file names and commit messages. It includes amounts, ratios or gaps worked out from those figures, and a real structure with the numbers slightly changed.
+2. **Use invented figures and generic names.** Label examples as hypothetical. Do not pair an example with a city, country or property type that could point to a real project.
+3. **Figures supplied in an assignment may be real.** If the source is not stated, ask before using them.
+4. **Client names, companies, quotes and transaction amounts** appear only with the client's permission and Fred's approval. A case study needs documents that support each figure.
+5. If a real figure is found, replace it everywhere, including older script versions still being served, and tell Fred privately. Do not describe it in a commit message or in this file.
 
 ## Search and AI visibility (permanent)
 
 Traditional SEO and visibility in AI search are permanent considerations in everything published on themedleygroup.net. Every new or substantially changed page must meet this list before it goes live.
 
-1. **Answer first.** The first two sentences directly answer the main question asked or implied by the page title, in about 40 to 60 words. Each main section also opens with its answer.
+1. **Answer first.** On every article and calculator page, the first two sentences directly answer the main question asked or implied by the title, in about 40 to 60 words. Each main section also opens with its answer.
 2. **Readable without JavaScript.** Text, formulas, worked examples, assumptions and limitations are in the page HTML. No text is hidden from people and shown only to search engines or AI tools.
 3. **One clear purpose.** A unique title, meta description, H1 and canonical URL. Published URLs do not change without a redirect plan and Fred's approval.
 4. **Structured data that matches the page.** Use only supported types that apply. No invented ratings, reviews, credentials or experimental markup.
-5. **Contextual internal links.** Link from and to related service pages, articles and calculators, on words that read naturally.
-6. **Primary sources.** Support factual and regulatory statements with the original source, checked on the day of writing.
-7. **Sitemap and llms.txt.** Add new pages. Change a sitemap date only when the content really changed. Keep llms.txt in its Markdown structure.
-8. **Crawler access.** Do not change crawler permissions in robots.txt, or add noindex or snippet limits, without Fred's approval. Keep its comments accurate: search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot) and training crawlers (GPTBot, ClaudeBot) do different jobs.
-9. **No keyword stuffing,** and no promise that a change will produce rankings, AI citations or inquiries. Report what was implemented separately from what it may achieve.
+5. **Contextual internal links.** Link from and to related service pages, articles and calculators, on words that read naturally. Articles, case studies and underwriting analyses link to the calculator that fits the topic, where one does. The same applies to work offered to outside publications, within their rules.
+6. **Images.** Photographs of people, service or completed projects must be genuine.
+7. **Primary sources.** Support factual and regulatory statements with the original source, checked on the day of writing.
+8. **Sitemap and llms.txt.** Add new pages. Change a sitemap date only when the content really changed. Keep llms.txt in its Markdown structure.
+9. **Crawler access.** Do not change crawler permissions in robots.txt, or add noindex or snippet limits, without Fred's approval. Keep its comments accurate: search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot) and training crawlers (GPTBot, ClaudeBot) do different jobs.
+10. **No keyword stuffing,** and no promise that a change will produce rankings, AI citations or inquiries. Report what was implemented separately from what it may achieve.
 
 When measuring, compare equal periods and keep these separate: organic search impressions, AI mentions, referral visits and qualified financing inquiries.
 
@@ -58,4 +67,4 @@ As of 2026-12-25 it applies to the capital stack, mezzanine, loan payment and DS
 - Geographic coverage (United States, the Caribbean, Europe) must not imply physical offices, licenses, or completed transactions in every country. Individual transactions remain subject to lender criteria, jurisdictional requirements, underwriting, and capital availability.
 - Avoid unnecessary em dashes and keyword stuffing.
 
-Last updated: 2026-12-25
+Last updated: 2026-12-27

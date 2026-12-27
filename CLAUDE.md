@@ -5,14 +5,14 @@ This repository is The Medley Group website (themedleygroup.net), a static site 
 Before editing any content, read `CONTENT-STANDARDS.md` and follow it. Key permanent rules:
 
 - Experience wording is **"100+ Years of Combined Industry Experience"**. Never use "collective industry experience", "collective experience", "combined expertise", or similar variants. It describes the team's combined experience and must never imply the firm itself is 100+ years old.
-- Never reintroduce the removed **"95% client success rate"** claim or any variant.
+- Publish no success, closing, approval or funding rate of any kind.
 - Use only the four approved credibility statements in `CONTENT-STANDARDS.md`. Add no new performance statistics, guarantees, or numerical claims.
 - Geographic coverage is **"All 50 U.S. States. The Caribbean & Europe."**
 - Preserve answer-first editorial style, canonical URLs, titles, headings, structured data, the Capital Stack Calculator, Web3Forms, and Google Analytics. Keep structured data consistent with visible content.
-
 - **Search and AI visibility are permanent requirements for everything published here.** Follow "Search and AI visibility" in `CONTENT-STANDARDS.md` for every new or changed page. Preserve the sitemap, canonical URLs, structured data, crawlable methodology, internal links and crawler permissions.
 - Credit Fred Medley as reviewer only where `CONTENT-STANDARDS.md` allows, with the date he actually reviewed.
-- **This repository is public on GitHub.** Leaving a file out of the published site does not make it private. Never commit implementation reports, Search Console, Analytics or OpenAI figures, development plans, client or deal information, or credentials. Give those to Fred as files.
+- **This repository is public on GitHub.** Leaving a file out of the published site does not make it private. Never commit internal reports, business plans, client information or credentials. Give those to Fred as files.
+- **Never use real transaction figures,** from a client or a prospect, in public files, tests, placeholders or samples without Fred's explicit authorization. Follow "Transaction and client confidentiality" in `CONTENT-STANDARDS.md`.
 
 Before changing a calculator, the currency list, or the header and menu, read `CALCULATOR-STANDARDS.md` and run the tests in `tests/`.
 

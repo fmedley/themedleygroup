@@ -1,5 +1,5 @@
 // finance-loans against expected values from a separate Python program (loan-vectors.json), the required Phase 1 scenarios, and properties that must always hold.
-const test=require('node:test'),assert=require('node:assert');const F=require('../calculators/finance-core-1.0.0.js'),L=require('../calculators/finance-loans-1.0.0.js'),V=require('./loan-vectors.json');
+const test=require('node:test'),assert=require('node:assert');const F=require('../calculators/finance-core-1.0.1.js'),L=require('../calculators/finance-loans-1.0.0.js'),V=require('./loan-vectors.json');
 let n=0;const eq=(a,b,m)=>{n++;assert.strictEqual(a,b,m)};
 const amt=(t,c)=>{if(t===null)return null;const[i,f='']=t.split('.');return BigInt(i+f.padEnd(3,'0'))};
 const pct=t=>{if(t===null)return null;const[i,f='']=t.split('.');return F.frac(BigInt(i+f.padEnd(4,'0')),1000000n)};
