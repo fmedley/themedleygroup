@@ -270,6 +270,7 @@
   .mstep .mstepnum{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text)}
   .mstep .mbar{height:5px;background:#e6ddca;border-radius:999px;overflow:hidden;margin:0 0 22px}
   .mstep .mbar span{display:block;height:100%;width:25%;background:var(--gold-deep);transition:width .3s}
+  .mnotice{font-size:14px;color:var(--ink);line-height:1.5;margin:4px 0 14px;padding:10px 14px;border-left:3px solid var(--gold)}
   .mpriv{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:14px}
   .mcall{font-size:14.5px;color:var(--muted);margin-top:18px;padding-top:16px;border-top:1px solid rgba(30,43,56,.12)}
   .mcall a{color:var(--gold-text);font-weight:700;text-decoration:none;white-space:nowrap}
@@ -628,7 +629,8 @@
             <div class="field"><label>Project location <span style="color:var(--muted);font-weight:500">(city &amp; state)</span></label><input type="text" name="Project Location" placeholder="e.g., Las Vegas, NV" aria-label="Project location"></div>
             <div class="field"><label>Property type <span style="color:var(--muted);font-weight:500">(optional)</span></label><select name="Property Type" aria-label="Property type"><option value="">Select…</option><option>Hotel / hospitality</option><option>Casino / gaming</option><option>Multifamily / apartments</option><option>Construction / development</option><option>Retail / mixed-use</option><option>Healthcare / medical</option><option>Office</option><option>Industrial</option><option>Stadium / sports venue</option><option>Other</option></select></div>
             <div class="field"><label>Anything else? <span style="color:var(--muted);font-weight:500">(optional)</span></label><textarea name="Message" aria-label="Additional details"></textarea></div>
-            <div class="mrow"><button type="button" class="back">← Back</button><button class="btn" type="submit">Send Request</button></div>
+            <p class="mnotice" id="formNotice">Please do not include Social Security numbers, bank account numbers or confidential financial documents in this form. We will arrange a secure method for receiving sensitive information after our initial conversation.</p>
+            <div class="mrow"><button type="button" class="back">← Back</button><button class="btn" type="submit" aria-describedby="formNotice">Send Request</button></div>
           </div>
         </div>
         <input type="hidden" name="Financing Type" id="f_type">
