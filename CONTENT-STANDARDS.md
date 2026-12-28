@@ -82,3 +82,10 @@ As of 2026-12-25 it applies to the capital stack, mezzanine, loan payment and DS
 - No em dashes and no keyword stuffing.
 
 Last updated: 2026-12-27
+
+## Case studies and completed transactions
+
+- The "Commercial Real Estate Financing Case Studies & Completed Transactions" section on `projects.html` lists published case studies. Add a transaction only when its page is finished, verified and approved by Fred. Never publish an empty or placeholder transaction page.
+- Use only figures and facts Fred has confirmed and the client has permitted. Don't supply missing rates, lender names, timelines, obstacles or conversations.
+- Each case study links in its body to the service page, article and calculator that fit, and those pages link back to it. Add it to `sitemap.xml` and `llms.txt`.
+- Case studies appear on this site first. An article for an outside publication is written separately and is never a copy.
